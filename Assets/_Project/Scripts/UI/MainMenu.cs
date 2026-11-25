@@ -18,7 +18,18 @@ namespace Clink.UI
             "Sound effects: synthesised by our own script (Tools/make_sfx.py, written with Claude) — team-owned\n\n" +
             "Made with AI assistance (Claude, Anthropic); see our prompt log.";
 
-        GameObject menuRoot, creditsRoot;
+        public const string HowToPlay =
+            "HOW TO PLAY\n\n" +
+            "You are Clink, a small robot. Collect the 3 power cells and escape the lab.\n\n" +
+            "The guard robots are blind – they hunt by SOUND.\n" +
+            "Walking makes footsteps they can hear. Hold SHIFT to sneak silently.\n\n" +
+            "Pick up scrap metal (E) and throw it (Left Mouse). The robot goes to the noise.\n" +
+            "Some cells are behind closet doors. Only a heavy robot can press the glowing plate –\n" +
+            "throw scrap onto the plate, and run for the cell while the door is open.\n\n" +
+            "Put all 3 cells into the exit panel (E) to open the exit.\n" +
+            "Caught? You go back to the start of the room.   R = restart room   Esc = pause";
+
+        GameObject menuRoot, creditsRoot, howRoot;
 
         void Awake()
         {
@@ -36,8 +47,15 @@ namespace Clink.UI
             title.color = new Color(1f, 0.6f, 0.2f);
             UIFactory.Text(menuRoot.transform, "Tag", "Every sound is a choice.", 36, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 150), new Vector2(1200, 60));
             UIFactory.Button(menuRoot.transform, "Start", new Vector2(0, 20), () => SceneManager.LoadScene(gameScene));
-            UIFactory.Button(menuRoot.transform, "Credits", new Vector2(0, -70), () => ShowCredits(true));
-            UIFactory.Button(menuRoot.transform, "Quit", new Vector2(0, -160), Quit);
+            UIFactory.Button(menuRoot.transform, "How to Play", new Vector2(0, -70), () => ShowPanel(howRoot, true));
+            UIFactory.Button(menuRoot.transform, "Credits", new Vector2(0, -160), () => ShowCredits(true));
+            UIFactory.Button(menuRoot.transform, "Quit", new Vector2(0, -250), Quit);
+
+            howRoot = UIFactory.Panel(canvas, "HowToPlay", new Color(0.03f, 0.04f, 0.05f, 0.95f), Vector2.zero, Vector2.one).gameObject;
+            var ht = UIFactory.Text(howRoot.transform, "Text", HowToPlay, 32, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(1600, 640));
+            ht.horizontalOverflow = HorizontalWrapMode.Wrap;
+            UIFactory.Button(howRoot.transform, "Back", new Vector2(0, -330), () => ShowPanel(howRoot, false));
+            howRoot.SetActive(false);
 
             creditsRoot = UIFactory.Panel(canvas, "Credits", new Color(0.03f, 0.04f, 0.05f, 0.95f), Vector2.zero, Vector2.one).gameObject;
             var ct = UIFactory.Text(creditsRoot.transform, "Text", credits, 34, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(1600, 600));
@@ -46,9 +64,11 @@ namespace Clink.UI
             creditsRoot.SetActive(false);
         }
 
-        void ShowCredits(bool on)
+        void ShowCredits(bool on) { ShowPanel(creditsRoot, on); }
+
+        void ShowPanel(GameObject panel, bool on)
         {
-            creditsRoot.SetActive(on);
+            panel.SetActive(on);
             menuRoot.SetActive(!on);
         }
 

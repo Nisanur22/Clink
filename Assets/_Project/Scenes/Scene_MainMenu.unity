@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1209522453
+--- !u!1 &153843824
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1209522455}
-  - component: {fileID: 1209522454}
+  - component: {fileID: 153843826}
+  - component: {fileID: 153843825}
   m_Layer: 0
   m_Name: MainMenu
   m_TagString: Untagged
@@ -136,13 +136,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1209522454
+--- !u!114 &153843825
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1209522453}
+  m_GameObject: {fileID: 153843824}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1d4a419054f57f4b85dcd02c5c12984, type: 3}
@@ -155,13 +155,13 @@ MonoBehaviour:
     Demon \u2014 Unity Asset Store (Standard Unity Asset Store EULA)\nSound effects:
     synthesised by our own script (Tools/make_sfx.py, written with Claude) \u2014
     team-owned\n\nMade with AI assistance (Claude, Anthropic); see our prompt log."
---- !u!4 &1209522455
+--- !u!4 &153843826
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1209522453}
+  m_GameObject: {fileID: 153843824}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -170,7 +170,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2091382977
+--- !u!1 &438906835
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -178,9 +178,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2091382980}
-  - component: {fileID: 2091382979}
-  - component: {fileID: 2091382978}
+  - component: {fileID: 438906838}
+  - component: {fileID: 438906837}
+  - component: {fileID: 438906836}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -188,21 +188,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &2091382978
+--- !u!81 &438906836
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2091382977}
+  m_GameObject: {fileID: 438906835}
   m_Enabled: 1
---- !u!20 &2091382979
+--- !u!20 &438906837
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2091382977}
+  m_GameObject: {fileID: 438906835}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -247,13 +247,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &2091382980
+--- !u!4 &438906838
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2091382977}
+  m_GameObject: {fileID: 438906835}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -266,5 +266,5 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 2091382980}
-  - {fileID: 1209522455}
+  - {fileID: 438906838}
+  - {fileID: 153843826}

@@ -223,3 +223,13 @@ Checks run (all for real, results from the Unity Test Runner):
 - Play mode: no errors or exceptions in the console.
 
 What each owner should look at: see TODO_HUMAN.md.
+
+### 25 Nov 2026, evening – playtest fixes (after the user got stuck in Room 2)
+- New PlayMode test `WalkabilityTest.PlayerCanWalkTheWholeLevel` walks the player with real CharacterController
+  physics (no teleports). It found: Scanner_Base_1 blocking the Room 2 north doorway; Room 3 locker rows too close
+  to the closet door. Fixed in `LevelBuilder` (scanner moved to (-3.4, 28.7); locker rows end at z 44.5).
+- `Door.holdCenter/holdSize`: a closet door will not close while the player is inside (no soft-lock).
+- HUD objective line (`ObjectiveText`, unit tested) + controls hint for the first 20 s; main menu "How to Play".
+- Results: EditMode 21/21, PlayMode 13/13; scene rebuilt; Windows build refreshed.
+- Turkish team overview of the game logic: `Docs/OYUN_MANTIGI.md`.
+

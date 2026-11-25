@@ -2,6 +2,7 @@
 // HUD from the GDD: Cells x/3, Scraps x/3, interaction prompt, capture flash.
 using Clink.Core;
 using Clink.Player;
+using Clink.Puzzle;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,8 +16,12 @@ namespace Clink.UI
         public string CellsText => cellsText != null ? cellsText.text : "";
         public string ScrapsText => scrapsText != null ? scrapsText.text : "";
         public string PromptText => promptText != null ? promptText.text : "";
+        public string ObjectiveLine => objectiveText != null ? objectiveText.text : "";
 
-        Text cellsText, scrapsText, promptText, caughtText;
+        Text cellsText, scrapsText, promptText, caughtText, objectiveText, controlsText;
+        Door closet2, closet3;
+        float objectiveChangedAt;
+        const float ControlsHintSeconds = 20f;
         Image flash;
         RectTransform crosshair;
         float flashUntil;
@@ -35,6 +40,14 @@ namespace Clink.UI
             flash = UIFactory.Panel(canvas, "CaptureFlash", new Color(0.8f, 0.05f, 0.02f, 0f), Vector2.zero, Vector2.one).GetComponent<Image>();
             flash.raycastTarget = false;
             caughtText = UIFactory.Text(canvas, "Caught", "", 64, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(1200, 100));
+            objectiveText = UIFactory.Text(canvas, "Objective", "", 28, TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(40, -90), new Vector2(1100, 50));
+            controlsText = UIFactory.Text(canvas, "Controls", "WASD move  ·  Shift sneak (silent)  ·  E pick up / use  ·  Left Mouse throw scrap  ·  R restart room  ·  Esc pause",
+                24, TextAnchor.LowerCenter, new Vector2(0.5f, 0f), new Vector2(0, 30), new Vector2(1600, 40));
+            foreach (var d in FindObjectsByType<Door>())
+            {
+                if (d.name == "Door_Room2") closet2 = d;
+                if (d.name == "Door_Room3") closet3 = d;
+            }
         }
 
         void OnEnable()
@@ -72,8 +85,18 @@ namespace Clink.UI
             float a = Mathf.Clamp01((flashUntil - Time.unscaledTime) / 1.0f);
             flash.color = new Color(0.8f, 0.05f, 0.02f, a * 0.45f);
             caughtText.text = a > 0f ? "The Listener caught you!" : "";
+
+            int room = CheckpointManager.Instance != null ? CheckpointManager.Instance.CurrentRoom : 1;
+            Door closet = room == 2 ? closet2 : room == 3 ? closet3 : null;
+            string obj = ObjectiveText.For(room, cells + inserted, inserted, inventory != null ? inventory.Scraps : 0, closet != null && closet.IsOpen);
+            if (obj != objectiveText.text) { objectiveText.text = obj; objectiveChangedAt = Time.unscaledTime; }
+            // a new objective pulses yellow for a moment so the player notices it
+            float pulse = Mathf.Clamp01(1f - (Time.unscaledTime - objectiveChangedAt) / 2f);
+            objectiveText.color = Color.Lerp(new Color(0.85f, 0.9f, 1f, 0.9f), new Color(1f, 0.85f, 0.2f, 1f), pulse);
+            float since = Time.timeSinceLevelLoad;
+            controlsText.color = new Color(1f, 1f, 1f, 0.75f * Mathf.Clamp01((ControlsHintSeconds - since) / 3f));
             bool hide = GameManager.Instance != null && GameManager.Instance.HasWon;
-            cellsText.enabled = scrapsText.enabled = promptText.enabled = !hide;
+            cellsText.enabled = scrapsText.enabled = promptText.enabled = objectiveText.enabled = controlsText.enabled = !hide;
             crosshair.gameObject.SetActive(!hide);
         }
     }

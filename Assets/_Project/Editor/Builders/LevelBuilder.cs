@@ -264,10 +264,12 @@ namespace Clink.EditorTools
             Place(P + "Furniture_Complex/Lab_Table_1.prefab", new Vector3(-3.8f, 0, 19.2f), 0, props);
             Place(P + "Furniture_Complex/Lab_Table_3.prefab", new Vector3(3.6f, 0, 20.4f), 90, props);
             for (float z = 26.6f; z <= 29.4f; z += 0.95f) Place(P + "Furniture_Simple/Locker_WOShelves.prefab", new Vector3(-6.4f, 0, z), 90, props);
-            Place(P + "Scanners/Scanner_Base_1.prefab", new Vector3(0.5f, 0, 28.8f), 180, props);
+            // kept clear of the north doorway (x = 0): the scanner used to block the way to Room 3
+            Place(P + "Scanners/Scanner_Base_1.prefab", new Vector3(-3.4f, 0, 28.7f), 180, props);
             Place(P + "Furniture_Simple/Props_6_Box_Large_1.prefab", new Vector3(5.5f, 0, 28.6f), 180, props, 1f, "CellStand_2");
 
             var door = Spawn<Door>("PF_Door", new Vector3(4f, 0, 26f), 0, g, "Door_Room2");
+            door.holdCenter = new Vector3(5f, 1.5f, 27.6f); door.holdSize = new Vector3(4f, 3f, 5f);
             var plate = Spawn<PressurePlate>("PF_PressurePlate", new Vector3(-4.5f, 0.0f, 24f), 0, g, "Plate_Room2");
             plate.linkedDoor = door;
             Spawn<PowerCell>("PF_PowerCell", new Vector3(5.5f, 1.0f, 28.6f), 0, g, "PowerCell_2");
@@ -281,8 +283,9 @@ namespace Clink.EditorTools
         {
             var g = Group("Room3_Gameplay", gameplay);
             var props = Group("Props", level.Find(R3.name));
-            // two rows of tall storage units make three narrow aisles
-            for (float z = 36.5f; z <= 45.6f; z += 1.0f)
+            // two rows of tall storage units make three narrow aisles; they stop at z 44.5 so a cross aisle
+            // in front of the closet (z 45-46) joins all three
+            for (float z = 36.5f; z <= 44.6f; z += 1.0f)
             {
                 Place(P + "Furniture_Simple/Locker_WShelves.prefab", new Vector3(-3.5f, 0, z), 90, props);
                 Place(P + "Furniture_Simple/Locker_WShelves.prefab", new Vector3(3.5f, 0, z), 270, props);
@@ -292,6 +295,7 @@ namespace Clink.EditorTools
 
             var door = Spawn<Door>("PF_Door", new Vector3(-4f, 0, 46f), 0, g, "Door_Room3");
             door.openOffsets = new[] { new Vector3(-1.95f, 0, 0) }; // slide into the wall on the west side
+            door.holdCenter = new Vector3(-5f, 1.5f, 47.6f); door.holdSize = new Vector3(4f, 3f, 5f);
             var plate = Spawn<PressurePlate>("PF_PressurePlate", new Vector3(5.5f, 0f, 40f), 0, g, "Plate_Room3");
             plate.linkedDoor = door;
             Spawn<PowerCell>("PF_PowerCell", new Vector3(-5.5f, 1.0f, 48.6f), 0, g, "PowerCell_3");
