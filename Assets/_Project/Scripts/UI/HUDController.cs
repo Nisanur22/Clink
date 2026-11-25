@@ -20,6 +20,7 @@ namespace Clink.UI
 
         Text cellsText, scrapsText, promptText, caughtText, objectiveText, controlsText;
         Door closet2, closet3;
+        Image controlsBar;
         float objectiveChangedAt;
         const float ControlsHintSeconds = 20f;
         Image flash;
@@ -40,9 +41,14 @@ namespace Clink.UI
             flash = UIFactory.Panel(canvas, "CaptureFlash", new Color(0.8f, 0.05f, 0.02f, 0f), Vector2.zero, Vector2.one).GetComponent<Image>();
             flash.raycastTarget = false;
             caughtText = UIFactory.Text(canvas, "Caught", "", 64, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(1200, 100));
-            objectiveText = UIFactory.Text(canvas, "Objective", "", 28, TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(40, -90), new Vector2(1100, 50));
+            objectiveText = UIFactory.Text(canvas, "Objective", "", 30, TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(40, -90), new Vector2(1100, 50));
+            controlsBar = UIFactory.Panel(canvas, "ControlsBar", new Color(0f, 0f, 0f, 0.55f), new Vector2(0f, 0f), new Vector2(1f, 0f)).GetComponent<Image>();
+            controlsBar.rectTransform.pivot = new Vector2(0.5f, 0f);
+            controlsBar.rectTransform.sizeDelta = new Vector2(0f, 64f);
+            controlsBar.rectTransform.anchoredPosition = new Vector2(0f, 16f);
+            controlsBar.raycastTarget = false;
             controlsText = UIFactory.Text(canvas, "Controls", "WASD move  ·  Shift sneak (silent)  ·  E pick up / use  ·  Left Mouse throw scrap  ·  R restart room  ·  Esc pause",
-                24, TextAnchor.LowerCenter, new Vector2(0.5f, 0f), new Vector2(0, 30), new Vector2(1600, 40));
+                28, TextAnchor.MiddleCenter, new Vector2(0.5f, 0f), new Vector2(0, 28), new Vector2(1800, 40));
             foreach (var d in FindObjectsByType<Door>())
             {
                 if (d.name == "Door_Room2") closet2 = d;
@@ -94,9 +100,11 @@ namespace Clink.UI
             float pulse = Mathf.Clamp01(1f - (Time.unscaledTime - objectiveChangedAt) / 2f);
             objectiveText.color = Color.Lerp(new Color(0.85f, 0.9f, 1f, 0.9f), new Color(1f, 0.85f, 0.2f, 1f), pulse);
             float since = Time.timeSinceLevelLoad;
-            controlsText.color = new Color(1f, 1f, 1f, 0.75f * Mathf.Clamp01((ControlsHintSeconds - since) / 3f));
+            float hintAlpha = Mathf.Clamp01((ControlsHintSeconds - since) / 3f);
+            controlsText.color = new Color(1f, 1f, 1f, hintAlpha);
+            controlsBar.color = new Color(0f, 0f, 0f, 0.55f * hintAlpha);
             bool hide = GameManager.Instance != null && GameManager.Instance.HasWon;
-            cellsText.enabled = scrapsText.enabled = promptText.enabled = objectiveText.enabled = controlsText.enabled = !hide;
+            cellsText.enabled = scrapsText.enabled = promptText.enabled = objectiveText.enabled = controlsText.enabled = controlsBar.enabled = !hide;
             crosshair.gameObject.SetActive(!hide);
         }
     }

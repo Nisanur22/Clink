@@ -25,6 +25,7 @@ namespace Clink.UI
             var c = go.GetComponent<Canvas>();
             c.renderMode = RenderMode.ScreenSpaceOverlay;
             c.sortingOrder = order;
+            c.pixelPerfect = true; // snap UI to whole pixels: sharper text
             var s = go.GetComponent<CanvasScaler>();
             s.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             s.referenceResolution = new Vector2(1920, 1080);
@@ -54,7 +55,7 @@ namespace Clink.UI
 
         public static Text Text(Transform parent, string name, string text, int size, TextAnchor align, Vector2 anchor, Vector2 pos, Vector2 boxSize)
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Shadow));
+            var go = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Outline));
             go.transform.SetParent(parent, false);
             var rt = go.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = anchor;
@@ -69,7 +70,11 @@ namespace Clink.UI
             t.color = new Color(0.95f, 0.95f, 0.92f);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             t.verticalOverflow = VerticalWrapMode.Overflow;
-            go.GetComponent<Shadow>().effectColor = new Color(0f, 0f, 0f, 0.8f);
+            t.raycastTarget = false;
+            // a thin, solid outline reads as a crisp edge; the old soft drop shadow looked doubled/blurry
+            var o = go.GetComponent<Outline>();
+            o.effectColor = new Color(0f, 0f, 0f, 0.9f);
+            o.effectDistance = new Vector2(1.5f, -1.5f);
             return t;
         }
 
@@ -91,6 +96,8 @@ namespace Clink.UI
             b.onClick.AddListener(onClick);
             var t = Text(go.transform, "Label", label, 34, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), Vector2.zero, rt.sizeDelta);
             t.color = new Color(0.1f, 0.08f, 0.06f);
+            t.fontStyle = FontStyle.Bold;
+            t.GetComponent<Outline>().enabled = false; // dark text on orange needs no outline
             return b;
         }
     }
