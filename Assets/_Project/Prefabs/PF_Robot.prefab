@@ -458,6 +458,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Clink.Runtime::Clink.Robot.RobotAnimatorBridge
   animator: {fileID: 3842284349656264121}
+  model: {fileID: 3751377656963839219}
+  snapToGround: 1
 --- !u!1001 &3747043364288999469
 PrefabInstance:
   m_ObjectHideFlags: 0

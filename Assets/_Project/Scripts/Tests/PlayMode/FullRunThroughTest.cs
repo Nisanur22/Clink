@@ -19,6 +19,27 @@ namespace Clink.Tests
     public class FullRunThroughTest
     {
         PlayerController pc;
+
+        /// <summary>Unloads every scene and leaves one empty scene, so tests never see objects from another test.</summary>
+        public static IEnumerator FreshEmptyScene()
+        {
+            var empty = SceneManager.CreateScene("TestEmpty_" + System.Guid.NewGuid().ToString("N").Substring(0, 6));
+            SceneManager.SetActiveScene(empty);
+            for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
+            {
+                var s = SceneManager.GetSceneAt(i);
+                if (s != empty && s.isLoaded) yield return SceneManager.UnloadSceneAsync(s);
+            }
+            yield return null;
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            Time.timeScale = 1f;
+            yield return FreshEmptyScene();
+        }
+
         PlayerInventory inv;
         PlayerInteractor interactor;
 

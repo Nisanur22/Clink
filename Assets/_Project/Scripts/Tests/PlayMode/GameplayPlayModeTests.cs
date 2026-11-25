@@ -11,6 +11,7 @@ using NUnit.Framework;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
 namespace Clink.Tests
@@ -27,9 +28,10 @@ namespace Clink.Tests
             return go;
         }
 
-        [SetUp]
-        public void SetUp()
+        [UnitySetUp]
+        public IEnumerator SetUp()
         {
+            yield return FullRunThroughTest.FreshEmptyScene();
             tuning = ScriptableObject.CreateInstance<GameTuning>(); // GDD defaults
             GameTuning.Override(tuning);
         }

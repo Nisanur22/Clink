@@ -337,6 +337,7 @@ namespace Clink.EditorTools
                     .Where(r => r.name == "l_eye" || r.name == "r_eye" || r.name == "eyeDome1").ToArray();
                 var anim = go.AddComponent<RobotAnimatorBridge>();
                 anim.animator = model.GetComponentInChildren<Animator>();
+                anim.model = model.transform;
                 Save<RobotBrain>(go, "PF_Robot");
             }
             log.AppendLine("prefabs ok");
