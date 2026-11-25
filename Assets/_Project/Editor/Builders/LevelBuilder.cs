@@ -411,14 +411,22 @@ namespace Clink.EditorTools
         static void Systems()
         {
             var sys = new GameObject("GameSystems");
-            sys.AddComponent<GameManager>();
+            var gm = sys.AddComponent<GameManager>();
             var cpm = sys.AddComponent<CheckpointManager>();
             cpm.player = Object.FindAnyObjectByType<PlayerController>();
             sys.AddComponent<SoundRingFx>();
             var amb = sys.AddComponent<AudioSource>();
             amb.loop = true;
             amb.playOnAwake = true;
-            amb.volume = 0.4f;
+            amb.volume = 0.35f;
+            amb.spatialBlend = 0f;
+            amb.clip = ProjectSetup.Clip("amb_lab_loop");
+            var sfx = sys.AddComponent<AudioSource>();
+            sfx.playOnAwake = false;
+            sfx.spatialBlend = 0f;
+            sfx.volume = 0.7f;
+            gm.sfxSource = sfx;
+            gm.caughtClip = ProjectSetup.Clip("sfx_capture_alarm");
 
             var ui = new GameObject("UI");
             ui.AddComponent<HUDController>();

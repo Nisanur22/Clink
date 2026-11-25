@@ -33,6 +33,7 @@ namespace Clink.EditorTools
             EnsureTuning(log);
             CreateMaterials(log);
             CreatePrefabs(log);
+            AssignAudio(log);
             CreateVolumeProfile(log);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
@@ -341,6 +342,62 @@ namespace Clink.EditorTools
                 Save<RobotBrain>(go, "PF_Robot");
             }
             log.AppendLine("prefabs ok");
+        }
+
+        public const string SfxDir = Root + "/Audio/SFX";
+
+        public static AudioClip Clip(string name)
+        {
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(SfxDir + "/" + name + ".wav");
+        }
+
+        // Puts the generated sounds on our prefabs. Missing clips are simply skipped.
+        static void AssignAudio(StringBuilder log)
+        {
+            int n = 0;
+            Edit<MetalPiece>("PF_Scrap", p => { p.impactClip = Clip("sfx_scrap_impact"); n++; });
+            Edit<PowerCell>("PF_PowerCell", p => { p.pickupClip = Clip("sfx_cell_pickup"); n++; });
+            Edit<PressurePlate>("PF_PressurePlate", p => { p.clickClip = Clip("sfx_plate_click"); n++; });
+            Edit<Door>("PF_Door", d => { d.openClip = Clip("sfx_door_slide"); if (d.audioSource != null) { d.audioSource.volume = 0.8f; d.audioSource.maxDistance = 20f; } n++; });
+            Edit<RobotBrain>("PF_Robot", b =>
+            {
+                var vis = b.GetComponent<RobotStateVisuals>();
+                if (vis != null && vis.motorAudio != null)
+                {
+                    vis.motorAudio.clip = Clip("sfx_robot_motor_loop");
+                    vis.motorAudio.volume = 0.35f;
+                    vis.motorAudio.minDistance = 1.5f;
+                    vis.motorAudio.maxDistance = 14f;
+                    vis.motorAudio.rolloffMode = AudioRolloffMode.Linear;
+                    n++;
+                }
+            });
+            Edit<PlayerController>("PF_Player", pc =>
+            {
+                var src = pc.GetComponent<AudioSource>();
+                if (src == null) src = pc.gameObject.AddComponent<AudioSource>();
+                src.playOnAwake = false;
+                src.spatialBlend = 0f;
+                src.volume = 0.35f;
+                pc.footstepSource = src;
+                pc.footstepClips = new[] { Clip("sfx_footstep_1"), Clip("sfx_footstep_2"), Clip("sfx_footstep_3") }
+                    .Where(c => c != null).ToArray();
+                n++;
+            });
+            log.AppendLine("audio assigned on " + n + " prefabs");
+        }
+
+        static void Edit<T>(string prefabName, System.Action<T> change) where T : Component
+        {
+            string path = PrefabDir + "/" + prefabName + ".prefab";
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var c = root.GetComponent<T>();
+                if (c != null) change(c);
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
         public static Bounds Bounds(GameObject go)

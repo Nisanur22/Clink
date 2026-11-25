@@ -193,3 +193,6 @@ Keep these class names so the code matches our documents.
 - Robots cannot leave their room: corridors have no robot NavMesh (NavMeshModifierVolume, Not Walkable).
 - Robot model: Robot Sphere scaled to 1.3 m, wrapped in PF_Robot (its demo script RobotFreeAnim is removed there).
 - Total: 3 robots, 3 cells, 7 scraps, 2 plates, 3 doors, 3 checkpoints, 1 exit panel.
+- Audio (placeholders, synthesised by Tools/make_sfx.py, team-owned): sfx_scrap_impact, sfx_footstep_1-3,
+  sfx_door_slide, sfx_plate_click, sfx_cell_pickup, sfx_robot_motor_loop (pitch follows robot state),
+  amb_lab_loop, sfx_capture_alarm.

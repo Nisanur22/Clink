@@ -26,6 +26,9 @@ namespace Clink.Core
         [Tooltip("Seconds the ! stays on screen before the player is sent back.")]
         public float captureDelay = 1.2f;
         public string mainMenuScene = "Scene_MainMenu";
+        [Tooltip("Played when the robot catches the player.")]
+        public AudioClip caughtClip;
+        public AudioSource sfxSource;
 
         float startTime;
         float winTime;
@@ -59,6 +62,7 @@ namespace Clink.Core
             respawnAt = Time.unscaledTime + captureDelay;
             var pc = FindAnyObjectByType<PlayerController>();
             if (pc != null) pc.controlsEnabled = false;
+            if (sfxSource != null && caughtClip != null) sfxSource.PlayOneShot(caughtClip);
             OnCaught?.Invoke();
         }
 

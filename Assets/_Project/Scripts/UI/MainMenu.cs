@@ -15,7 +15,7 @@ namespace Clink.UI
             "Bünyamin Aslan · Yusuf Berk Şahan · Özge Ceren Tekatlı · Nisanur Yılmaz\n\n" +
             "Laboratory_Pack — Unity Asset Store (Standard Unity Asset Store EULA)\n" +
             "\"Robot Sphere\" by Razgrizzz Demon — Unity Asset Store (Standard Unity Asset Store EULA)\n" +
-            "Sounds: [to be filled in with each sound and its licence]\n\n" +
+            "Sound effects: synthesised by our own script (Tools/make_sfx.py, written with Claude) — team-owned\n\n" +
             "Made with AI assistance (Claude, Anthropic); see our prompt log.";
 
         GameObject menuRoot, creditsRoot;

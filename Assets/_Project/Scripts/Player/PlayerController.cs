@@ -12,6 +12,10 @@ namespace Clink.Player
         public Transform cameraPivot;
         public bool controlsEnabled = true;
 
+        [Header("Audio (optional)")]
+        public AudioSource footstepSource;
+        public AudioClip[] footstepClips;
+
         [Header("Testing (overrides input when set)")]
         public bool useSimulatedInput;
         public Vector2 simulatedMove;
@@ -107,6 +111,11 @@ namespace Clink.Player
                 stepTimer = 0f;
                 FootstepsEmitted++;
                 SoundEventBus.Emit(transform.position, tuning.walkingRadius, SoundType.Footstep);
+                if (footstepSource != null && footstepClips != null && footstepClips.Length > 0)
+                {
+                    footstepSource.pitch = Random.Range(0.92f, 1.08f);
+                    footstepSource.PlayOneShot(footstepClips[Random.Range(0, footstepClips.Length)]);
+                }
             }
         }
 

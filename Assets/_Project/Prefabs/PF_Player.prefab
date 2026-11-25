@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 296106477934452341}
   - component: {fileID: 3606215766877416574}
   - component: {fileID: 8340169446473599448}
+  - component: {fileID: 8773831743643309671}
   m_Layer: 0
   m_Name: PF_Player
   m_TagString: Player
@@ -213,6 +214,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Clink.Runtime::Clink.Player.PlayerController
   cameraPivot: {fileID: 16807102122201838}
   controlsEnabled: 1
+  footstepSource: {fileID: 8773831743643309671}
+  footstepClips:
+  - {fileID: 8300000, guid: efd67b7b771d6114fad5fe935d7d122f, type: 3}
+  - {fileID: 8300000, guid: 319f1f8abc3f0434d8ade4a2211bc33b, type: 3}
+  - {fileID: 8300000, guid: d7f4eca7d7956c3409621bc4ec36813b, type: 3}
   useSimulatedInput: 0
   simulatedMove: {x: 0, y: 0}
   simulatedSneak: 0
@@ -257,3 +263,100 @@ MonoBehaviour:
   m_EditorClassIdentifier: Clink.Runtime::Clink.Player.ScrapThrower
   scrapPrefab: {fileID: 2457025069021568404, guid: 9a182d5682aa09c4e98e7dab112d8ceb, type: 3}
   spawnForward: 0.6
+--- !u!82 &8773831743643309671
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878634671622536169}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 0.35
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
