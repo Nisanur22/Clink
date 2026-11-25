@@ -200,7 +200,10 @@ editor helper (`Assets/_Project/Editor/AgentBridge`).
 - **Unity upgraded 6000.0.25f1 → 6000.4.2f1** (team decision; 6000.0.25f1 also carried a security alert in Hub).
   Everyone must open the project with 6000.4.2f1 from now on.
 - P0: folders, tags (Robot, Scrap, PowerCell), layers (Robot, Interactable), `SO_GameTuning`, build list
-  (Scene_MainMenu, Scene_Game). SampleScene kept untouched, not in the build. Third-party folders untouched.
+  (Scene_MainMenu, Scene_Game). SampleScene kept untouched, not in the build.
+- Third-party folders: no file was edited by hand or by our scripts. **But the Unity 6000.4 upgrade itself re-saved
+  the Laboratory_Pack materials (.mat)** when the editor's URP material-upgrade prompt was accepted; those changes are
+  in the first commit. They are Unity's automatic format upgrade, not design changes.
 - P1–P5: all scripts from GAME_SPEC §10 written (Clink.Runtime). Prefabs PF_Player, PF_Robot (Robot Sphere scaled
   to 1.3 m, demo script removed, feet snapped to the floor at runtime), PF_Scrap, PF_PowerCell, PF_PressurePlate, PF_Door.
 - P6: Scene_Game generated from Laboratory_Pack by `Clink > Build Scene_Game` (layout in GAME_SPEC §11).

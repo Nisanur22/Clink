@@ -22,6 +22,7 @@ Read these before doing anything substantial:
   - `Assets/Laboratory_Pack/` — modular lab rooms, corridors, hatch doors, props.
   - `Assets/RobotSphere/` — "Robot Sphere" by Razgrizzz Demon, the robot model.
   When a change is needed, make a **prefab variant** inside `Assets/_Project/Prefabs/`.
+  (Exception already made: the 6000.4 upgrade re-saved Laboratory_Pack materials automatically, 25 Nov 2026.)
 - Our own work lives only under `Assets/_Project/`:
   ```
   Assets/_Project/
