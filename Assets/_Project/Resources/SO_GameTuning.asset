@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c254ec7c80d53a74fa415f1d441908b2, type: 3}
+  m_Name: SO_GameTuning
+  m_EditorClassIdentifier: Clink.Runtime::Clink.Core.GameTuning
+  walkSpeed: 3.5
+  sneakSpeed: 1.5
+  mouseSensitivity: 0.12
+  interactDistance: 2.5
+  footstepInterval: 0.5
+  maxScrapsCarried: 3
+  throwMaxRange: 12
+  throwCooldown: 0.5
+  walkingRadius: 3
+  sneakingRadius: 0
+  scrapImpactRadius: 10
+  cellPickupRadius: 4
+  plateClickRadius: 6
+  patrolSpeed: 1.5
+  investigateSpeed: 3
+  reactionDelay: 0.5
+  searchWait: 3.5
+  stuckTimeout: 3
+  captureRadius: 0.9
+  plateTriggerDelay: 0.2
+  doorStaysOpen: 8
+  doorOpenTime: 1

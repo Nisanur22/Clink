@@ -1,0 +1,92 @@
+// AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
+// Only the heavy robot can press it. Opens the linked door; the door closes 8 s after the robot leaves.
+using Clink.Core;
+using Clink.Robot;
+using Clink.Sound;
+using UnityEngine;
+
+namespace Clink.Puzzle
+{
+    public class PressurePlate : MonoBehaviour
+    {
+        public Door linkedDoor;
+        public Vector2 size = new Vector2(1.6f, 1.6f);
+        public Renderer indicator;
+        public AudioClip clickClip;
+
+        public bool IsPressed { get; private set; }
+        public bool RobotOnPlate { get; private set; }
+
+        GameTuning tuning;
+        float robotTime;
+        float releaseTime = -999f;
+        MaterialPropertyBlock mpb;
+        static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
+
+        void Awake()
+        {
+            tuning = GameTuning.Get();
+            mpb = new MaterialPropertyBlock();
+        }
+
+        void Update()
+        {
+            RobotOnPlate = false;
+            foreach (var r in RobotBrain.All)
+            {
+                if (IsOnPlate(r.transform.position)) { RobotOnPlate = true; break; }
+            }
+
+            if (RobotOnPlate)
+            {
+                robotTime += Time.deltaTime;
+                if (!IsPressed && robotTime >= tuning.plateTriggerDelay) Press();
+            }
+            else
+            {
+                if (robotTime > 0f) releaseTime = Time.time;
+                robotTime = 0f;
+                if (IsPressed && Time.time - releaseTime >= tuning.doorStaysOpen) Release();
+            }
+        }
+
+        public bool IsOnPlate(Vector3 worldPos)
+        {
+            Vector3 local = transform.InverseTransformPoint(worldPos);
+            return Mathf.Abs(local.x) <= size.x * 0.5f && Mathf.Abs(local.z) <= size.y * 0.5f && local.y > -0.5f && local.y < 2.5f;
+        }
+
+        void Press()
+        {
+            IsPressed = true;
+            SoundEventBus.Emit(transform.position, tuning.plateClickRadius, SoundType.PlateClick);
+            if (clickClip != null) AudioSource.PlayClipAtPoint(clickClip, transform.position);
+            if (linkedDoor != null) linkedDoor.SetOpen(true);
+            SetGlow(new Color(0.2f, 1f, 0.3f));
+        }
+
+        void Release()
+        {
+            IsPressed = false;
+            if (linkedDoor != null) linkedDoor.SetOpen(false);
+            SetGlow(new Color(1f, 0.55f, 0.1f));
+        }
+
+        void Start() { SetGlow(new Color(1f, 0.55f, 0.1f)); }
+
+        void SetGlow(Color c)
+        {
+            if (indicator == null) return;
+            indicator.GetPropertyBlock(mpb);
+            mpb.SetColor(EmissionId, c * 2f);
+            indicator.SetPropertyBlock(mpb);
+        }
+
+        void OnDrawGizmos()
+        {
+            Gizmos.matrix = transform.localToWorldMatrix;
+            Gizmos.color = new Color(1f, 0.8f, 0.1f, 0.6f);
+            Gizmos.DrawWireCube(new Vector3(0f, 0.05f, 0f), new Vector3(size.x, 0.1f, size.y));
+        }
+    }
+}

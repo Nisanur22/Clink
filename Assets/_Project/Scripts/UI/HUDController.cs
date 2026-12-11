@@ -1,0 +1,118 @@
+// AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
+// HUD from the GDD: Cells x/3, Scraps x/3, interaction prompt, capture flash.
+using Clink.Core;
+using Clink.Player;
+using Clink.Puzzle;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Clink.UI
+{
+    public class HUDController : MonoBehaviour
+    {
+        public PlayerInventory inventory;
+        public PlayerInteractor interactor;
+
+        public string CellsText => cellsText != null ? cellsText.text : "";
+        public string ScrapsText => scrapsText != null ? scrapsText.text : "";
+        public string PromptText => promptText != null ? promptText.text : "";
+        public string ObjectiveLine => objectiveText != null ? objectiveText.text : "";
+
+        Text cellsText, scrapsText, promptText, caughtText, objectiveText, controlsText;
+        Door closet2, closet3;
+        Image controlsBar;
+        float objectiveChangedAt;
+        const float ControlsHintSeconds = 20f;
+        const string ControlsLine =
+            "<color=#FFC23A>WASD</color> walk      <color=#FFC23A>Shift</color> sneak silently      <color=#FFC23A>E</color> pick up / use      " +
+            "<color=#FFC23A>Left mouse</color> throw scrap      <color=#FFC23A>R</color> restart room      <color=#FFC23A>Esc</color> pause";
+        Image flash;
+        RectTransform crosshair;
+        float flashUntil;
+
+        void Awake()
+        {
+            if (inventory == null) inventory = FindAnyObjectByType<PlayerInventory>();
+            if (interactor == null) interactor = FindAnyObjectByType<PlayerInteractor>();
+            var canvas = UIFactory.Canvas("HUD", 10).transform;
+            canvas.SetParent(transform, false);
+            cellsText = UIFactory.Text(canvas, "Cells", "", 40, TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(40, -30), new Vector2(400, 60));
+            scrapsText = UIFactory.Text(canvas, "Scraps", "", 40, TextAnchor.UpperRight, new Vector2(1, 1), new Vector2(-40, -30), new Vector2(400, 60));
+            promptText = UIFactory.Text(canvas, "Prompt", "", 34, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, -120), new Vector2(900, 60));
+            crosshair = UIFactory.Panel(canvas, "Crosshair", new Color(1, 1, 1, 0.7f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
+            crosshair.sizeDelta = new Vector2(6, 6);
+            flash = UIFactory.Panel(canvas, "CaptureFlash", new Color(0.8f, 0.05f, 0.02f, 0f), Vector2.zero, Vector2.one).GetComponent<Image>();
+            flash.raycastTarget = false;
+            caughtText = UIFactory.Text(canvas, "Caught", "", 64, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(1200, 100), true);
+            objectiveText = UIFactory.Text(canvas, "Objective", "", 30, TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(40, -90), new Vector2(1100, 50));
+            controlsBar = UIFactory.Panel(canvas, "ControlsBar", new Color(0f, 0f, 0f, 0.55f), new Vector2(0f, 0f), new Vector2(1f, 0f)).GetComponent<Image>();
+            controlsBar.rectTransform.pivot = new Vector2(0.5f, 0f);
+            controlsBar.rectTransform.sizeDelta = new Vector2(0f, 64f);
+            controlsBar.rectTransform.anchoredPosition = new Vector2(0f, 16f);
+            controlsBar.raycastTarget = false;
+            controlsText = UIFactory.Text(canvas, "Controls", ControlsLine,
+                28, TextAnchor.MiddleCenter, new Vector2(0.5f, 0f), new Vector2(0, 28), new Vector2(1800, 40));
+            foreach (var d in FindObjectsByType<Door>())
+            {
+                if (d.name == "Door_Room2") closet2 = d;
+                if (d.name == "Door_Room3") closet3 = d;
+            }
+        }
+
+        void OnEnable()
+        {
+            if (GameManager.Instance != null) GameManager.Instance.OnCaught += OnCaught;
+        }
+
+        void Start()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.OnCaught -= OnCaught;
+                GameManager.Instance.OnCaught += OnCaught;
+            }
+        }
+
+        void OnDisable()
+        {
+            if (GameManager.Instance != null) GameManager.Instance.OnCaught -= OnCaught;
+        }
+
+        void OnCaught()
+        {
+            flashUntil = Time.unscaledTime + 1.0f;
+        }
+
+        void Update()
+        {
+            int cells = inventory != null ? inventory.Cells : 0;
+            int inserted = GameManager.Instance != null ? GameManager.Instance.CellsInserted : 0;
+            cellsText.text = "Cells " + (cells + inserted) + "/" + GameManager.CellsNeeded;
+            scrapsText.text = "Scraps: " + (inventory != null ? inventory.Scraps : 0) + "/" + (inventory != null ? inventory.MaxScraps : 3);
+            promptText.text = interactor != null ? interactor.CurrentPrompt : "";
+
+            float a = Mathf.Clamp01((flashUntil - Time.unscaledTime) / 1.0f);
+            flash.color = new Color(0.8f, 0.05f, 0.02f, a * 0.45f);
+            caughtText.text = a > 0f ? "The Listener caught you!" : "";
+
+            int room = CheckpointManager.Instance != null ? CheckpointManager.Instance.CurrentRoom : 1;
+            Door closet = room == 2 ? closet2 : room == 3 ? closet3 : null;
+            string obj = ObjectiveText.For(room, cells + inserted, inserted, inventory != null ? inventory.Scraps : 0, closet != null && closet.IsOpen);
+            if (obj != objectiveText.text) { objectiveText.text = obj; objectiveChangedAt = Time.unscaledTime; }
+            // a new objective pulses yellow for a moment so the player notices it
+            float pulse = Mathf.Clamp01(1f - (Time.unscaledTime - objectiveChangedAt) / 2f);
+            objectiveText.color = Color.Lerp(new Color(0.85f, 0.9f, 1f, 0.9f), new Color(1f, 0.85f, 0.2f, 1f), pulse);
+            float since = Time.timeSinceLevelLoad;
+            float hintAlpha = Mathf.Clamp01((ControlsHintSeconds - since) / 3f);
+            controlsText.color = new Color(1f, 1f, 1f, hintAlpha);
+            // rich-text colour tags ignore the Text alpha, so the key names get the fade written into their tag
+            string keyAlpha = ((int)(255 * hintAlpha)).ToString("X2");
+            if (hintAlpha > 0f || controlsText.text.Length > 0)
+                controlsText.text = hintAlpha > 0f ? ControlsLine.Replace("#FFC23A>", "#FFC23A" + keyAlpha + ">") : "";
+            controlsBar.color = new Color(0f, 0f, 0f, 0.55f * hintAlpha);
+            bool hide = GameManager.Instance != null && GameManager.Instance.HasWon;
+            cellsText.enabled = scrapsText.enabled = promptText.enabled = objectiveText.enabled = controlsText.enabled = controlsBar.enabled = !hide;
+            crosshair.gameObject.SetActive(!hide);
+        }
+    }
+}
