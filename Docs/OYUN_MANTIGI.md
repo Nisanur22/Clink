@@ -98,7 +98,19 @@ Robot (3 m/sn) her zaman yürüyen oyuncudan (3,5 m/sn) yavaştır. Bu bir testl
 - *Yeni*: Sol üstte **"şimdi ne yapmalıyım" görev satırı**. Odaya, hücre ve hurda sayısına ve dolabın açık olup olmamasına göre değişir. Görev değişince kısa süre sarı yanıp söner.
 - *Yeni*: Oyunun ilk 20 saniyesinde altta **kontroller satırı** gösterilir.
 - Yakalanınca ekran kırmızı yanıp söner ve *"The Listener caught you!"* yazısı çıkar.
-- Ana menü: Start, *Yeni* **How to Play**, Credits, Quit.
+- Ana menü: Start game, How to play, Credits, Quit. Fare veya klavyeyle (oklar, Enter, Esc) kullanılır.
+
+**Arayüz tasarımı (26 Kasım)**
+- Renkler laboratuvarın kendisinden alındı:
+  - çelik mavisi #1C252D
+  - duvar şeritlerindeki tehlike turuncusu #F0731E
+  - plakanın sinyal sarısı #FFC23A (seçili menü satırı ve tuş adları)
+  - robot ses halkalarının camgöbeği #74E0F5
+- Font: **Chakra Petch** (Google Fonts reposundan, SIL Open Font License; `Resources/UI`).
+- Ana menünün arka planı oyunun kendi laboratuvarından alınmış, karartılmış bir kare. Başlık ve menü solda koyu bir sütunda.
+- Bir satır seçilince küçük bir "clink" sesi çalar ve başlıktan camgöbeği bir ses halkası yayılır (oyundaki duyma halkası gibi).
+- Duraklat ve bitiş ekranları aynı düzende. Bitiş ekranında süre ve yakalanma sayısı tek bir cümleyle yazılır.
+- `MenuUiTest` testi menüyü, How to play sayfasını, HUD'u ve duraklat menüsünü açar, ekran görüntülerini `AgentBridge/shots/ui_*.png` olarak kaydeder.
 
 ## 9. Ses efektleri
 

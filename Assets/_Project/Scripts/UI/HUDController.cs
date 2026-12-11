@@ -23,6 +23,9 @@ namespace Clink.UI
         Image controlsBar;
         float objectiveChangedAt;
         const float ControlsHintSeconds = 20f;
+        const string ControlsLine =
+            "<color=#FFC23A>WASD</color> walk      <color=#FFC23A>Shift</color> sneak silently      <color=#FFC23A>E</color> pick up / use      " +
+            "<color=#FFC23A>Left mouse</color> throw scrap      <color=#FFC23A>R</color> restart room      <color=#FFC23A>Esc</color> pause";
         Image flash;
         RectTransform crosshair;
         float flashUntil;
@@ -40,14 +43,14 @@ namespace Clink.UI
             crosshair.sizeDelta = new Vector2(6, 6);
             flash = UIFactory.Panel(canvas, "CaptureFlash", new Color(0.8f, 0.05f, 0.02f, 0f), Vector2.zero, Vector2.one).GetComponent<Image>();
             flash.raycastTarget = false;
-            caughtText = UIFactory.Text(canvas, "Caught", "", 64, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(1200, 100));
+            caughtText = UIFactory.Text(canvas, "Caught", "", 64, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(1200, 100), true);
             objectiveText = UIFactory.Text(canvas, "Objective", "", 30, TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(40, -90), new Vector2(1100, 50));
             controlsBar = UIFactory.Panel(canvas, "ControlsBar", new Color(0f, 0f, 0f, 0.55f), new Vector2(0f, 0f), new Vector2(1f, 0f)).GetComponent<Image>();
             controlsBar.rectTransform.pivot = new Vector2(0.5f, 0f);
             controlsBar.rectTransform.sizeDelta = new Vector2(0f, 64f);
             controlsBar.rectTransform.anchoredPosition = new Vector2(0f, 16f);
             controlsBar.raycastTarget = false;
-            controlsText = UIFactory.Text(canvas, "Controls", "WASD move  ·  Shift sneak (silent)  ·  E pick up / use  ·  Left Mouse throw scrap  ·  R restart room  ·  Esc pause",
+            controlsText = UIFactory.Text(canvas, "Controls", ControlsLine,
                 28, TextAnchor.MiddleCenter, new Vector2(0.5f, 0f), new Vector2(0, 28), new Vector2(1800, 40));
             foreach (var d in FindObjectsByType<Door>())
             {
@@ -102,6 +105,10 @@ namespace Clink.UI
             float since = Time.timeSinceLevelLoad;
             float hintAlpha = Mathf.Clamp01((ControlsHintSeconds - since) / 3f);
             controlsText.color = new Color(1f, 1f, 1f, hintAlpha);
+            // rich-text colour tags ignore the Text alpha, so the key names get the fade written into their tag
+            string keyAlpha = ((int)(255 * hintAlpha)).ToString("X2");
+            if (hintAlpha > 0f || controlsText.text.Length > 0)
+                controlsText.text = hintAlpha > 0f ? ControlsLine.Replace("#FFC23A>", "#FFC23A" + keyAlpha + ">") : "";
             controlsBar.color = new Color(0f, 0f, 0f, 0.55f * hintAlpha);
             bool hide = GameManager.Instance != null && GameManager.Instance.HasWon;
             cellsText.enabled = scrapsText.enabled = promptText.enabled = objectiveText.enabled = controlsText.enabled = controlsBar.enabled = !hide;

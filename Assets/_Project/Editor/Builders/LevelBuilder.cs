@@ -448,7 +448,15 @@ namespace Clink.EditorTools
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.05f, 0.06f, 0.08f);
             camGo.AddComponent<AudioListener>();
-            new GameObject("MainMenu").AddComponent<MainMenu>();
+            var menu = new GameObject("MainMenu").AddComponent<MainMenu>();
+            menu.selectClip = ProjectSetup.Clip("sfx_plate_click");
+            menu.confirmClip = ProjectSetup.Clip("sfx_scrap_impact");
+            var amb = menu.gameObject.AddComponent<AudioSource>();
+            amb.clip = ProjectSetup.Clip("amb_lab_loop");
+            amb.loop = true;
+            amb.playOnAwake = true;
+            amb.volume = 0.25f;
+            amb.spatialBlend = 0f;
             EditorSceneManager.SaveScene(scene, MenuScenePath);
         }
 

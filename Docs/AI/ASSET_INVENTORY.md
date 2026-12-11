@@ -203,3 +203,10 @@ Generated from the project on 25 Nov 2026 (renderer bounds at scale 1, metres). 
 | Prefab | Notes |
 |---|---|
 | Assets/RobotSphere/Assets/Prefab/robotSphere.prefab | 4.1 × 5.1 × 5.1 m closed; Animator `robotSphereAnmCont` (bools Open_Anim, Walk_Anim, Roll_Anim); demo script RobotFreeAnim (legacy input, overrides rotation — removed in PF_Robot). Wrapped and scaled ×0.256 in PF_Robot. |
+
+## UI font and menu art (26 Nov 2026)
+| Asset | Source | Licence |
+|---|---|---|
+| Chakra Petch Medium/Bold (`Assets/_Project/Resources/UI/*.ttf`) | github.com/google/fonts, ofl/chakrapetch | SIL Open Font License 1.1 (`ChakraPetch_OFL.txt` next to the fonts) |
+| `Resources/UI/menu_bg.png` | Our own render of Scene_Game (Room 2), colour-graded by script | Team-owned (shows Laboratory_Pack + Robot Sphere assets, Asset Store EULA) |
+

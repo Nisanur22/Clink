@@ -11,17 +11,21 @@ namespace Clink.UI
         public bool IsPaused { get; private set; }
         PlayerController player;
         GameObject root;
+        UnityEngine.UI.Button resume;
 
         void Awake()
         {
             player = FindAnyObjectByType<PlayerController>();
             var canvas = UIFactory.Canvas("PauseMenu", 50).transform;
             canvas.SetParent(transform, false);
-            root = UIFactory.Panel(canvas, "Dim", new Color(0.02f, 0.03f, 0.05f, 0.75f), Vector2.zero, Vector2.one).gameObject;
-            UIFactory.Text(root.transform, "Title", "Paused", 72, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 220), new Vector2(800, 120));
-            UIFactory.Button(root.transform, "Resume", new Vector2(0, 60), Resume);
-            UIFactory.Button(root.transform, "Restart", new Vector2(0, -30), () => { SetPaused(false); GameManager.Instance?.ReloadLevel(); });
-            UIFactory.Button(root.transform, "Main menu", new Vector2(0, -120), () => { SetPaused(false); GameManager.Instance?.GoToMainMenu(); });
+            root = UIFactory.Panel(canvas, "Dim", Palette.Steel.A(0.82f), Vector2.zero, Vector2.one).gameObject;
+            UIFactory.Gradient(root.transform, "Column", Palette.Steel.A(0.9f), Palette.Steel.A(0f), Vector2.zero, new Vector2(0.6f, 1f));
+            UIFactory.Text(root.transform, "Title", "Paused", 110, TextAnchor.UpperLeft, new Vector2(0f, 1f), new Vector2(112f, -250f), new Vector2(900f, 140f), true);
+            var col = UIFactory.Column(root.transform, "Rows", new Vector2(110f, -430f), 640f);
+            resume = UIFactory.MenuItem(col, "Resume", Resume);
+            var restart = UIFactory.MenuItem(col, "Restart level", () => { SetPaused(false); GameManager.Instance?.ReloadLevel(); });
+            var menu = UIFactory.MenuItem(col, "Main menu", () => { SetPaused(false); GameManager.Instance?.GoToMainMenu(); });
+            UIFactory.LinkVertical(resume, restart, menu);
             root.SetActive(false);
         }
 
@@ -40,6 +44,7 @@ namespace Clink.UI
         {
             IsPaused = paused;
             root.SetActive(paused);
+            if (paused) UIFactory.Select(resume);
             Time.timeScale = paused ? 0f : 1f;
             Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = paused;

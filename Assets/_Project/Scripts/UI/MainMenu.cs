@@ -1,6 +1,9 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
-// Main menu scene: Start, Credits, Quit.
+// Main menu scene. A still of our own lab is the background; a dark steel column on the left holds the title and
+// the menu rows. Selecting a row plays a small "clink" and sends a sound ring out of the title, the way the robots
+// hear the world. Mouse and keyboard (arrows / W S, Enter, Esc) both work.
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -9,67 +12,190 @@ namespace Clink.UI
     public class MainMenu : MonoBehaviour
     {
         public string gameScene = "Scene_Game";
-        [TextArea(6, 20)]
-        public string credits =
-            "CLINK — by Clinkers\n" +
-            "Bünyamin Aslan · Yusuf Berk Şahan · Özge Ceren Tekatlı · Nisanur Yılmaz\n\n" +
-            "Laboratory_Pack — Unity Asset Store (Standard Unity Asset Store EULA)\n" +
-            "\"Robot Sphere\" by Razgrizzz Demon — Unity Asset Store (Standard Unity Asset Store EULA)\n" +
-            "Sound effects: synthesised by our own script (Tools/make_sfx.py, written with Claude) — team-owned\n\n" +
-            "Made with AI assistance (Claude, Anthropic); see our prompt log.";
+        [Tooltip("Short sound when a row gets selected.")]
+        public AudioClip selectClip;
+        [Tooltip("Sound when a row is pressed.")]
+        public AudioClip confirmClip;
+
+        public const string Credits =
+            "<b>Clink</b> is made by the Clinkers team:\n" +
+            "Bünyamin Aslan, Yusuf Berk Şahan, Özge Ceren Tekatlı, Nisanur Yılmaz\n\n" +
+            "<color=#9AA8B4>Art</color>\n" +
+            "Laboratory_Pack and \"Robot Sphere\" by Razgrizzz Demon, from the Unity Asset Store (Standard EULA)\n\n" +
+            "<color=#9AA8B4>Sound</color>\n" +
+            "All effects made by our own script (Tools/make_sfx.py), owned by the team\n\n" +
+            "<color=#9AA8B4>Font</color>\n" +
+            "Chakra Petch by Cadson Demak, SIL Open Font License\n\n" +
+            "<color=#9AA8B4>AI use</color>\n" +
+            "Built with help from Claude (Anthropic). Every prompt is in our prompt log.";
 
         public const string HowToPlay =
-            "HOW TO PLAY\n\n" +
-            "You are Clink, a small robot. Collect the 3 power cells and escape the lab.\n\n" +
-            "The guard robots are blind – they hunt by SOUND.\n" +
-            "Walking makes footsteps they can hear. Hold SHIFT to sneak silently.\n\n" +
-            "Pick up scrap metal (E) and throw it (Left Mouse). The robot goes to the noise.\n" +
-            "Some cells are behind closet doors. Only a heavy robot can press the glowing plate –\n" +
-            "throw scrap onto the plate, and run for the cell while the door is open.\n\n" +
-            "Put all 3 cells into the exit panel (E) to open the exit.\n" +
-            "Caught? You go back to the start of the room.   R = restart room   Esc = pause";
+            "You are Clink, a small maintenance robot locked in the lab. Find the three power cells " +
+            "and put them in the exit panel to get out.\n\n" +
+            "The guard robots are blind. They hunt by <color=#74E0F5>sound</color>.\n\n" +
+            "<color=#FFC23A>WASD</color>  walk. Every step can be heard.\n" +
+            "<color=#FFC23A>Shift</color>  sneak. Slow, but silent.\n" +
+            "<color=#FFC23A>E</color>  pick up scrap, take a cell, use the exit panel.\n" +
+            "<color=#FFC23A>Left mouse</color>  throw scrap. The robot runs to the noise.\n\n" +
+            "Two cells are in locked closets. Only a heavy robot can press the glowing plate that opens them: " +
+            "throw scrap onto the plate, then run for the cell.\n\n" +
+            "Caught? You start the room again.  <color=#FFC23A>R</color> restarts the room, <color=#FFC23A>Esc</color> pauses.";
 
-        GameObject menuRoot, creditsRoot, howRoot;
+        GameObject menuRoot, howRoot, creditsRoot;
+        Button firstMenuItem, howBack, creditsBack;
+        SoundRingUI rings;
+        AudioSource audioSource;
+        bool loading;
 
         void Awake()
         {
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0f;
+
             var canvas = UIFactory.Canvas("MainMenu", 0).transform;
             canvas.SetParent(transform, false);
-            UIFactory.Panel(canvas, "Bg", new Color(0.05f, 0.06f, 0.08f, 0.6f), Vector2.zero, Vector2.one);
-            menuRoot = new GameObject("Menu", typeof(RectTransform));
-            menuRoot.transform.SetParent(canvas, false);
-            var mr = menuRoot.GetComponent<RectTransform>();
-            mr.anchorMin = Vector2.zero; mr.anchorMax = Vector2.one; mr.offsetMin = mr.offsetMax = Vector2.zero;
-            var title = UIFactory.Text(menuRoot.transform, "Title", "CLINK", 160, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 260), new Vector2(1200, 200));
-            title.color = new Color(1f, 0.6f, 0.2f);
-            UIFactory.Text(menuRoot.transform, "Tag", "Every sound is a choice.", 36, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 150), new Vector2(1200, 60));
-            UIFactory.Button(menuRoot.transform, "Start", new Vector2(0, 20), () => SceneManager.LoadScene(gameScene));
-            UIFactory.Button(menuRoot.transform, "How to Play", new Vector2(0, -70), () => ShowPanel(howRoot, true));
-            UIFactory.Button(menuRoot.transform, "Credits", new Vector2(0, -160), () => ShowCredits(true));
-            UIFactory.Button(menuRoot.transform, "Quit", new Vector2(0, -250), Quit);
+            BuildBackground(canvas);
 
-            howRoot = UIFactory.Panel(canvas, "HowToPlay", new Color(0.03f, 0.04f, 0.05f, 0.95f), Vector2.zero, Vector2.one).gameObject;
-            var ht = UIFactory.Text(howRoot.transform, "Text", HowToPlay, 32, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(1600, 640));
-            ht.horizontalOverflow = HorizontalWrapMode.Wrap;
-            UIFactory.Button(howRoot.transform, "Back", new Vector2(0, -330), () => ShowPanel(howRoot, false));
-            howRoot.SetActive(false);
+            // the sound rings sit behind the text, centred on the "C" of the title
+            var ringHolder = new GameObject("TitleRings", typeof(RectTransform));
+            ringHolder.transform.SetParent(canvas, false);
+            var rh = ringHolder.GetComponent<RectTransform>();
+            rh.anchorMin = rh.anchorMax = new Vector2(0f, 1f);
+            rh.anchoredPosition = new Vector2(190f, -250f);
+            rings = ringHolder.AddComponent<SoundRingUI>();
 
-            creditsRoot = UIFactory.Panel(canvas, "Credits", new Color(0.03f, 0.04f, 0.05f, 0.95f), Vector2.zero, Vector2.one).gameObject;
-            var ct = UIFactory.Text(creditsRoot.transform, "Text", credits, 34, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 80), new Vector2(1600, 600));
-            ct.horizontalOverflow = HorizontalWrapMode.Wrap;
-            UIFactory.Button(creditsRoot.transform, "Back", new Vector2(0, -330), () => ShowCredits(false));
-            creditsRoot.SetActive(false);
+            var title = UIFactory.Text(canvas, "Title", "CLINK", 210, TextAnchor.UpperLeft, new Vector2(0f, 1f), new Vector2(112f, -110f), new Vector2(1000f, 240f), true);
+            title.color = Palette.Paper;
+            var tag = UIFactory.Text(canvas, "Tagline", "Every sound is a choice.", 36, TextAnchor.UpperLeft, new Vector2(0f, 1f), new Vector2(124f, -360f), new Vector2(900f, 50f));
+            tag.color = Palette.Hazard;
+            var foot = UIFactory.Text(canvas, "Footer", "A Clinkers game, 2026", 22, TextAnchor.LowerLeft, new Vector2(0f, 0f), new Vector2(124f, 48f), new Vector2(1200f, 30f));
+            foot.color = Palette.Muted;
+
+            // main rows
+            menuRoot = Layer(canvas, "Menu");
+            var col = UIFactory.Column(menuRoot.transform, "Rows", new Vector2(110f, -470f), 640f);
+            firstMenuItem = UIFactory.MenuItem(col, "Start game", () => Confirm(StartGame));
+            var how = UIFactory.MenuItem(col, "How to play", () => Confirm(() => Show(howRoot, howBack)));
+            var cred = UIFactory.MenuItem(col, "Credits", () => Confirm(() => Show(creditsRoot, creditsBack)));
+            var quit = UIFactory.MenuItem(col, "Quit", () => Confirm(Quit));
+            UIFactory.LinkVertical(firstMenuItem, how, cred, quit);
+
+            howRoot = InfoPage(canvas, "How to play", HowToPlay, out howBack);
+            creditsRoot = InfoPage(canvas, "Credits", Credits, out creditsBack);
+
+            MenuItemFx.Selected += OnRowSelected;
         }
 
-        void ShowCredits(bool on) { ShowPanel(creditsRoot, on); }
+        void Start() { Show(menuRoot, firstMenuItem, silent: true); }
 
-        void ShowPanel(GameObject panel, bool on)
+        void OnDestroy() { MenuItemFx.Selected -= OnRowSelected; }
+
+        void Update()
         {
-            panel.SetActive(on);
-            menuRoot.SetActive(!on);
+            var kb = Keyboard.current;
+            if (kb != null && kb.escapeKey.wasPressedThisFrame && (howRoot.activeSelf || creditsRoot.activeSelf)) CloseInfo();
+        }
+
+        void BuildBackground(Transform canvas)
+        {
+            var bgTex = Resources.Load<Texture2D>("UI/menu_bg");
+            var bg = new GameObject("Background", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter));
+            bg.transform.SetParent(canvas, false);
+            var ri = bg.GetComponent<RawImage>();
+            ri.raycastTarget = false;
+            if (bgTex != null)
+            {
+                ri.texture = bgTex;
+                var fit = bg.GetComponent<AspectRatioFitter>();
+                fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                fit.aspectRatio = (float)bgTex.width / bgTex.height;
+            }
+            else ri.color = Palette.Steel;
+            // steel column on the left fading into the picture; a light veil over the rest
+            UIFactory.Gradient(canvas, "Column", Palette.Steel.A(0.97f), Palette.Steel.A(0f), new Vector2(0f, 0f), new Vector2(0.72f, 1f));
+            var veil = UIFactory.Panel(canvas, "Veil", Palette.Steel.A(0.25f), Vector2.zero, Vector2.one);
+            veil.SetAsFirstSibling();
+            bg.transform.SetAsFirstSibling();
+        }
+
+        GameObject Layer(Transform canvas, string name)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.transform.SetParent(canvas, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero;
+            return go;
+        }
+
+        // Info pages open in a panel to the right of the menu, over the lab picture; the menu stays visible.
+        GameObject InfoPage(Transform canvas, string heading, string body, out Button back)
+        {
+            // stretches with the screen height: top 120 px, bottom 90 px; Back sits at the panel's bottom edge
+            var panel = UIFactory.Panel(canvas, heading, Palette.Steel.A(0.93f), new Vector2(0f, 0f), new Vector2(0f, 1f));
+            panel.pivot = new Vector2(0f, 1f);
+            panel.offsetMin = new Vector2(760f, 90f);
+            panel.offsetMax = new Vector2(760f + 1060f, -120f);
+            var edge = UIFactory.Panel(panel, "Edge", Palette.Hazard, new Vector2(0f, 0f), new Vector2(0f, 1f));
+            edge.sizeDelta = new Vector2(4f, 0f);
+            edge.pivot = new Vector2(0f, 0.5f);
+            var h = UIFactory.Text(panel, "Heading", heading, 50, TextAnchor.UpperLeft, new Vector2(0f, 1f), new Vector2(52f, -36f), new Vector2(960f, 66f), true);
+            h.color = Palette.Paper;
+            var t = UIFactory.Text(panel, "Body", body, 26, TextAnchor.UpperLeft, new Vector2(0f, 1f), new Vector2(52f, -118f), new Vector2(960f, 560f));
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            t.lineSpacing = 1.08f;
+            t.color = Palette.Paper.A(0.92f);
+            var col = UIFactory.Column(panel, "Rows", new Vector2(40f, 0f), 400f);
+            col.anchorMin = col.anchorMax = col.pivot = new Vector2(0f, 0f);
+            col.anchoredPosition = new Vector2(40f, 92f); // rows hang down from the column top
+            back = UIFactory.MenuItem(col, "Back", () => Confirm(CloseInfo), 34);
+            panel.gameObject.SetActive(false);
+            return panel.gameObject;
+        }
+
+        Button openedFrom;
+
+        void Show(GameObject page, Button select, bool silent = false)
+        {
+            if (page != menuRoot) openedFrom = EventSystemSelected();
+            howRoot.SetActive(page == howRoot);
+            creditsRoot.SetActive(page == creditsRoot);
+            muteNextSelect = silent;
+            UIFactory.Select(select);
+        }
+
+        void CloseInfo() { Show(menuRoot, openedFrom != null ? openedFrom : firstMenuItem); }
+
+        static Button EventSystemSelected()
+        {
+            var es = UnityEngine.EventSystems.EventSystem.current;
+            return es != null && es.currentSelectedGameObject != null ? es.currentSelectedGameObject.GetComponent<Button>() : null;
+        }
+
+        bool muteNextSelect;
+
+        void OnRowSelected(MenuItemFx row)
+        {
+            if (muteNextSelect) { muteNextSelect = false; return; }
+            rings.Pulse(1f);
+            if (selectClip != null) audioSource.PlayOneShot(selectClip, 0.35f);
+        }
+
+        void Confirm(System.Action action)
+        {
+            if (loading) return;
+            if (confirmClip != null) audioSource.PlayOneShot(confirmClip, 0.6f);
+            rings.Pulse(1.4f);
+            action();
+        }
+
+        void StartGame()
+        {
+            loading = true;
+            SceneManager.LoadScene(gameScene);
         }
 
         void Quit()
