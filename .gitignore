@@ -9,3 +9,6 @@
 
 # Agent bridge working files (not part of the game)
 /[Aa]gent[Bb]ridge/
+*.csproj
+*.sln
+.vsconfig
