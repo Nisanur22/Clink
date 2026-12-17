@@ -229,4 +229,5 @@ MonoBehaviour:
   linkedDoor: {fileID: 0}
   size: {x: 1.6, y: 1.6}
   indicator: {fileID: 4165168166206178281}
-  clickClip: {fileID: 8300000, guid: 67ff0518ea3309746b47eb7fac64ed56, type: 3}
+  clickClip: {fileID: 8300000, guid: e075b582fb0cc6b4485f888ba08bbe6a, type: 3}
+  clickVolume: 1

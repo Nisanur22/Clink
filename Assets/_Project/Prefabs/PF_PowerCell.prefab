@@ -439,4 +439,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8771800bdf538224d84a0072ce43d990, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Clink.Runtime::Clink.Puzzle.PowerCell
-  pickupClip: {fileID: 8300000, guid: 7ee28451e4a5a8845bf9aaac351c698e, type: 3}
+  pickupClip: {fileID: 8300000, guid: 485a1e61b71e37a458ce1657875b13b7, type: 3}
+  pickupVolume: 0.86

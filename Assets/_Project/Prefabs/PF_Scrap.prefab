@@ -74,7 +74,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cc76f3360ea10e4e8f2f432a966083f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Clink.Runtime::Clink.Puzzle.MetalPiece
-  impactClip: {fileID: 8300000, guid: 0f945d624e7f4db42ab73d3fc5837f3f, type: 3}
+  impactClip: {fileID: 8300000, guid: 224289f2d3303e04f9b7c092a12d7f11, type: 3}
+  impactVolume: 0.8
+  pickupClip: {fileID: 8300000, guid: 232de6ce34027d24aa6ba1ce09377159, type: 3}
+  pickupVolume: 1
 --- !u!1 &1659194116408553455
 GameObject:
   m_ObjectHideFlags: 0

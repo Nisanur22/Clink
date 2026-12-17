@@ -1,4 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
+// AI-assisted: Claude (Anthropic), 2026-12-17 (volume). Reviewed by: Özge Ceren.
 // Only the heavy robot can press it. Opens the linked door; the door closes 8 s after the robot leaves.
 using Clink.Core;
 using Clink.Robot;
@@ -13,6 +14,7 @@ namespace Clink.Puzzle
         public Vector2 size = new Vector2(1.6f, 1.6f);
         public Renderer indicator;
         public AudioClip clickClip;
+        [Range(0f, 1f)] public float clickVolume = 1f;
 
         public bool IsPressed { get; private set; }
         public bool RobotOnPlate { get; private set; }
@@ -60,7 +62,7 @@ namespace Clink.Puzzle
         {
             IsPressed = true;
             SoundEventBus.Emit(transform.position, tuning.plateClickRadius, SoundType.PlateClick);
-            SfxPlayer.PlayAt(clickClip, transform.position, 1f, 0f);
+            SfxPlayer.PlayAt(clickClip, transform.position, clickVolume, 0f);
             if (linkedDoor != null) linkedDoor.SetOpen(true);
             SetGlow(new Color(0.2f, 1f, 0.3f));
         }

@@ -1,7 +1,9 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
+// AI-assisted: Claude (Anthropic), 2026-12-17 (throw sound). Reviewed by: Özge Ceren.
 // Left click throws a carried scrap where the camera aims; it lands in an arc and makes noise.
 using Clink.Core;
 using Clink.Puzzle;
+using Clink.Sound;
 using UnityEngine;
 
 namespace Clink.Player
@@ -26,6 +28,9 @@ namespace Clink.Player
     {
         public MetalPiece scrapPrefab;
         public float spawnForward = 0.6f;
+        [Tooltip("Played when the player throws (left click).")]
+        public AudioClip throwClip;
+        [Range(0f, 1f)] public float throwVolume = 1f;
         public int ThrowsDone { get; private set; }
 
         PlayerController controller;
@@ -57,6 +62,7 @@ namespace Clink.Player
             var piece = Instantiate(scrapPrefab, pos, Random.rotation);
             float speed = ThrowMath.SpeedForRange(tuning.throwMaxRange, Physics.gravity.y);
             piece.Launch(cam.forward * speed, GetComponent<CharacterController>());
+            SfxPlayer.PlayAt(throwClip, pos, throwVolume);
             ThrowsDone++;
             return true;
         }

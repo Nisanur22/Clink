@@ -2353,6 +2353,8 @@ MonoBehaviour:
   mainMenuScene: Scene_MainMenu
   caughtClip: {fileID: 8300000, guid: 5f5b728e370ff9042a33ec80f77b0fc2, type: 3}
   sfxSource: {fileID: 79793634}
+  winClip: {fileID: 8300000, guid: 6a083fcd2ad21f549a5714ce9151054a, type: 3}
+  winVolume: 0.89
 --- !u!4 &79793639
 Transform:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
+// AI-assisted: Claude (Anthropic), 2026-12-17 (win sound). Reviewed by: Özge Ceren.
 // Cells, win and lose, restart. One per game scene.
 using System;
 using Clink.Player;
@@ -29,6 +30,9 @@ namespace Clink.Core
         [Tooltip("Played when the robot catches the player.")]
         public AudioClip caughtClip;
         public AudioSource sfxSource;
+        [Tooltip("Played once when the player escapes.")]
+        public AudioClip winClip;
+        [Range(0f, 1f)] public float winVolume = 1f;
 
         float startTime;
         float winTime;
@@ -84,6 +88,7 @@ namespace Clink.Core
         {
             if (HasWon) return;
             HasWon = true;
+            if (sfxSource != null && winClip != null) sfxSource.PlayOneShot(winClip, winVolume);
             winTime = Time.time;
             var pc = FindAnyObjectByType<PlayerController>();
             if (pc != null) pc.controlsEnabled = false;

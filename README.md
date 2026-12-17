@@ -66,27 +66,37 @@ An empty, abandoned lab: quiet, cold and mechanical. The silence is part of the 
 
 ## 7. Sound List
 
-Sounds come from our own script (`Tools/make_sfx.py`) and from Pixabay (see Credits & Licences).
+Sounds come from Pixabay, our own recordings and our own script (`Tools/make_sfx.py`). Every Pixabay sound was edited before use (trimmed, EQ, level matched to the game, exported as 48 kHz 16-bit WAV at about −1 dB) with help from Claude (Anthropic).
 
 | # | Sound | Category | Trigger | Where / When | Source | Why | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | Scrap impact ("clink") | SFX | Collision (3D) | When thrown scrap hits the floor or a wall | Pixabay – [Thud Impact Sound SFX](https://pixabay.com/sound-effects/film-special-effects-thud-impact-sound-sfx-379990/) | Core mechanic: the noise that lures robots | Implemented |
-| 2 | Scrap throw | SFX | Key press (Left Mouse) | When the player throws scrap | Pixabay – [Break something up](https://pixabay.com/sound-effects/break-something-up-456385/) | Throw feedback | Implemented |
-| 3 | Object pickup | SFX | Key press (E) | When the player picks up scrap or a power cell | Pixabay – [take-it](https://pixabay.com/sound-effects/film-special-effects-take-it-90781/) | Confirms the player has picked something up | Implemented |
-| 4 | Player footsteps | Foley | Movement | Player walking (silent while sneaking) | Pixabay – [Walk on hard floor 4](https://pixabay.com/sound-effects/film-special-effects-walk-on-hard-floor-4-402752/) | Shows the player they are making noise | Implemented |
-| 5 | Robot alert voice | SFX | Game state (3D) | When a robot hears a noise and goes to investigate ("?" appears) | Pixabay – [Robot](https://pixabay.com/sound-effects/film-special-effects-robot-6282/) | Danger warning: a robot is coming, and from where | Implemented |
-| 6 | Heavy robot movement | SFX | Distance (3D, loop) | Attached to the heavy robot | Own script – `Tools/make_sfx.py` | Sounds different from the small robot, so the player knows which one is near | Implemented |
-| 7 | Caught | SFX | Game state | When a robot catches the player (room restarts) | Own script – `Tools/make_sfx.py` | Clear fail feedback | Implemented |
-| 8 | Pressure plate activate | SFX | Collision | When the heavy robot steps on the glowing plate | Own script – `Tools/make_sfx.py` | Confirms the puzzle step worked | Implemented |
-| 9 | Closet / door open | SFX | Game state | When a locked closet or doorway opens | Own script – `Tools/make_sfx.py` | Tells the player a new path is open | Implemented |
-| 10 | Cell insert / exit open | SFX | Key press (E) | At the exit panel on the far wall | Own script – `Tools/make_sfx.py` | Final goal feedback | Implemented |
-| 11 | Lab ambience (hum) | Ambience | Always on (2D loop) | Whole level | Own script – `Tools/make_sfx.py` | Sets the cold, empty lab mood | Implemented |
-| 12 | UI select / click | UI | UI click | Main menu, pause menu, end screen | Own script – `Tools/make_sfx.py` | Menu feedback | Implemented |
+| 1 | Scrap impact ("clink") | SFX | Collision (3D) | When thrown scrap hits the floor or a wall | Pixabay – [Servant Bell Ring 1](https://pixabay.com/sound-effects/film-special-effects-servant-bell-ring-1-211684/), ring shortened | Core mechanic: the noise that lures robots | Implemented |
+| 2 | Scrap throw | SFX | Key press (Left Mouse) | When the player throws scrap | Pixabay – [Thud Impact Sound SFX](https://pixabay.com/sound-effects/film-special-effects-thud-impact-sound-sfx-379990/), kept quiet under the landing | Throw feedback | Implemented |
+| 3 | Scrap pickup | Foley | Key press (E) | When the player picks up scrap | **Own recording** (cloth movement) – Özge Ceren Tekatlı | Confirms the scrap is in the inventory | Implemented |
+| 4 | Player footsteps | Foley | Movement | Player walking (silent while sneaking); 3 different steps + random pitch | Pixabay – [Footsteps on Wood](https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/), EQ'd to a hard lab floor | Shows the player they are making noise | Implemented |
+| 5 | Robot alert voice | SFX | Game state (3D) | When a robot hears a noise and goes to investigate ("?" appears) | Pixabay – [Robot](https://pixabay.com/sound-effects/film-special-effects-robot-6282/), edited | Danger warning: a robot is coming, and from where | Planned |
+| 6 | Robot movement | SFX | Distance (3D, loop) | Attached to every robot | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Tells the player a robot is near, and where | Implemented |
+| 7 | Caught | SFX | Game state | When a robot catches the player (room restarts) | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Clear fail feedback | Implemented |
+| 8 | Pressure plate | SFX | Entering an area (3D) | When the heavy robot stands on the glowing plate | Pixabay – [Light Switch On](https://pixabay.com/sound-effects/household-light-switch-on-382714/), pitched down for weight | Confirms the puzzle step worked | Implemented |
+| 9 | Closet / door open | SFX | Game state (3D) | When a locked closet or doorway opens | Pixabay – [SFX Door Open](https://pixabay.com/sound-effects/film-special-effects-sfx-door-open-85017/), shortened to the 1 s door | Tells the player a new path is open | Implemented |
+| 10 | Power cell pickup | SFX | Key press (E) | When the player takes a power cell | Pixabay – [Item Pick Up](https://pixabay.com/sound-effects/film-special-effects-item-pick-up-38258/), shortened | Confirms progress | Implemented |
+| 11 | Cell insert / exit open | SFX | Key press (E) | At the exit panel on the far wall | – | Final goal feedback | Planned |
+| 12 | Win | SFX | Game state (2D) | When the player escapes | Pixabay – [Video Game - Bonus](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/), shortened | Reward after the tense silence | Implemented |
+| 13 | Lab ambience (hum) | Ambience | Always on (2D loop) | Whole level and main menu | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Sets the cold, empty lab mood | Implemented |
+| 14 | UI select / confirm | UI | UI click | Main menu rows | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Menu feedback | Implemented |
+| 15 | Main menu music | Music | Game state (2D loop) | Main menu only; fades out when the game starts | – | Contrast with the silent lab | Planned |
 
 Category: Ambience / Foley / SFX / UI / Music / Voice
 Trigger: UI click · Distance (3D) · Enter area · Key press · Collision · Movement · Speed · Game state
 Source: Own recording / Internet (link) / AI (tool + prompt)
 Status: Planned / Implemented / Final
+
+### Audio setup in Unity
+
+- **Audio Mixer** `Assets/_Project/Audio/MainMixer`: groups **Music**, **SFX**, **Ambience**, **UI** under Master. Every AudioSource is routed to a group (menu *Clink > Audio > Route All Sounds To Mixer*).
+- **2D / 3D:** sounds in the world (scrap impact and throw, robots, plate, door, pickups) are 3D and mono; ambience, UI and the win sound are 2D. The player's own footsteps are 2D because they come from the listener's position.
+- **Variation:** footsteps use 3 different clips and a random pitch; one-shot world sounds get a small random pitch change, so repeats never sound identical.
+- New sounds are assigned with *Clink > Audio > Apply Sound Pack (17 Dec)*.
 
 ## 8. Credits & Licences
 
@@ -100,12 +110,17 @@ Status: Planned / Implemented / Final
 
 | Sound | Author | Link | Licence |
 |---|---|---|---|
-| Thud Impact Sound SFX (scrap impact) | Virtual_Vibes | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-thud-impact-sound-sfx-379990/) | Pixabay Content License |
-| Robot (robot alert voice) | ScreamStudio (Freesound), uploaded by freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-robot-6282/) | Pixabay Content License |
-| take-it (object pickup) | User1994 (Freesound), uploaded by freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-take-it-90781/) | Pixabay Content License |
-| Break something up (scrap throw) | spinopel | [Pixabay](https://pixabay.com/sound-effects/break-something-up-456385/) | Pixabay Content License |
-| Walk on hard floor 4 (player footsteps) | *add uploader* | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-walk-on-hard-floor-4-402752/) | Pixabay Content License |
+| Servant Bell Ring 1 (scrap impact) | floraphonic | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-servant-bell-ring-1-211684/) | Pixabay Content License |
+| Thud Impact Sound SFX (scrap throw) | Virtual_Vibes | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-thud-impact-sound-sfx-379990/) | Pixabay Content License |
+| Footsteps on Wood (player footsteps) | DRAGON-STUDIO | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/) | Pixabay Content License |
+| Light Switch On (pressure plate) | DRAGON-STUDIO | [Pixabay](https://pixabay.com/sound-effects/household-light-switch-on-382714/) | Pixabay Content License |
+| SFX Door Open (closet / door) | freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-sfx-door-open-85017/) | Pixabay Content License |
+| Item Pick Up (power cell pickup) | freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-item-pick-up-38258/) | Pixabay Content License |
+| Video Game - Bonus (win) | Universfield | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/) | Pixabay Content License |
+| Robot (robot alert voice, planned) | ScreamStudio (Freesound), uploaded by freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-robot-6282/) | Pixabay Content License |
 
-All other sound effects were made by our own script (`Tools/make_sfx.py`), owned by the team.
+**Own recordings:** scrap pickup – Özge Ceren Tekatlı.
+
+The remaining effects (robot movement, caught, lab ambience, UI) were made by our own script ([Tools/make_sfx.py](Tools/make_sfx.py), written with Claude), owned by the team.
 
 **AI use:** Built with help from Claude (Anthropic). Every prompt is in our prompt log.

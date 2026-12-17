@@ -1,4 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
+// AI-assisted: Claude (Anthropic), 2026-12-17 (volume). Reviewed by: Özge Ceren.
 // One per room. Picking it up makes a small noise (radius 4 m).
 using Clink.Core;
 using Clink.Player;
@@ -10,13 +11,14 @@ namespace Clink.Puzzle
     public class PowerCell : MonoBehaviour, IInteractable
     {
         public AudioClip pickupClip;
+        [Range(0f, 1f)] public float pickupVolume = 1f;
         public string Prompt => "E – Take power cell";
 
         public void Interact(PlayerInventory inventory)
         {
             inventory.AddCell();
             SoundEventBus.Emit(transform.position, GameTuning.Get().cellPickupRadius, SoundType.CellPickup);
-            SfxPlayer.PlayAt(pickupClip, transform.position);
+            SfxPlayer.PlayAt(pickupClip, transform.position, pickupVolume);
             CheckpointManager.Instance?.NotifyCellTaken(this);
             gameObject.SetActive(false);
         }

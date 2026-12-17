@@ -1,4 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
+// AI-assisted: Claude (Anthropic), 2026-12-17 (sound credits, UI mixer group). Reviewed by: Özge Ceren.
 // Main menu scene. A still of our own lab is the background; a dark steel column on the left holds the title and
 // the menu rows. Selecting a row plays a small "clink" and sends a sound ring out of the title, the way the robots
 // hear the world. Mouse and keyboard (arrows / W S, Enter, Esc) both work.
@@ -23,7 +24,7 @@ namespace Clink.UI
             "<color=#9AA8B4>Art</color>\n" +
             "Laboratory_Pack and \"Robot Sphere\" by Razgrizzz Demon, from the Unity Asset Store (Standard EULA)\n\n" +
             "<color=#9AA8B4>Sound</color>\n" +
-            "All effects made by our own script (Tools/make_sfx.py), owned by the team\n\n" +
+            "Pixabay (see README), own recording by Özge Ceren Tekatlı, our own script\n\n" +
             "<color=#9AA8B4>Font</color>\n" +
             "Chakra Petch by Cadson Demak, SIL Open Font License\n\n" +
             "<color=#9AA8B4>AI use</color>\n" +

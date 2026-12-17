@@ -216,9 +216,9 @@ MonoBehaviour:
   controlsEnabled: 1
   footstepSource: {fileID: 8773831743643309671}
   footstepClips:
-  - {fileID: 8300000, guid: efd67b7b771d6114fad5fe935d7d122f, type: 3}
-  - {fileID: 8300000, guid: 319f1f8abc3f0434d8ade4a2211bc33b, type: 3}
-  - {fileID: 8300000, guid: d7f4eca7d7956c3409621bc4ec36813b, type: 3}
+  - {fileID: 8300000, guid: da47a75c4d72a764dae06fefb9d06696, type: 3}
+  - {fileID: 8300000, guid: d1c7e65de7efefe42a420c225387e256, type: 3}
+  - {fileID: 8300000, guid: f99e5ca98c86ea245890d598083ece18, type: 3}
   useSimulatedInput: 0
   simulatedMove: {x: 0, y: 0}
   simulatedSneak: 0
@@ -263,6 +263,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Clink.Runtime::Clink.Player.ScrapThrower
   scrapPrefab: {fileID: 2457025069021568404, guid: 9a182d5682aa09c4e98e7dab112d8ceb, type: 3}
   spawnForward: 0.6
+  throwClip: {fileID: 8300000, guid: f67e645cc8452454f983e4bd1f7a3795, type: 3}
+  throwVolume: 0.33
 --- !u!82 &8773831743643309671
 AudioSource:
   m_ObjectHideFlags: 0
@@ -276,7 +278,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.35
+  m_Volume: 0.21
   m_Pitch: 1
   Loop: 0
   Mute: 0
