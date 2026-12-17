@@ -16,7 +16,7 @@ namespace Clink.Puzzle
         {
             inventory.AddCell();
             SoundEventBus.Emit(transform.position, GameTuning.Get().cellPickupRadius, SoundType.CellPickup);
-            if (pickupClip != null) AudioSource.PlayClipAtPoint(pickupClip, transform.position);
+            SfxPlayer.PlayAt(pickupClip, transform.position);
             CheckpointManager.Instance?.NotifyCellTaken(this);
             gameObject.SetActive(false);
         }

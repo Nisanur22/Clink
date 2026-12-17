@@ -60,7 +60,7 @@ namespace Clink.Puzzle
         {
             IsPressed = true;
             SoundEventBus.Emit(transform.position, tuning.plateClickRadius, SoundType.PlateClick);
-            if (clickClip != null) AudioSource.PlayClipAtPoint(clickClip, transform.position);
+            SfxPlayer.PlayAt(clickClip, transform.position, 1f, 0f);
             if (linkedDoor != null) linkedDoor.SetOpen(true);
             SetGlow(new Color(0.2f, 1f, 0.3f));
         }

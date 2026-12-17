@@ -55,6 +55,7 @@ namespace Clink.UI
             audioSource = gameObject.AddComponent<AudioSource>();
             audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0f;
+            audioSource.outputAudioMixerGroup = Clink.Sound.AudioGroups.Ui;
 
             var canvas = UIFactory.Canvas("MainMenu", 0).transform;
             canvas.SetParent(transform, false);

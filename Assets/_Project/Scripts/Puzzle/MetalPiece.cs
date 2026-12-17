@@ -45,7 +45,7 @@ namespace Clink.Puzzle
             Vector3 p = collision.contactCount > 0 ? collision.GetContact(0).point : transform.position;
             ImpactsEmitted++;
             SoundEventBus.Emit(p, GameTuning.Get().scrapImpactRadius, SoundType.ScrapImpact);
-            if (impactClip != null) AudioSource.PlayClipAtPoint(impactClip, p);
+            SfxPlayer.PlayAt(impactClip, p);
             if (ignoredThrower != null) foreach (var c in ownColliders) Physics.IgnoreCollision(c, ignoredThrower, false);
             ignoredThrower = null;
         }

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43b73e3f3de19594487b7f598f39ba7b, type: 3}
+  m_Name: SO_AudioGroups
+  m_EditorClassIdentifier: Clink.Runtime::Clink.Sound.AudioGroups
+  mixer: {fileID: 24100000, guid: 9d7b2446d096b074cbcf8022772e21d3, type: 2}
+  music: {fileID: -6844418867561960543, guid: 9d7b2446d096b074cbcf8022772e21d3, type: 2}
+  sfx: {fileID: 8667827274426494846, guid: 9d7b2446d096b074cbcf8022772e21d3, type: 2}
+  ambience: {fileID: 5755879418828866051, guid: 9d7b2446d096b074cbcf8022772e21d3, type: 2}
+  ui: {fileID: -4895459648876224110, guid: 9d7b2446d096b074cbcf8022772e21d3, type: 2}
