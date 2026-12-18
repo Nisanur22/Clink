@@ -1,6 +1,7 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Özge (level flow).
 // End-to-end check on the real Scene_Game: every room can be solved with the intended mechanic.
 // The player is moved by teleport between steps (this tests the level and systems, not aiming skill).
+// AI-assisted: Claude (Anthropic), 2026-12-19: five rooms (grate in Room 4, vault lever in Room 5), five cells.
 using System.Collections;
 using System.Linq;
 using Clink.Core;
@@ -77,7 +78,7 @@ namespace Clink.Tests
             interactor = pc.GetComponent<PlayerInteractor>();
             var gm = GameManager.Instance;
             Assert.IsNotNull(gm);
-            Assert.AreEqual(3, RobotBrain.All.Count, "three robots");
+            Assert.AreEqual(7, RobotBrain.All.Count, "seven robots in five rooms");
 
             // ---- Room 1: pick up a scrap, throw it, the robot reacts; take cell 1
             var r1 = RobotBrain.All.First(r => r.roomIndex == 1);
@@ -108,7 +109,7 @@ namespace Clink.Tests
             Assert.IsTrue(interactor.InteractNow(), "could not take power cell 2");
             Assert.AreEqual(2, inv.Cells);
 
-            // ---- Room 3: same idea with the east plate and the west closet; then the exit panel
+            // ---- Room 3: same idea with the east plate and the west closet
             yield return MoveAndLook(new Vector3(0f, 0.05f, 35.6f), new Vector3(0f, 1.5f, 40f));
             yield return null;
             Assert.AreEqual(3, CheckpointManager.Instance.CurrentRoom, "Room 3 checkpoint saved");
@@ -120,14 +121,53 @@ namespace Clink.Tests
             Assert.IsTrue(interactor.InteractNow(), "could not take power cell 3");
             Assert.AreEqual(3, inv.Cells);
 
-            yield return MoveAndLook(new Vector3(3.0f, 0.05f, 47.4f), new Vector3(3.0f, 1.0f, 49.2f));
+            // ---- Room 4 (Server Hall): a sneaking step on the grate is heard; lure the east robot south, take cell 4
+            yield return MoveAndLook(new Vector3(0f, 0.05f, 55.6f), new Vector3(0f, 1.5f, 60f));
+            yield return null;
+            Assert.AreEqual(4, CheckpointManager.Instance.CurrentRoom, "Room 4 checkpoint saved");
+            yield return MoveAndLook(new Vector3(0f, 0.05f, 61.5f), new Vector3(0f, 1.5f, 66f));
+            pc.simulatedSneak = true;
+            pc.simulatedMove = new Vector2(0f, 1f);
+            yield return WaitUntil(() => pc.GrateStepsEmitted > 0, 3f, "a sneaking step on the centre-lane grate");
+            pc.simulatedMove = Vector2.zero;
+            pc.simulatedSneak = false;
+            var east = RobotBrain.All.First(r => r.name == "Robot_Room4_East");
+            SoundEventBus.Emit(new Vector3(0f, 0.1f, 59.5f), GameTuning.Get().scrapImpactRadius, SoundType.ScrapImpact);
+            yield return WaitUntil(() => east.State == RobotState.Investigate, 3f, "east robot goes to the noise");
+            yield return MoveAndLook(new Vector3(5.6f, 0.05f, 69.6f), new Vector3(5.6f, 1.0f, 71.3f));
+            Assert.IsTrue(interactor.InteractNow(), "could not take power cell 4");
+            Assert.AreEqual(4, inv.Cells);
+
+            // ---- Room 5 (Reactor Control): pull the lever, both robots come to it, take cell 5 from the vault
+            yield return MoveAndLook(new Vector3(0f, 0.05f, 77.6f), new Vector3(0f, 1.5f, 82f));
+            yield return null;
+            Assert.AreEqual(5, CheckpointManager.Instance.CurrentRoom, "Room 5 checkpoint saved");
+            var vault = Named<Door>("Door_Vault");
+            var lever = Object.FindAnyObjectByType<NoiseLever>();
+            Assert.IsFalse(vault.IsOpen, "vault starts shut");
+            yield return MoveAndLook(new Vector3(7.3f, 0.05f, 88f), new Vector3(8.55f, 1.0f, 88f));
+            Assert.IsTrue(interactor.InteractNow(), "could not pull the vault lever");
+            Assert.IsTrue(vault.IsOpen, "the lever opens the vault");
+            var room5 = RobotBrain.All.Where(r => r.roomIndex == 5).ToArray();
+            Assert.AreEqual(2, room5.Length);
+            // the player slips into the vault (the robots are blind; the vault is behind a wall)
+            yield return MoveAndLook(new Vector3(-7.0f, 0.05f, 91.4f), new Vector3(-7.6f, 1.0f, 93.3f));
+            yield return WaitUntil(() => room5.All(r => r.State == RobotState.Investigate), 3f, "both Room 5 robots hear the lever");
+            pc.LookAt(new Vector3(-7.6f, 1.0f, 93.3f));
+            yield return null;
+            Assert.IsTrue(interactor.InteractNow(), "could not take power cell 5");
+            Assert.AreEqual(5, inv.Cells);
+            Assert.Greater(lever.SecondsLeft, 0f, "still inside the open time");
+
+            yield return MoveAndLook(new Vector3(6.0f, 0.05f, 91.4f), new Vector3(6.0f, 1.0f, 93.2f));
             Assert.IsTrue(interactor.InteractNow(), "could not use the exit panel");
-            Assert.AreEqual(3, gm.CellsInserted);
+            Assert.AreEqual(5, gm.CellsInserted);
+            Assert.AreEqual(5, GameManager.CellsNeeded);
             var exitDoor = Named<Door>("ExitDoor");
-            Assert.IsTrue(exitDoor.IsOpen, "exit door opens with three cells");
+            Assert.IsTrue(exitDoor.IsOpen, "exit door opens with five cells");
 
             yield return new WaitForSeconds(1.2f);
-            yield return MoveAndLook(new Vector3(0f, 0.05f, 52.6f), new Vector3(0f, 1.5f, 56f));
+            yield return MoveAndLook(new Vector3(0f, 0.05f, 96.6f), new Vector3(0f, 1.5f, 98f));
             yield return WaitUntil(() => gm.HasWon, 2f, "walking through the exit wins");
             var end = Object.FindAnyObjectByType<EndScreen>();
             Assert.IsTrue(end != null && end.IsShown, "end screen is shown");

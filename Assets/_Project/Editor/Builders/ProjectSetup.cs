@@ -131,6 +131,18 @@ namespace Clink.EditorTools
             Mat("M_Door", new Color(0.86f, 0.87f, 0.88f), 0.2f, 0.45f);
             Mat("M_DoorStripe", new Color(0.95f, 0.45f, 0.08f), 0f, 0.4f, new Color(0.4f, 0.15f, 0.02f));
             Mat("M_Blocker", new Color(0.3f, 0.3f, 0.32f), 0.3f, 0.3f);
+            // 19 Dec: Room 4 metal grates, Room 5 reactor and lever
+            var grate = Mat("M_Grate", new Color(0.75f, 0.77f, 0.8f), 0.85f, 0.45f);
+            var grateTex = AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "/Art/Textures/T_Grate.png");
+            if (grateTex != null)
+            {
+                grate.SetTexture("_BaseMap", grateTex);
+                grate.SetTexture("_MainTex", grateTex);
+                EditorUtility.SetDirty(grate);
+            }
+            Mat("M_Hazard", new Color(1f, 0.78f, 0.1f), 0f, 0.4f, new Color(0.7f, 0.5f, 0.04f));
+            Mat("M_LeverHandle", new Color(0.9f, 0.12f, 0.08f), 0.3f, 0.6f, new Color(0.6f, 0.04f, 0.02f));
+            Mat("M_ReactorCore", new Color(0.25f, 0.75f, 0.95f), 0f, 0.9f, new Color(0.35f, 1.5f, 2.4f));
             log.AppendLine("materials ok");
         }
 
@@ -381,6 +393,9 @@ namespace Clink.EditorTools
                 src.volume = 0.35f;
                 pc.footstepSource = src;
                 pc.footstepClips = new[] { Clip("sfx_footstep_1"), Clip("sfx_footstep_2"), Clip("sfx_footstep_3") }
+                    .Where(c => c != null).ToArray();
+                // 19 Dec: metal grate steps (Room 4); the team's footstep pack below is not touched
+                pc.grateClips = new[] { Clip("sfx_grate_step_1"), Clip("sfx_grate_step_2"), Clip("sfx_grate_step_3") }
                     .Where(c => c != null).ToArray();
                 n++;
             });

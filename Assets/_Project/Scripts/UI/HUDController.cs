@@ -1,6 +1,7 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
 // HUD from the GDD: Cells x/3, Scraps x/3, interaction prompt, capture flash.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (noise indicator: walking is heard, sneaking is silent). Reviewed by: Nisanur.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (five rooms: room title card, vault countdown, grate warning). Reviewed by: Nisanur.
 using Clink.Core;
 using Clink.Player;
 using Clink.Puzzle;
@@ -19,10 +20,19 @@ namespace Clink.UI
         public string PromptText => promptText != null ? promptText.text : "";
         public string ObjectiveLine => objectiveText != null ? objectiveText.text : "";
         public string NoiseLine => noiseText != null ? noiseText.text : "";
+        public string RoomTitle => roomTitle != null ? roomTitle.text : "";
+        public string VaultLine => vaultText != null ? vaultText.text : "";
+
+        /// <summary>Room names shown when the player reaches a new room.</summary>
+        public static readonly string[] RoomNames = { "", "Supply Room", "Test Chamber", "Archive Hall", "Server Hall", "Reactor Control" };
 
         Text cellsText, scrapsText, promptText, caughtText, objectiveText, controlsText, noiseText;
         PlayerController player;
-        Door closet2, closet3;
+        Door closet2, closet3, vault;
+        NoiseLever lever;
+        Text roomTitle, vaultText;
+        int shownRoom;
+        float roomShownAt = -99f;
         Image controlsBar;
         float objectiveChangedAt;
         const float ControlsHintSeconds = 20f;
@@ -58,10 +68,15 @@ namespace Clink.UI
                 28, TextAnchor.MiddleCenter, new Vector2(0.5f, 0f), new Vector2(0, 28), new Vector2(1800, 40));
             // just above the crosshair area's bottom: tells the player whether the robots can hear them right now
             noiseText = UIFactory.Text(canvas, "Noise", "", 26, TextAnchor.MiddleCenter, new Vector2(0.5f, 0f), new Vector2(0, 104), new Vector2(900, 40), true);
+            // "Room 4/5 – Server Hall" fades in at the top when a new room is reached
+            roomTitle = UIFactory.Text(canvas, "RoomTitle", "", 44, TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0, -150), new Vector2(1200, 70), true);
+            vaultText = UIFactory.Text(canvas, "VaultTimer", "", 34, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 150), new Vector2(900, 60), true);
+            lever = FindAnyObjectByType<NoiseLever>();
             foreach (var d in FindObjectsByType<Door>())
             {
                 if (d.name == "Door_Room2") closet2 = d;
                 if (d.name == "Door_Room3") closet3 = d;
+                if (d.name == "Door_Vault") vault = d;
             }
         }
 
@@ -102,8 +117,10 @@ namespace Clink.UI
             caughtText.text = a > 0f ? "The Listener caught you!" : "";
 
             int room = CheckpointManager.Instance != null ? CheckpointManager.Instance.CurrentRoom : 1;
-            Door closet = room == 2 ? closet2 : room == 3 ? closet3 : null;
-            string obj = ObjectiveText.For(room, cells + inserted, inserted, inventory != null ? inventory.Scraps : 0, closet != null && closet.IsOpen);
+            Door closet = room == 2 ? closet2 : room == 3 ? closet3 : room == 5 ? vault : null;
+            string obj = ObjectiveText.For(room, cells + inserted, inserted, inventory != null ? inventory.Scraps : 0, closet != null && closet.IsOpen, GameManager.CellsNeeded);
+            UpdateRoomTitle(room);
+            UpdateVault();
             if (obj != objectiveText.text) { objectiveText.text = obj; objectiveChangedAt = Time.unscaledTime; }
             // a new objective pulses yellow for a moment so the player notices it
             float pulse = Mathf.Clamp01(1f - (Time.unscaledTime - objectiveChangedAt) / 2f);
@@ -122,9 +139,41 @@ namespace Clink.UI
             crosshair.gameObject.SetActive(!hide);
         }
 
+        void UpdateRoomTitle(int room)
+        {
+            if (room != shownRoom)
+            {
+                shownRoom = room;
+                roomShownAt = Time.unscaledTime;
+                int total = CheckpointManager.Instance != null ? Mathf.Max(room, CheckpointManager.Instance.RoomCount) : room;
+                string name = room >= 0 && room < RoomNames.Length ? RoomNames[room] : "";
+                roomTitle.text = "Room " + room + "/" + total + (name.Length > 0 ? "  –  " + name : "");
+            }
+            // in for 0.4 s, hold, out by 3.5 s
+            float t = Time.unscaledTime - roomShownAt;
+            float a = t < 0.4f ? t / 0.4f : Mathf.Clamp01((3.5f - t) / 1f);
+            roomTitle.color = Palette.Hazard.A(a);
+        }
+
+        void UpdateVault()
+        {
+            if (lever == null || !lever.TimerRunning || (GameManager.Instance != null && GameManager.Instance.HasWon)) { vaultText.text = ""; return; }
+            int s = Mathf.CeilToInt(lever.SecondsLeft);
+            vaultText.text = "Vault closes in " + s + " s";
+            vaultText.color = s <= 4 ? Palette.Hazard.A(Mathf.Sin(Time.unscaledTime * 12f) > 0f ? 1f : 0.45f) : Palette.Hazard.A(0.9f);
+        }
+
         void UpdateNoise(bool hide)
         {
             if (hide || player == null || !player.IsMoving || !player.controlsEnabled) { noiseText.text = ""; return; }
+            if (player.OnGrate)
+            {
+                // the metal grate gives the player away even when sneaking
+                float b = Mathf.Exp(-(Time.time - player.LastNoiseTime) * 4f);
+                noiseText.text = player.IsSneaking ? "Metal grate: even sneaking is heard here" : "Metal grate: every step clangs";
+                noiseText.color = Palette.Hazard.A(0.55f + 0.45f * b);
+                return;
+            }
             if (player.IsSneaking)
             {
                 noiseText.text = "Sneaking: silent";

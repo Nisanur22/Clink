@@ -37,15 +37,15 @@ namespace Clink.UI
             "Built with help from Claude (Anthropic). Every prompt is in our prompt log.";
 
         public const string HowToPlay =
-            "You are Clink, a small maintenance robot locked in the lab. Find the three power cells " +
+            "You are Clink, a small maintenance robot locked in the lab. Find the five power cells " +
             "and put them in the exit panel to get out.\n\n" +
             "The guard robots are blind. They hunt by <color=#74E0F5>sound</color>.\n\n" +
             "<color=#FFC23A>WASD</color>  walk. Every step can be heard.\n" +
             "<color=#FFC23A>Shift</color>  sneak. Slow, but silent.\n" +
             "<color=#FFC23A>E</color>  pick up scrap, take a cell, use the exit panel.\n" +
             "<color=#FFC23A>Left mouse</color>  throw scrap. The robot runs to the noise.\n\n" +
-            "Two cells are in locked closets. Only a heavy robot can press the glowing plate that opens them: " +
-            "throw scrap onto the plate, then run for the cell.\n\n" +
+            "Two cells are in locked closets: throw scrap onto the glowing plate so a robot stands on it, then run.\n" +
+            "<color=#74E0F5>Metal grates</color> clang even when you sneak. The <color=#74E0F5>vault lever</color> is loud too.\n\n" +
             "Caught? You start the room again.  <color=#FFC23A>R</color> restarts the room, <color=#FFC23A>Esc</color> pauses.";
 
         GameObject menuRoot, howRoot, creditsRoot;

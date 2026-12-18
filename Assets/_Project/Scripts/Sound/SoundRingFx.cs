@@ -1,5 +1,6 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
 // Should-have: an expanding ring on the floor where a scrap lands, sized to the sound radius.
+// AI-assisted: Claude (Anthropic), 2026-12-19: rings for grate steps (orange-red, thin) and the vault lever (red, slow).
 using UnityEngine;
 
 namespace Clink.Sound
@@ -15,7 +16,11 @@ namespace Clink.Sound
 
         void OnSound(SoundEvent e)
         {
-            if (e.type != SoundType.ScrapImpact && e.type != SoundType.PlateClick) return;
+            if (e.type != SoundType.ScrapImpact && e.type != SoundType.PlateClick && e.type != SoundType.GrateStep && e.type != SoundType.Lever) return;
+            Color c = color;
+            float d = duration, width = 0.06f;
+            if (e.type == SoundType.GrateStep) { c = new Color(1f, 0.42f, 0.2f, 0.7f); d = 0.6f; width = 0.04f; }
+            if (e.type == SoundType.Lever) { c = new Color(1f, 0.2f, 0.15f, 0.9f); d = 1.8f; width = 0.1f; }
             if (mat == null)
             {
                 var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default");
@@ -28,11 +33,11 @@ namespace Clink.Sound
             lr.useWorldSpace = false;
             lr.loop = true;
             lr.positionCount = 48;
-            lr.widthMultiplier = 0.06f;
+            lr.widthMultiplier = width;
             lr.material = mat;
-            lr.startColor = lr.endColor = color;
+            lr.startColor = lr.endColor = c;
             var ring = go.AddComponent<Ring>();
-            ring.Init(lr, e.radius, duration, color);
+            ring.Init(lr, e.radius, d, c);
         }
 
         class Ring : MonoBehaviour

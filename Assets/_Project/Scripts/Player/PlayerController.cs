@@ -1,6 +1,7 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
 // First-person movement: walk is loud (footstep sound events), sneak (Left Shift) is silent.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (mouse settings, noise readout for the HUD). Reviewed by: Bünyamin.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (metal grates: steps there are heard even when sneaking). Reviewed by: Bünyamin.
 using Clink.Core;
 using Clink.Sound;
 using UnityEngine;
@@ -16,6 +17,9 @@ namespace Clink.Player
         [Header("Audio (optional)")]
         public AudioSource footstepSource;
         public AudioClip[] footstepClips;
+        [Tooltip("Played instead of the footsteps while on a metal grate (Room 4).")]
+        public AudioClip[] grateClips;
+        [Range(0f, 1f)] public float grateVolume = 0.8f;
 
         [Header("Testing (overrides input when set)")]
         public bool useSimulatedInput;
@@ -29,6 +33,9 @@ namespace Clink.Player
         public int FootstepsEmitted { get; private set; }
         /// <summary>Time.time of the last footstep the robots could hear (HUD noise indicator).</summary>
         public float LastNoiseTime { get; private set; } = -99f;
+        /// <summary>Standing on a metal grate right now (NoisyFloor).</summary>
+        public bool OnGrate { get; private set; }
+        public int GrateStepsEmitted { get; private set; }
 
         CharacterController cc;
         GameTuning tuning;
@@ -104,19 +111,36 @@ namespace Clink.Player
 
         void UpdateFootsteps()
         {
-            if (!IsMoving || IsSneaking)
+            var grate = NoisyFloor.At(transform.position);
+            OnGrate = grate != null;
+            // sneaking is silent on a normal floor, but a grate rattles under every step
+            if (!IsMoving || (IsSneaking && grate == null))
             {
                 stepTimer = 0f;
                 return;
             }
             stepTimer += Time.deltaTime;
-            if (stepTimer >= tuning.footstepInterval)
+            float interval = tuning.footstepInterval * (IsSneaking ? 1.6f : 1f); // sneaking steps are slower
+            if (stepTimer >= interval)
             {
                 stepTimer = 0f;
                 FootstepsEmitted++;
                 LastNoiseTime = Time.time;
-                SoundEventBus.Emit(transform.position, tuning.walkingRadius, SoundType.Footstep);
-                if (footstepSource != null && footstepClips != null && footstepClips.Length > 0)
+                if (grate != null)
+                {
+                    GrateStepsEmitted++;
+                    SoundEventBus.Emit(transform.position, grate.RadiusFor(IsSneaking), SoundType.GrateStep);
+                }
+                else
+                {
+                    SoundEventBus.Emit(transform.position, tuning.walkingRadius, SoundType.Footstep);
+                }
+                if (grate != null && grateClips != null && grateClips.Length > 0)
+                {
+                    // own one-shot, so the team's footstep source volume stays exactly as set
+                    SfxPlayer.PlayAt(grateClips[Random.Range(0, grateClips.Length)], transform.position, IsSneaking ? grateVolume * 0.6f : grateVolume, 0.08f);
+                }
+                else if (footstepSource != null && footstepClips != null && footstepClips.Length > 0)
                 {
                     footstepSource.pitch = Random.Range(0.92f, 1.08f);
                     footstepSource.PlayOneShot(footstepClips[Random.Range(0, footstepClips.Length)]);

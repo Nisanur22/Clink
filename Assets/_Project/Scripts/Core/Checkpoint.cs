@@ -6,7 +6,7 @@ namespace Clink.Core
 {
     public class Checkpoint : AreaVolume
     {
-        [Tooltip("1 = Room 1 (start), 2, 3")]
+        [Tooltip("1 = Room 1 (start), 2, 3, 4, 5")]
         public int roomIndex = 1;
         public Transform spawnPoint;
 

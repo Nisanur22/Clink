@@ -1,5 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
-// Insert the power cells here; with 3 inserted the exit door opens.
+// Insert the power cells here; when GameManager.CellsNeeded are in (5 in the full lab) the exit door opens.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (insert / unlock sounds, README sound #11).
 using Clink.Core;
 using Clink.Player;

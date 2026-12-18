@@ -1,5 +1,6 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
 // AI-assisted: Claude (Anthropic), 2026-12-17 (win sound). Reviewed by: Özge Ceren.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (cells needed set per level: 5 in the five-room lab).
 // Cells, win and lose, restart. One per game scene.
 using System;
 using Clink.Player;
@@ -13,7 +14,9 @@ namespace Clink.Core
     {
         public static GameManager Instance { get; private set; }
 
-        public const int CellsNeeded = 3;
+        public const int DefaultCellsNeeded = 3;
+        /// <summary>Cells the exit panel needs in the running level (the scene's GameManager decides; 3 when there is none).</summary>
+        public static int CellsNeeded => Instance != null ? Mathf.Max(1, Instance.cellsNeeded) : DefaultCellsNeeded;
         public int CellsInserted { get; private set; }
         public bool HasWon { get; private set; }
         public bool IsRespawning { get; private set; }
@@ -26,6 +29,8 @@ namespace Clink.Core
 
         [Tooltip("Seconds the ! stays on screen before the player is sent back.")]
         public float captureDelay = 1.2f;
+        [Tooltip("Power cells the exit panel needs. The five-room lab uses 5.")]
+        public int cellsNeeded = DefaultCellsNeeded;
         public string mainMenuScene = "Scene_MainMenu";
         [Tooltip("Played when the robot catches the player.")]
         public AudioClip caughtClip;

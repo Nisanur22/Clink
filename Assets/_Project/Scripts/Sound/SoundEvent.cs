@@ -4,7 +4,8 @@ using UnityEngine;
 
 namespace Clink.Sound
 {
-    public enum SoundType { Footstep, ScrapImpact, CellPickup, PlateClick }
+    // Grate and Lever added 19 Dec 2026 (Room 4 metal grates, Room 5 vault lever). New values go at the end.
+    public enum SoundType { Footstep, ScrapImpact, CellPickup, PlateClick, GrateStep, Lever }
 
     public struct SoundEvent
     {

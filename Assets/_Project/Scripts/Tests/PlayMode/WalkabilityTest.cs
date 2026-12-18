@@ -2,6 +2,7 @@
 // Walks the player through the whole level with real CharacterController physics (no teleports),
 // robots switched off, puzzle doors forced open. Reports every spot where the player gets stuck
 // and the colliders around it, so a blocked doorway or a badly placed prop is caught by CI.
+// AI-assisted: Claude (Anthropic), 2026-12-19: walks Rooms 4 and 5 too.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -121,11 +122,41 @@ namespace Clink.Tests
             yield return WalkTo("R3 east aisle start", 5.2f, 35.8f);
             yield return WalkTo("R3 east plate", 5.5f, 40f);
             yield return WalkTo("R3 east aisle end", 5.2f, 46.6f);
-            yield return WalkTo("R3 exit panel", 3f, 47.6f);
-            yield return WalkTo("R3 exit approach", 0f, 48.6f);
-            yield return WalkTo("Exit doorway", 0f, 50.5f);
-            // the exit trigger starts at z 51.4: walking in ends the game (controls switch off there)
-            yield return WalkTo("Exit corridor", 0f, 51.8f);
+            yield return WalkTo("R3 north corner", 3f, 47.6f);
+            yield return WalkTo("R3 north door approach", 0f, 48.6f);
+            yield return WalkTo("R3 doorway", 0f, 50.5f);
+            yield return WalkTo("Corridor 3-4", 0f, 52f);
+            yield return WalkTo("R4 entry", 0f, 55.4f);
+            // Room 4: east lane to the cell, north aisle, west lane, centre lane
+            yield return WalkTo("R4 east lane start", 5.3f, 57.6f);
+            yield return WalkTo("R4 east lane end", 5.3f, 68.6f);
+            yield return WalkTo("R4 cell stand", 5.6f, 69.8f);
+            yield return WalkTo("R4 north aisle", 0f, 70.2f);
+            yield return WalkTo("R4 north-west corner", -5.3f, 70.2f);
+            yield return WalkTo("R4 west lane end", -5.3f, 57.6f);
+            yield return WalkTo("R4 centre lane start", 0f, 57.6f);
+            yield return WalkTo("R4 centre lane end", 0f, 69.2f);
+            yield return WalkTo("R4 doorway", 0f, 72.5f);
+            yield return WalkTo("Corridor 4-5", 0f, 74f);
+            yield return WalkTo("R5 entry", 0f, 77.4f);
+            // Room 5: east side to the lever, north lane to the vault, round the south of the reactor, exit
+            yield return WalkTo("R5 east", 6.4f, 84.5f);
+            yield return WalkTo("R5 lever", 7.3f, 88f);
+            yield return WalkTo("R5 north lane", 2f, 90.6f);
+            // the vault doorway frame sticks 1.1 m into the room (to z 88.9): walk in under it, from the south
+            yield return WalkTo("R5 north of reactor", -3.8f, 88.2f);
+            yield return WalkTo("R5 vault front", -6f, 88.2f);
+            yield return WalkTo("R5 vault inside", -6.4f, 92f);
+            yield return WalkTo("R5 vault back out", -6f, 88.2f);
+            yield return WalkTo("R5 west lane", -5.5f, 84f);
+            yield return WalkTo("R5 south-west", -4f, 80f);
+            yield return WalkTo("R5 south-east", 4f, 80f);
+            yield return WalkTo("R5 east again", 6.4f, 86f);
+            yield return WalkTo("R5 exit panel", 6f, 91.4f);
+            yield return WalkTo("R5 exit approach", 0f, 91.6f);
+            yield return WalkTo("Exit doorway", 0f, 94.5f);
+            // the exit trigger starts at z 95.4: walking in ends the game (controls switch off there)
+            yield return WalkTo("Exit corridor", 0f, 95.8f);
 
             yield return null;
             if (GameManager.Instance == null || !GameManager.Instance.HasWon) problems.Add("walking into the exit corridor did not win");

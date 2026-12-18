@@ -151,7 +151,7 @@ GameObject:
   - component: {fileID: 296106477934452341}
   - component: {fileID: 3606215766877416574}
   - component: {fileID: 8340169446473599448}
-  - component: {fileID: 7808522574637391839}
+  - component: {fileID: 816837535983259814}
   m_Layer: 0
   m_Name: PF_Player
   m_TagString: Player
@@ -214,11 +214,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Clink.Runtime::Clink.Player.PlayerController
   cameraPivot: {fileID: 16807102122201838}
   controlsEnabled: 1
-  footstepSource: {fileID: 7808522574637391839}
+  footstepSource: {fileID: 816837535983259814}
   footstepClips:
   - {fileID: 8300000, guid: da47a75c4d72a764dae06fefb9d06696, type: 3}
   - {fileID: 8300000, guid: d1c7e65de7efefe42a420c225387e256, type: 3}
   - {fileID: 8300000, guid: f99e5ca98c86ea245890d598083ece18, type: 3}
+  grateClips:
+  - {fileID: 8300000, guid: b1a8c3ec3f6c21747a50e9f142954a03, type: 3}
+  - {fileID: 8300000, guid: 4e29cdc55b450644f935bce5cac0dfdd, type: 3}
+  - {fileID: 8300000, guid: 11a60f60aef05654d9c190e09f9d108a, type: 3}
+  grateVolume: 0.8
   useSimulatedInput: 0
   simulatedMove: {x: 0, y: 0}
   simulatedSneak: 0
@@ -265,7 +270,7 @@ MonoBehaviour:
   spawnForward: 0.6
   throwClip: {fileID: 8300000, guid: f67e645cc8452454f983e4bd1f7a3795, type: 3}
   throwVolume: 0.33
---- !u!82 &7808522574637391839
+--- !u!82 &816837535983259814
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
