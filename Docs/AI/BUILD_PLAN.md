@@ -253,3 +253,17 @@ What each owner should look at: see TODO_HUMAN.md.
 - Fix: times were written with a decimal comma on Turkish Windows (InvariantCulture now).
 - Tests: EditMode 24/24, PlayMode 18/18 (new: SettingsTests, PolishPlayModeTests, settings in MenuUiTest).
 
+
+### 19 Dec 2026 (night) – bigger map and ambience
+- Level grows from 3 to 5 rooms (54 m → 98 m), 7 robots, 5 cells (`GameManager.cellsNeeded`, set by the level builder).
+  Exit panel and exit door moved to Room 5.
+- Room 4 Server Hall: rack lanes, blinking rack LEDs, metal grates (`NoisyFloor`): walking 7 m, sneaking 4.5 m (normal
+  floor: 3 m / silent). Room 5 Reactor Control: glowing reactor core, vault with the cell, `NoiseLever` (vault open 14 s,
+  17 m clank that pulls both Room 5 robots; checked that Room 4 robots are out of range).
+- Ambience: Audio Reverb Zone per room, server fan / reactor hum 3D loops, `AmbientOneShots` (creak, steam, distant
+  clank; never on the SoundEventBus), `LightFlicker` corridor and emergency lamps, `LightPulse` reactor, `DangerHeartbeat`.
+- HUD: room title card ("Room 4/5 – Server Hall"), vault countdown, grate warning, objectives for rooms 4–5.
+- Fix: respawn no longer hands back cells already in the exit panel (would have opened the exit early).
+- New sounds by `Tools/make_sfx.py` sections 13–18. The 17 Dec sound pack is unchanged.
+- Tests: EditMode 29/29, PlayMode 24/24 (new: ExpansionTests, ExpansionPlayModeTests; FullRunThroughTest and
+  WalkabilityTest cover all five rooms).

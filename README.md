@@ -27,7 +27,7 @@ You are trapped in an abandoned lab guarded by robots that hunt by sound. To get
 
 Explore the room → find scrap → throw scrap to lure a robot away (or onto a plate) → sneak past / open the locked closet → pick up a power cell → go to the next room
 
-When all 3 cells are collected: insert them at the exit panel → the exit opens → escape.
+When all 5 cells are collected: insert them at the exit panel in the last room → the exit opens → escape.
 
 ## 4. Controls
 
@@ -43,7 +43,7 @@ When all 3 cells are collected: insert them at the exit panel → the exit opens
 
 ## 5. Scope
 
-- **Size:** 2 rooms (starting lab room + archive hall), 3 power cells, about 2–5 minutes of play.
+- **Size:** 5 rooms (Supply Room, Test Chamber, Archive Hall, Server Hall, Reactor Control), 5 power cells, about 8–15 minutes of play. Room 4 adds metal grates that are heard even when sneaking; Room 5 adds a vault lever that opens the last cell's vault but is loud enough to call every robot in the room.
 - **Enemies:** 2 robot types: a small sphere robot and a heavy robot. Only the heavy robot can activate pressure plates.
 - **Rules:** Robots react to sound only. Walking makes noise, sneaking (Shift) is silent. If a robot catches you, the room restarts.
 - **Not in the game:** no weapons or combat, no health bar, no save system (only settings and the best time are remembered), no music during play (only on the main menu), no extra levels.
@@ -85,6 +85,11 @@ Sounds come from Pixabay, our own recordings and our own script (`Tools/make_sfx
 | 13 | Lab ambience (hum) | Ambience | Always on (2D loop) | Whole level and main menu | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Sets the cold, empty lab mood | Implemented |
 | 14 | UI select / confirm | UI | UI click | Main menu rows | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Menu feedback | Implemented |
 | 15 | Main menu music | Music | Game state (2D loop) | Main menu only; fades out when the game starts | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`music_menu_loop`, 32 s seamless loop) | Contrast with the silent lab | Implemented |
+| 16 | Metal grate steps | Foley | Movement (3D) | Room 4 grates: every step rattles, also while sneaking; 3 clips + random pitch | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_grate_step_1-3`) | Tells the player this floor gives them away | Implemented |
+| 17 | Vault lever | SFX | Key press (E, 3D) | Room 5 lever: ratchet, heavy clunk and an alarm buzz | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_lever_pull`) | The loud trade-off: the vault opens, the robots come | Implemented |
+| 18 | Server fans / reactor hum | Ambience | Distance (3D loop) | Server racks in Room 4, reactor core in Room 5 | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`amb_server_loop`, `amb_reactor_loop`) | Each new room sounds different | Implemented |
+| 19 | Distant creaks, steam, clank | Ambience | Random time (3D) | Every 9–20 s at a far corner of the level; robots cannot hear these | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`amb_creak_1-2`, `amb_steam_hiss`, `amb_distant_clank`) | Keeps the silence tense without changing the gameplay | Implemented |
+| 20 | Danger heartbeat | SFX | Distance (2D loop) | Fades in and speeds up when a hunting robot is close | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_heartbeat_loop`) | Warns the player without extra UI | Implemented |
 
 Category: Ambience / Foley / SFX / UI / Music / Voice
 Trigger: UI click · Distance (3D) · Enter area · Key press · Collision · Movement · Speed · Game state
@@ -97,6 +102,7 @@ Status: Planned / Implemented / Final
 - **2D / 3D:** sounds in the world (scrap impact and throw, robots, plate, door, pickups) are 3D and mono; ambience, UI and the win sound are 2D. The player's own footsteps are 2D because they come from the listener's position.
 - **Variation:** footsteps use 3 different clips and a random pitch; one-shot world sounds get a small random pitch change, so repeats never sound identical.
 - New sounds are assigned with *Clink > Audio > Apply Sound Pack (17 Dec)*. *Clink > Setup Project* and *Clink > Build Scene_Game* apply the same pack and mixer routing, so rebuilding never brings the old placeholder sounds back.
+- **Reverb:** each room has an Audio Reverb Zone (small room, stone room, hallway, stone corridor, auditorium for the reactor hall), so the same sound feels different in each room.
 - **Settings page** (main menu and pause menu): Master, Music, Sound effects and Ambience sliders drive the exposed mixer parameters `MasterVolume`, `MusicVolume`, `SfxVolume` + `UiVolume` and `AmbienceVolume`. They are saved on the player's PC (PlayerPrefs).
 
 ## 8. Credits & Licences

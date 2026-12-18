@@ -1,10 +1,10 @@
 # CLINK – Oyunun Mantığı ve Yapılanlar
 
-*Clinkers · Unity 6000.4.2f1 · son güncelleme: 25.11.2026*
+*Clinkers · Unity 6000.4.2f1 · son güncelleme: 19.12.2026*
 
 ## 1. Oyun ne?
 
-Oyuncu küçük bir robot olan **Clink**'i yönetir. Kapalı bir laboratuvardan kaçmak için **3 enerji hücresi** toplar ve bunları çıkış paneline takar.
+Oyuncu küçük bir robot olan **Clink**'i yönetir. Kapalı bir laboratuvardan kaçmak için 5 odadan **5 enerji hücresi** toplar ve bunları çıkış paneline takar.
 
 Odalardaki bekçi robotlar (**The Listener**) **kördür, sesle avlanır**. Oyunun özeti şu cümle: *"Every sound is a choice."*
 
@@ -66,7 +66,7 @@ Robot (3 m/sn) her zaman yürüyen oyuncudan (3,5 m/sn) yavaştır. Bu bir testl
   - Robot plakadan inince kapı **8 sn sonra** kapanır.
 - **Dolap kapısı**: Plakaya bağlıdır.
   - *Yeni*: Oyuncu dolabın içindeyken ya da kapı aralığındayken kapı **kapanmaz**. Oyuncu çıkınca kapanır, yani içeride kilitli kalınmaz.
-- **Çıkış paneli**: E ile taşıdığın hücreleri takarsın. 3 hücre takılınca çıkış kapısı açılır.
+- **Çıkış paneli**: E ile taşıdığın hücreleri takarsın. 5 hücre takılınca (19 Aralık'tan önce 3) çıkış kapısı açılır. Panel Oda 5'te.
 - **Çıkış koridoru**: İçine yürüyünce oyun kazanılır ve bitiş ekranı açılır (süre ve yakalanma sayısıyla).
 
 ## 7. Bölüm ve çözümü (oyuncu rehberi)
@@ -88,11 +88,24 @@ Robot (3 m/sn) her zaman yürüyen oyuncudan (3,5 m/sn) yavaştır. Bu bir testl
 - İki uzun dolap sırası üç dar koridor oluşturur. Robot ortadaki koridorda ileri geri gider.
 - Plaka doğu koridorunda, hücre batıdaki dolapta.
 - **Çözüm**: Hurdayı doğu koridorundaki plakaya fırlat. Robot oraya gidince batı koridorundan dolaba koş.
-- Sonra kuzeydoğudaki çıkış paneline 3 hücreyi tak, ortadaki çıkış kapısından geç.
+- Sonra kuzeydeki kapıdan Oda 4'e geç (19 Aralık'tan beri çıkış paneli Oda 5'te).
+
+**Oda 4 – Server Hall (z 54–72)**
+- İki sıra sunucu dolabı üç koridor oluşturur. Dolapların üstünde yeşil ve turuncu ışıklar yanıp söner, iki dolaptan fan sesi gelir.
+- **Metal ızgaralar** (sarı çerçeveli zemin): girişte bir şerit, ortadaki koridorun tamamı ve kuzey koridorun doğu ucu hariç her yeri. Izgarada yürümek 7 m'den, **Shift ile sinsi yürümek bile 4,5 m'den** duyulur. Ekranın altında "Metal grate" uyarısı çıkar.
+- Hücre kuzeydoğu köşede. Doğu robotu tam o koridorda devriye geziyor, kuzey robotu ise batı koridoru ve kuzey ızgarasında.
+- **Çözüm**: Girişteki ızgarayı robotlar uzaktayken geç. Hurdayı güneydeki boşluğa (giriş tarafına) fırlat. Doğu robotu sese giderken doğu koridorundan (ızgarasız) köşeye koş ve hücreyi al. Ortadaki koridor kısa yoldur ama ızgaralıdır.
+
+**Oda 5 – Reactor Control (z 76–94, diğerlerinden geniş: x -9..9)**
+- Ortada parlayan reaktör çekirdeği var. Odayı kuzey ve güney diye iki yola böler, derin bir uğultu çıkarır.
+- Son hücre kuzeybatıdaki **kasada** (vault). Kasayı doğu duvarındaki **kol** (lever) açar.
+- Kol çekilince kasa 14 saniye açık kalır, ama kolun sesi 17 m'den duyulur. Odadaki iki robot da kola doğru gelir. Ekranın ortasında "Vault closes in .. s" sayacı çıkar. Oyuncu içerideyken kasa kapanmaz.
+- **Çözüm**: Kolu çek, robotların gelmediği yoldan (genelde kuzey duvarına yakın) kasaya git, hücreyi al. Sonra kuzey duvarındaki çıkış paneline 5 hücreyi tak ve ortadaki çıkış kapısından geç.
+- Yakalanırsan panele taktığın hücreler panelde kalır, geri verilmez. Kol ve kasa da sıfırlanır.
 
 ## 8. Ekran (HUD)
 
-- Sol üst: `Cells x/3`
+- Sol üst: `Cells x/5`
 - Sağ üst: `Scraps x/3`
 - Orta: Bakılan şeyin ipucu (`E – Take power cell` gibi)
 - *Yeni*: Sol üstte **"şimdi ne yapmalıyım" görev satırı**. Odaya, hücre ve hurda sayısına ve dolabın açık olup olmamasına göre değişir. Görev değişince kısa süre sarı yanıp söner.
@@ -179,3 +192,19 @@ Kodlar `Assets/_Project/Scripts` altında:
    - Çıkış panelinde elinde hücre yokken ya da kapı zaten açıkken E'ye basmak artık ses çalmıyor.
 8. **Testler:** Ayarlar, en iyi süre, kapı lambası, robot uyarı sesi, gürültü göstergesi ve duraklat menüsündeki ayarlar için yeni testler eklendi (`SettingsTests`, `PolishPlayModeTests`, `MenuUiTest`).
 
+## 14. 19 Aralık: harita büyüdü, ortam sesleri eklendi
+
+1. **İki yeni oda, beş hücre.** Server Hall (Oda 4) ve Reactor Control (Oda 5) eklendi. Seviye artık 98 m uzunluğunda (önce 54 m). Hücre sayısı 3'ten 5'e çıktı. Çıkış paneli ve çıkış kapısı son odaya taşındı. Yedi robot var.
+2. **İki yeni mekanik:**
+   - Metal ızgara (`NoisyFloor`): sinsi yürümeyi bile duyulur yapar. Oyuncu kısa ama gürültülü yol ile uzun ama devriyeli yol arasında seçim yapar.
+   - Kasa kolu (`NoiseLever`): kasayı açar ama robotları çağırır. Ses aynı zamanda yem olur.
+3. **Ortam (ambiyans):**
+   - Her odanın kendi yankısı var (Audio Reverb Zone): küçük oda, taş oda, koridor, taş koridor, salon.
+   - Oda 4'te sunucu fanları, Oda 5'te reaktör uğultusu duyulur (3D döngü sesler).
+   - Rastgele uzak sesler: metal gıcırtısı, buhar, uzakta düşen bir şey. 9–20 saniyede bir, oyuncudan uzak bir köşeden gelir. Bu sesler **robotlara gitmez**, oynanışı değiştirmez.
+   - İki koridorda ve Oda 5'teki bir acil durum lambasında bozuk lamba titremesi. Reaktör ışığı yavaşça nefes alır.
+   - Kalp atışı: avlanan bir robot yaklaşınca yavaşça duyulmaya başlar ve yaklaştıkça hızlanır.
+4. **Ekran:** Yeni odaya girince üstte "Room 4/5 – Server Hall" gibi oda adı belirir. Kasa açıkken geri sayım görünür. Hedef yazısı Oda 4 ve 5'i de anlatır. Hücre sayacı "Cells x/5" oldu.
+5. **Hata düzeltmesi:** Yakalanınca, panele takılmış hücreler oyuncuya geri veriliyordu. Panel artık son odada olduğu için bu çıkışı erken açabilirdi. Düzeltildi.
+6. **Testler:** `ExpansionTests` (EditMode), `ExpansionPlayModeTests` (ızgara, kol, ortam seslerinin robotlara gitmemesi, kalp atışı, oda başlıkları, yakalanma kuralı). `FullRunThroughTest` ve `WalkabilityTest` 5 odayı baştan sona geçiyor.
+7. Özge'nin 17 Aralık ses paketi değiştirilmedi. Izgara adımları ayrı bir sesle çalınıyor, normal ayak sesinin ses düzeyi aynı kaldı.
