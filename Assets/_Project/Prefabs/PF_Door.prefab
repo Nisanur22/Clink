@@ -259,6 +259,9 @@ MonoBehaviour:
   openClip: {fileID: 8300000, guid: e99e5df464b14c94ea7ebdf2c8513272, type: 3}
   holdCenter: {x: 0, y: 0, z: 0}
   holdSize: {x: 0, y: 0, z: 0}
+  showLamp: 1
+  lampLocalPosition: {x: 0, y: 2.7, z: 0}
+  lampSize: {x: 0.8, y: 0.08, z: 1.1}
 --- !u!1 &4806545466242534492
 GameObject:
   m_ObjectHideFlags: 0

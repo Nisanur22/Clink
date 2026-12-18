@@ -1,8 +1,10 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
 // AI-assisted: Claude (Anthropic), 2026-12-17 (sound credits, UI mixer group). Reviewed by: Özge Ceren.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (Settings page, menu music with fade-out). Reviewed by: Özge Ceren.
 // Main menu scene. A still of our own lab is the background; a dark steel column on the left holds the title and
 // the menu rows. Selecting a row plays a small "clink" and sends a sound ring out of the title, the way the robots
 // hear the world. Mouse and keyboard (arrows / W S, Enter, Esc) both work.
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -17,6 +19,10 @@ namespace Clink.UI
         public AudioClip selectClip;
         [Tooltip("Sound when a row is pressed.")]
         public AudioClip confirmClip;
+        [Tooltip("Looping menu music (Music mixer group). Fades out when the game starts.")]
+        public AudioClip musicClip;
+        [Range(0f, 1f)] public float musicVolume = 0.45f;
+        public float musicFadeTime = 0.8f;
 
         public const string Credits =
             "<b>Clink</b> is made by the Clinkers team:\n" +
@@ -43,6 +49,9 @@ namespace Clink.UI
             "Caught? You start the room again.  <color=#FFC23A>R</color> restarts the room, <color=#FFC23A>Esc</color> pauses.";
 
         GameObject menuRoot, howRoot, creditsRoot;
+        SettingsPanel settings;
+        AudioSource musicSource;
+        public AudioSource MusicSource => musicSource;
         Button firstMenuItem, howBack, creditsBack;
         SoundRingUI rings;
         AudioSource audioSource;
@@ -57,6 +66,16 @@ namespace Clink.UI
             audioSource.playOnAwake = false;
             audioSource.spatialBlend = 0f;
             audioSource.outputAudioMixerGroup = Clink.Sound.AudioGroups.Ui;
+            if (musicClip != null)
+            {
+                musicSource = gameObject.AddComponent<AudioSource>();
+                musicSource.clip = musicClip;
+                musicSource.loop = true;
+                musicSource.spatialBlend = 0f;
+                musicSource.volume = musicVolume;
+                musicSource.outputAudioMixerGroup = Clink.Sound.AudioGroups.Music;
+                musicSource.Play();
+            }
 
             var canvas = UIFactory.Canvas("MainMenu", 0).transform;
             canvas.SetParent(transform, false);
@@ -82,12 +101,14 @@ namespace Clink.UI
             var col = UIFactory.Column(menuRoot.transform, "Rows", new Vector2(110f, -470f), 640f);
             firstMenuItem = UIFactory.MenuItem(col, "Start game", () => Confirm(StartGame));
             var how = UIFactory.MenuItem(col, "How to play", () => Confirm(() => Show(howRoot, howBack)));
+            var set = UIFactory.MenuItem(col, "Settings", () => Confirm(OpenSettings));
             var cred = UIFactory.MenuItem(col, "Credits", () => Confirm(() => Show(creditsRoot, creditsBack)));
             var quit = UIFactory.MenuItem(col, "Quit", () => Confirm(Quit));
-            UIFactory.LinkVertical(firstMenuItem, how, cred, quit);
+            UIFactory.LinkVertical(firstMenuItem, how, set, cred, quit);
 
             howRoot = InfoPage(canvas, "How to play", HowToPlay, out howBack);
             creditsRoot = InfoPage(canvas, "Credits", Credits, out creditsBack);
+            settings = SettingsPanel.Build(canvas, () => Confirm(CloseInfo));
 
             MenuItemFx.Selected += OnRowSelected;
         }
@@ -99,7 +120,7 @@ namespace Clink.UI
         void Update()
         {
             var kb = Keyboard.current;
-            if (kb != null && kb.escapeKey.wasPressedThisFrame && (howRoot.activeSelf || creditsRoot.activeSelf)) CloseInfo();
+            if (kb != null && kb.escapeKey.wasPressedThisFrame && (howRoot.activeSelf || creditsRoot.activeSelf || settings.IsOpen)) CloseInfo();
         }
 
         void BuildBackground(Transform canvas)
@@ -165,11 +186,21 @@ namespace Clink.UI
             if (page != menuRoot) openedFrom = EventSystemSelected();
             howRoot.SetActive(page == howRoot);
             creditsRoot.SetActive(page == creditsRoot);
+            if (settings != null && settings.IsOpen) settings.Close();
             muteNextSelect = silent;
             UIFactory.Select(select);
         }
 
         void CloseInfo() { Show(menuRoot, openedFrom != null ? openedFrom : firstMenuItem); }
+
+        void OpenSettings()
+        {
+            openedFrom = EventSystemSelected();
+            howRoot.SetActive(false);
+            creditsRoot.SetActive(false);
+            muteNextSelect = true;
+            settings.Open();
+        }
 
         static Button EventSystemSelected()
         {
@@ -197,6 +228,21 @@ namespace Clink.UI
         void StartGame()
         {
             loading = true;
+            StartCoroutine(FadeOutAndLoad());
+        }
+
+        IEnumerator FadeOutAndLoad()
+        {
+            if (musicSource != null && musicSource.isPlaying)
+            {
+                float start = musicSource.volume;
+                for (float t = 0f; t < musicFadeTime; t += Time.unscaledDeltaTime)
+                {
+                    musicSource.volume = Mathf.Lerp(start, 0f, t / musicFadeTime);
+                    yield return null;
+                }
+                musicSource.Stop();
+            }
             SceneManager.LoadScene(gameScene);
         }
 

@@ -1,5 +1,6 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
 // First-person movement: walk is loud (footstep sound events), sneak (Left Shift) is silent.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (mouse settings, noise readout for the HUD). Reviewed by: Bünyamin.
 using Clink.Core;
 using Clink.Sound;
 using UnityEngine;
@@ -26,6 +27,8 @@ namespace Clink.Player
         public bool IsMoving { get; private set; }
         public float CurrentSpeed { get; private set; }
         public int FootstepsEmitted { get; private set; }
+        /// <summary>Time.time of the last footstep the robots could hear (HUD noise indicator).</summary>
+        public float LastNoiseTime { get; private set; } = -99f;
 
         CharacterController cc;
         GameTuning tuning;
@@ -73,7 +76,8 @@ namespace Clink.Player
                 {
                     move = Input.Move.ReadValue<Vector2>();
                     sneak = Input.Sneak.IsPressed();
-                    Vector2 look = Input.Look.ReadValue<Vector2>() * tuning.mouseSensitivity;
+                    Vector2 look = Input.Look.ReadValue<Vector2>() * (tuning.mouseSensitivity * GameSettings.MouseSensitivity);
+                    if (GameSettings.InvertY) look.y = -look.y;
                     yaw += look.x;
                     pitch = Mathf.Clamp(pitch - look.y, -85f, 85f);
                 }
@@ -110,6 +114,7 @@ namespace Clink.Player
             {
                 stepTimer = 0f;
                 FootstepsEmitted++;
+                LastNoiseTime = Time.time;
                 SoundEventBus.Emit(transform.position, tuning.walkingRadius, SoundType.Footstep);
                 if (footstepSource != null && footstepClips != null && footstepClips.Length > 0)
                 {

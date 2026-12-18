@@ -63,6 +63,17 @@ namespace Clink.Tests
             back.First(b => b.gameObject.activeInHierarchy).onClick.Invoke();
             yield return null;
 
+            // 19 Dec: Settings page from the main menu, and the menu music
+            var menu = Object.FindAnyObjectByType<MainMenu>();
+            Assert.IsNotNull(menu.MusicSource, "menu music source");
+            Assert.IsTrue(menu.MusicSource.isPlaying, "menu music plays");
+            Row("Settings").onClick.Invoke();
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.IsTrue(Object.FindObjectsByType<Slider>().Any(s => s.gameObject.activeInHierarchy), "volume sliders shown");
+            yield return Shot("settings");
+            Object.FindObjectsByType<Button>().First(b => b.name == "Button_Back" && b.gameObject.activeInHierarchy).onClick.Invoke();
+            yield return null;
+
             Row("Start game").onClick.Invoke();
             yield return new WaitForSecondsRealtime(1.5f);
             Assert.AreEqual("Scene_Game", SceneManager.GetActiveScene().name, "Start game loads the level");

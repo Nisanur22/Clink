@@ -1,5 +1,7 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
-// Makes the AI readable (USP 3): eye light colour, ?/! icon, motor sound pitch.
+// Makes the AI readable (USP 3): eye light colour, ?/! icon, motor sound pitch, alert voice.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (alert voice, README sound #5).
+using Clink.Sound;
 using UnityEngine;
 
 namespace Clink.Robot
@@ -11,6 +13,10 @@ namespace Clink.Robot
         public Renderer[] eyeRenderers;
         public TextMesh stateIcon;
         public AudioSource motorAudio;
+        [Tooltip("Short 3D chirp when the robot hears something and goes to look (README sound list #5).")]
+        public AudioClip alertClip;
+        [Range(0f, 1f)] public float alertVolume = 0.55f;
+        public int AlertsPlayed { get; private set; }
 
         public Color patrolColor = new Color(0.25f, 0.55f, 1f);
         public Color investigateColor = new Color(1f, 0.8f, 0.15f);
@@ -34,7 +40,16 @@ namespace Clink.Robot
         void OnDisable() { brain.OnStateChanged -= OnChanged; }
         void Start() { Apply(brain.State); }
 
-        void OnChanged(RobotState prev, RobotState next) { Apply(next); }
+        void OnChanged(RobotState prev, RobotState next)
+        {
+            Apply(next);
+            // only when it starts listening: re-targeting to a newer sound while already investigating stays quiet
+            if (next == RobotState.Investigate && prev != RobotState.Investigate)
+            {
+                AlertsPlayed++;
+                SfxPlayer.PlayAt(alertClip, transform.position + Vector3.up * 1.2f, alertVolume, 0.04f);
+            }
+        }
 
         void Apply(RobotState s)
         {

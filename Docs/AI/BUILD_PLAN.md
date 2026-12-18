@@ -233,3 +233,23 @@ What each owner should look at: see TODO_HUMAN.md.
 - Results: EditMode 21/21, PlayMode 13/13; scene rebuilt; Windows build refreshed.
 - Turkish team overview of the game logic: `Docs/OYUN_MANTIGI.md`.
 
+### 26 Nov 2026 – UI pass (committed 11 Dec as "jj")
+- Chakra Petch (OFL, Google Fonts repo) in `Resources/UI`, menu background rendered from our own Scene_Game,
+  menu rows with selection bar, sound ring + "clink" on select, How to play / Credits panels, restyled pause and end
+  screens, `MenuUiTest` with screenshots.
+
+### 17 Dec 2026 – Özge: Audio Mixer and sound pack
+- `MainMixer` (Music, SFX, Ambience, UI), `SO_AudioGroups`, `SfxPlayer`, menus *Clink > Audio > Route All Sounds To
+  Mixer* and *Apply Sound Pack (17 Dec)*; Pixabay + own recording sounds (see README).
+
+### 19 Dec 2026 – full project scan and improvements
+- Build tools keep the 17 Dec sound pack and mixer routing (Setup Project / Build Scene_Game call
+  `ApplySoundPack.ApplyPrefabs/ApplyGameScene/ApplyMenuScene` and `AudioMixerRouting.RoutePrefabsQuiet/RouteOpenScene`).
+  Verified: prefab audio values identical before/after running both tools.
+- README "Planned" sounds implemented with our script: robot alert (#5), cell insert / exit unlock (#11), menu music (#15).
+- Settings page (main menu + pause): Master/Music/Effects/Ambience sliders on exposed mixer params, mouse
+  sensitivity, invert Y; `GameSettings` (PlayerPrefs).
+- Door status lamps, pulsing pressure plates, HUD noise line, best time on the end screen.
+- Fix: times were written with a decimal comma on Turkish Windows (InvariantCulture now).
+- Tests: EditMode 24/24, PlayMode 18/18 (new: SettingsTests, PolishPlayModeTests, settings in MenuUiTest).
+

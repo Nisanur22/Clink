@@ -1,5 +1,6 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
 // HUD from the GDD: Cells x/3, Scraps x/3, interaction prompt, capture flash.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (noise indicator: walking is heard, sneaking is silent). Reviewed by: Nisanur.
 using Clink.Core;
 using Clink.Player;
 using Clink.Puzzle;
@@ -17,8 +18,10 @@ namespace Clink.UI
         public string ScrapsText => scrapsText != null ? scrapsText.text : "";
         public string PromptText => promptText != null ? promptText.text : "";
         public string ObjectiveLine => objectiveText != null ? objectiveText.text : "";
+        public string NoiseLine => noiseText != null ? noiseText.text : "";
 
-        Text cellsText, scrapsText, promptText, caughtText, objectiveText, controlsText;
+        Text cellsText, scrapsText, promptText, caughtText, objectiveText, controlsText, noiseText;
+        PlayerController player;
         Door closet2, closet3;
         Image controlsBar;
         float objectiveChangedAt;
@@ -34,6 +37,7 @@ namespace Clink.UI
         {
             if (inventory == null) inventory = FindAnyObjectByType<PlayerInventory>();
             if (interactor == null) interactor = FindAnyObjectByType<PlayerInteractor>();
+            player = FindAnyObjectByType<PlayerController>();
             var canvas = UIFactory.Canvas("HUD", 10).transform;
             canvas.SetParent(transform, false);
             cellsText = UIFactory.Text(canvas, "Cells", "", 40, TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(40, -30), new Vector2(400, 60));
@@ -52,6 +56,8 @@ namespace Clink.UI
             controlsBar.raycastTarget = false;
             controlsText = UIFactory.Text(canvas, "Controls", ControlsLine,
                 28, TextAnchor.MiddleCenter, new Vector2(0.5f, 0f), new Vector2(0, 28), new Vector2(1800, 40));
+            // just above the crosshair area's bottom: tells the player whether the robots can hear them right now
+            noiseText = UIFactory.Text(canvas, "Noise", "", 26, TextAnchor.MiddleCenter, new Vector2(0.5f, 0f), new Vector2(0, 104), new Vector2(900, 40), true);
             foreach (var d in FindObjectsByType<Door>())
             {
                 if (d.name == "Door_Room2") closet2 = d;
@@ -111,8 +117,24 @@ namespace Clink.UI
                 controlsText.text = hintAlpha > 0f ? ControlsLine.Replace("#FFC23A>", "#FFC23A" + keyAlpha + ">") : "";
             controlsBar.color = new Color(0f, 0f, 0f, 0.55f * hintAlpha);
             bool hide = GameManager.Instance != null && GameManager.Instance.HasWon;
+            UpdateNoise(hide);
             cellsText.enabled = scrapsText.enabled = promptText.enabled = objectiveText.enabled = controlsText.enabled = controlsBar.enabled = !hide;
             crosshair.gameObject.SetActive(!hide);
+        }
+
+        void UpdateNoise(bool hide)
+        {
+            if (hide || player == null || !player.IsMoving || !player.controlsEnabled) { noiseText.text = ""; return; }
+            if (player.IsSneaking)
+            {
+                noiseText.text = "Sneaking: silent";
+                noiseText.color = Palette.Listener.A(0.85f);
+                return;
+            }
+            // bright on every footstep, then fades: the beat of the player's own noise
+            float beat = Mathf.Exp(-(Time.time - player.LastNoiseTime) * 4f);
+            noiseText.text = "Walking: robots nearby can hear you";
+            noiseText.color = Palette.Hazard.A(0.45f + 0.55f * beat);
         }
     }
 }

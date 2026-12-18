@@ -182,6 +182,69 @@ namespace Clink.UI
             return b;
         }
 
+        /// <summary>
+        /// Settings row: label on the left, a slider (amber fill) and its value on the right. Left/right arrows move it
+        /// when selected; mouse drag and click work too. onChange gets every new value.
+        /// </summary>
+        public static Slider SliderRow(Transform column, string label, float min, float max, float value,
+            UnityEngine.Events.UnityAction<float> onChange, System.Func<float, string> format)
+        {
+            var row = new GameObject("Row_" + label, typeof(RectTransform));
+            row.transform.SetParent(column, false);
+            row.GetComponent<RectTransform>().sizeDelta = new Vector2(0f, 62f);
+            var lt = Text(row.transform, "Label", label, 30, TextAnchor.MiddleLeft, new Vector2(0f, 0.5f), Vector2.zero, new Vector2(360f, 50f), true);
+            var vt = Text(row.transform, "Value", "", 26, TextAnchor.MiddleRight, new Vector2(0f, 0.5f), new Vector2(760f, 0f), new Vector2(120f, 50f));
+            vt.rectTransform.pivot = new Vector2(0f, 0.5f);
+
+            var sgo = new GameObject("Slider", typeof(RectTransform), typeof(Slider), typeof(SelectTint));
+            sgo.transform.SetParent(row.transform, false);
+            var srt = sgo.GetComponent<RectTransform>();
+            srt.anchorMin = srt.anchorMax = new Vector2(0f, 0.5f);
+            srt.pivot = new Vector2(0f, 0.5f);
+            srt.anchoredPosition = new Vector2(380f, 0f);
+            srt.sizeDelta = new Vector2(360f, 30f);
+
+            var track = Panel(sgo.transform, "Track", Palette.Paper.A(0.16f), new Vector2(0f, 0.38f), new Vector2(1f, 0.62f));
+            track.GetComponent<Image>().raycastTarget = true; // clicking the track moves the handle
+            var fillArea = new GameObject("Fill Area", typeof(RectTransform));
+            fillArea.transform.SetParent(sgo.transform, false);
+            var fa = fillArea.GetComponent<RectTransform>();
+            fa.anchorMin = new Vector2(0f, 0.38f); fa.anchorMax = new Vector2(1f, 0.62f); fa.offsetMin = fa.offsetMax = Vector2.zero;
+            var fill = Panel(fillArea.transform, "Fill", Palette.Signal, Vector2.zero, new Vector2(0f, 1f));
+            fill.GetComponent<Image>().raycastTarget = false;
+            var handleArea = new GameObject("Handle Area", typeof(RectTransform));
+            handleArea.transform.SetParent(sgo.transform, false);
+            var ha = handleArea.GetComponent<RectTransform>();
+            ha.anchorMin = Vector2.zero; ha.anchorMax = Vector2.one; ha.offsetMin = new Vector2(8f, 0f); ha.offsetMax = new Vector2(-8f, 0f);
+            var handle = Panel(handleArea.transform, "Handle", Palette.Paper, new Vector2(0f, 0f), new Vector2(0f, 1f));
+            handle.sizeDelta = new Vector2(16f, 0f);
+            handle.GetComponent<Image>().raycastTarget = true;
+
+            var s = sgo.GetComponent<Slider>();
+            s.fillRect = fill;
+            s.handleRect = handle;
+            s.targetGraphic = handle.GetComponent<Image>();
+            s.direction = Slider.Direction.LeftToRight;
+            var colors = s.colors;
+            colors.normalColor = Palette.Paper;
+            colors.highlightedColor = Palette.Signal;
+            colors.selectedColor = Palette.Signal;
+            colors.pressedColor = Palette.Hazard;
+            s.colors = colors;
+            s.minValue = min;
+            s.maxValue = max;
+            s.SetValueWithoutNotify(value);
+            vt.text = format(value);
+            s.onValueChanged.AddListener(v => { vt.text = format(v); onChange(v); });
+
+            var tint = sgo.GetComponent<SelectTint>();
+            tint.label = lt;
+            tint.value = vt;
+            lt.color = Palette.Paper.A(0.82f);
+            vt.color = Palette.Muted;
+            return s;
+        }
+
         /// <summary>Kept for older callers: a menu row placed at a position instead of inside a column.</summary>
         public static Button Button(Transform parent, string label, Vector2 pos, UnityEngine.Events.UnityAction onClick)
         {

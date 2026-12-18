@@ -1,7 +1,9 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
 // Insert the power cells here; with 3 inserted the exit door opens.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (insert / unlock sounds, README sound #11).
 using Clink.Core;
 using Clink.Player;
+using Clink.Sound;
 using UnityEngine;
 
 namespace Clink.Puzzle
@@ -10,6 +12,12 @@ namespace Clink.Puzzle
     {
         public Door exitDoor;
         public Renderer[] cellSlots;
+        [Tooltip("Played for each insert that does not yet open the exit.")]
+        public AudioClip insertClip;
+        [Range(0f, 1f)] public float insertVolume = 0.7f;
+        [Tooltip("Played once when the third cell goes in and the exit unlocks.")]
+        public AudioClip unlockClip;
+        [Range(0f, 1f)] public float unlockVolume = 0.8f;
 
         public string Prompt
         {
@@ -27,10 +35,14 @@ namespace Clink.Puzzle
         {
             var gm = GameManager.Instance;
             if (gm == null) return;
+            if (gm.CellsInserted >= GameManager.CellsNeeded) return;
             int n = inventory.TakeAllCells();
+            if (n <= 0) return;
             gm.InsertCells(n);
             UpdateSlots();
-            if (gm.CellsInserted >= GameManager.CellsNeeded && exitDoor != null) exitDoor.SetOpen(true);
+            bool unlocked = gm.CellsInserted >= GameManager.CellsNeeded;
+            SfxPlayer.PlayAt(unlocked ? unlockClip : insertClip, transform.position + Vector3.up, unlocked ? unlockVolume : insertVolume, 0f);
+            if (unlocked && exitDoor != null) exitDoor.SetOpen(true);
         }
 
         void UpdateSlots()

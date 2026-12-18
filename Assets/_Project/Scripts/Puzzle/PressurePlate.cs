@@ -1,5 +1,6 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Bünyamin.
 // AI-assisted: Claude (Anthropic), 2026-12-17 (volume). Reviewed by: Özge Ceren.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (slow glow pulse while it waits, so players notice it). Reviewed by: Özge Ceren.
 // Only the heavy robot can press it. Opens the linked door; the door closes 8 s after the robot leaves.
 using Clink.Core;
 using Clink.Robot;
@@ -50,6 +51,8 @@ namespace Clink.Puzzle
                 robotTime = 0f;
                 if (IsPressed && Time.time - releaseTime >= tuning.doorStaysOpen) Release();
             }
+            // waiting for the robot: breathe the orange glow so the plate draws the eye
+            if (!IsPressed) SetGlow(IdleColor * (0.75f + 0.5f * (0.5f + 0.5f * Mathf.Sin(Time.time * 3f))));
         }
 
         public bool IsOnPlate(Vector3 worldPos)
@@ -71,10 +74,12 @@ namespace Clink.Puzzle
         {
             IsPressed = false;
             if (linkedDoor != null) linkedDoor.SetOpen(false);
-            SetGlow(new Color(1f, 0.55f, 0.1f));
+            SetGlow(IdleColor);
         }
 
-        void Start() { SetGlow(new Color(1f, 0.55f, 0.1f)); }
+        static readonly Color IdleColor = new Color(1f, 0.55f, 0.1f);
+
+        void Start() { SetGlow(IdleColor); }
 
         void SetGlow(Color c)
         {

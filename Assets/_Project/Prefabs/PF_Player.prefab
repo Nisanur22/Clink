@@ -151,7 +151,7 @@ GameObject:
   - component: {fileID: 296106477934452341}
   - component: {fileID: 3606215766877416574}
   - component: {fileID: 8340169446473599448}
-  - component: {fileID: 8773831743643309671}
+  - component: {fileID: 7808522574637391839}
   m_Layer: 0
   m_Name: PF_Player
   m_TagString: Player
@@ -214,7 +214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Clink.Runtime::Clink.Player.PlayerController
   cameraPivot: {fileID: 16807102122201838}
   controlsEnabled: 1
-  footstepSource: {fileID: 8773831743643309671}
+  footstepSource: {fileID: 7808522574637391839}
   footstepClips:
   - {fileID: 8300000, guid: da47a75c4d72a764dae06fefb9d06696, type: 3}
   - {fileID: 8300000, guid: d1c7e65de7efefe42a420c225387e256, type: 3}
@@ -265,7 +265,7 @@ MonoBehaviour:
   spawnForward: 0.6
   throwClip: {fileID: 8300000, guid: f67e645cc8452454f983e4bd1f7a3795, type: 3}
   throwVolume: 0.33
---- !u!82 &8773831743643309671
+--- !u!82 &7808522574637391839
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

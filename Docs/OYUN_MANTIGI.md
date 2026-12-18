@@ -157,3 +157,25 @@ Kodlar `Assets/_Project/Scripts` altında:
 - **Özge**: Denge testi (robot hızı, plaka süresi 8 sn, ses yarıçapları), `Docs/AI/PLAYTEST_CHECKLIST.md`.
 - **Nisanur**: Görev metinlerinin dili ve tonu (İngilizce bırakıldı). İstenirse sesler değiştirilebilir.
 - **Herkes**: Unity 6000.4.2f1 kurulumu, PR incelemesi ve birleştirme, final raporunda yapay zekâ kullanımının belirtilmesi.
+
+## 13. 19 Aralık iyileştirmeleri (tam proje taraması sonrası)
+
+1. **Kurulum araçları ekibin seslerini koruyor.** `Clink > Setup Project` ve `Clink > Build Scene_Game` artık Özge'nin 17 Aralık ses paketini (`Apply Sound Pack`) ve Audio Mixer bağlantısını kendileri uyguluyor. Önceden bu araçlar çalıştırılınca eski sesler geri geliyordu. Araçlar çalıştırıldıktan sonra prefab'lardaki ses dosyaları ve seviyeler birebir aynı kaldı.
+2. **README'de "Planned" kalan üç ses eklendi.** Hepsi kendi script'imizle üretildi (`Tools/make_sfx.py`), mevcut hiçbir sesin yerine geçmedi:
+   - robot sesi duyup "?" olduğunda kısa bir uyarı cıvıltısı (her araştırmada bir kez)
+   - çıkış panelinde her hücre için bir kilit sesi, üçüncü hücrede çıkışın açıldığını haber veren akor
+   - ana menü müziği: 32 saniyelik, kesintisiz dönen sakin bir döngü. Oyun başlarken sesi kısılarak kapanır.
+3. **Ayarlar ekranı** (ana menü ve duraklat menüsü):
+   - Ana ses, müzik, efektler ve ortam sesi kaydırıcıları. Bunlar mixer'daki `MasterVolume`, `MusicVolume`, `SfxVolume`/`UiVolume` ve `AmbienceVolume` parametrelerini değiştirir.
+   - Fare hassasiyeti (0.25x–2.5x) ve fareyi ters çevirme.
+   - Ayarlar oyuncunun bilgisayarında saklanır. Klavye ile oklar ve Enter, fare ile tıklama ve sürükleme çalışır.
+4. **Bulmaca daha görünür:**
+   - Dolap ve çıkış kapılarının üstünde lamba var: kırmızı = kilitli, turuncu = açılıyor ya da senin çıkmanı bekliyor, yeşil = açık.
+   - Basınç plakası robot gelene kadar yavaşça "nefes alır" gibi parlayıp söner.
+5. **Gürültü göstergesi:** Ekranın altında, yürürken "Walking: robots nearby can hear you" yazısı her adımda parlar. Shift'e basınca "Sneaking: silent" yazısı çıkar.
+6. **En iyi süre:** Bitiş ekranı en hızlı kaçışı saklar ve gösterir ("New best time!").
+7. **Hata düzeltmesi:**
+   - Süreler Türkçe Windows'ta "3:20,0" gibi virgülle yazılıyordu. Artık her bilgisayarda "3:20.0".
+   - Çıkış panelinde elinde hücre yokken ya da kapı zaten açıkken E'ye basmak artık ses çalmıyor.
+8. **Testler:** Ayarlar, en iyi süre, kapı lambası, robot uyarı sesi, gürültü göstergesi ve duraklat menüsündeki ayarlar için yeni testler eklendi (`SettingsTests`, `PolishPlayModeTests`, `MenuUiTest`).
+

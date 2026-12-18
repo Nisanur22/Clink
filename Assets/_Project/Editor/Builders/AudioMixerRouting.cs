@@ -1,4 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-12-17. Reviewed by: Özge Ceren.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (quiet versions for the build tools). Reviewed by: Özge Ceren.
 // Menu: Clink > Audio > Route All Sounds To Mixer.
 // 1. Finds the project's Audio Mixer (prefers one called MainMixer) and its groups Music, SFX, Ambience, UI.
 // 2. Saves them in Resources/SO_AudioGroups so runtime code (SfxPlayer, MainMenu) can use them.
@@ -62,6 +63,35 @@ namespace Clink.EditorTools
             Debug.Log("[Clink Audio] Routing done, " + changed + " AudioSource(s) changed.\n" + log);
             EditorUtility.DisplayDialog("Clink Audio",
                 "Done. " + changed + " AudioSource(s) were routed to the mixer.\nDetails are in the Console.", "OK");
+        }
+
+        // ---- quiet versions for Clink > Setup Project and Clink > Build Scene_Game (19 Dec, no dialogs) ----
+
+        /// <summary>Loads Resources/SO_AudioGroups; false (and nothing routed) if it or one of its groups is missing.</summary>
+        public static bool TryLoadGroups(out AudioGroups groups)
+        {
+            groups = AssetDatabase.LoadAssetAtPath<AudioGroups>(GroupsAssetPath);
+            return groups != null && groups.music != null && groups.sfx != null && groups.ambience != null && groups.ui != null;
+        }
+
+        public static int RoutePrefabsQuiet(StringBuilder log)
+        {
+            if (!TryLoadGroups(out var groups)) { log.AppendLine("mixer routing skipped: run Clink > Audio > Route All Sounds To Mixer once"); return 0; }
+            int n = RoutePrefabs(groups, log);
+            log.AppendLine("mixer: " + n + " prefab AudioSource(s) routed");
+            return n;
+        }
+
+        /// <summary>Routes every AudioSource in the open scene. The caller saves the scene.</summary>
+        public static int RouteOpenScene(StringBuilder log)
+        {
+            if (!TryLoadGroups(out var groups)) { log.AppendLine("mixer routing skipped: run Clink > Audio > Route All Sounds To Mixer once"); return 0; }
+            var scene = EditorSceneManager.GetActiveScene();
+            int n = 0;
+            foreach (var root in scene.GetRootGameObjects()) n += Route(root, groups, scene.name, log);
+            if (n > 0) EditorSceneManager.MarkSceneDirty(scene);
+            log.AppendLine("mixer: " + n + " AudioSource(s) routed in " + scene.name);
+            return n;
         }
 
         static AudioMixer FindMixer()

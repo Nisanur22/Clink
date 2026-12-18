@@ -1,5 +1,6 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
-// Esc: Resume / Restart / Main menu. R: back to the room checkpoint.
+// Esc: Resume / Restart / Settings / Main menu. R: back to the room checkpoint.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (Settings page). Reviewed by: Nisanur.
 using Clink.Core;
 using Clink.Player;
 using UnityEngine;
@@ -11,7 +12,9 @@ namespace Clink.UI
         public bool IsPaused { get; private set; }
         PlayerController player;
         GameObject root;
-        UnityEngine.UI.Button resume;
+        UnityEngine.UI.Button resume, settingsRow;
+        SettingsPanel settings;
+        public bool SettingsOpen => settings != null && settings.IsOpen;
 
         void Awake()
         {
@@ -24,8 +27,10 @@ namespace Clink.UI
             var col = UIFactory.Column(root.transform, "Rows", new Vector2(110f, -430f), 640f);
             resume = UIFactory.MenuItem(col, "Resume", Resume);
             var restart = UIFactory.MenuItem(col, "Restart level", () => { SetPaused(false); GameManager.Instance?.ReloadLevel(); });
+            settingsRow = UIFactory.MenuItem(col, "Settings", OpenSettings);
             var menu = UIFactory.MenuItem(col, "Main menu", () => { SetPaused(false); GameManager.Instance?.GoToMainMenu(); });
-            UIFactory.LinkVertical(resume, restart, menu);
+            UIFactory.LinkVertical(resume, restart, settingsRow, menu);
+            settings = SettingsPanel.Build(root.transform, CloseSettings);
             root.SetActive(false);
         }
 
@@ -34,15 +39,28 @@ namespace Clink.UI
             if (player == null) return;
             var gm = GameManager.Instance;
             if (gm != null && gm.HasWon) return;
-            if (player.Input.Pause.WasPressedThisFrame()) SetPaused(!IsPaused);
+            if (player.Input.Pause.WasPressedThisFrame())
+            {
+                if (IsPaused && SettingsOpen) CloseSettings(); // Esc on the Settings page goes back to the pause menu
+                else SetPaused(!IsPaused);
+            }
             if (!IsPaused && player.controlsEnabled && player.Input.Restart.WasPressedThisFrame()) gm?.RestartFromCheckpoint();
         }
 
         public void Resume() { SetPaused(false); }
 
+        public void OpenSettings() { settings.Open(); }
+
+        public void CloseSettings()
+        {
+            settings.Close();
+            UIFactory.Select(settingsRow);
+        }
+
         public void SetPaused(bool paused)
         {
             IsPaused = paused;
+            if (!paused && SettingsOpen) settings.Close();
             root.SetActive(paused);
             if (paused) UIFactory.Select(resume);
             Time.timeScale = paused ? 0f : 1f;

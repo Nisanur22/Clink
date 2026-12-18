@@ -46,7 +46,7 @@ When all 3 cells are collected: insert them at the exit panel → the exit opens
 - **Size:** 2 rooms (starting lab room + archive hall), 3 power cells, about 2–5 minutes of play.
 - **Enemies:** 2 robot types: a small sphere robot and a heavy robot. Only the heavy robot can activate pressure plates.
 - **Rules:** Robots react to sound only. Walking makes noise, sneaking (Shift) is silent. If a robot catches you, the room restarts.
-- **Not in the game:** no weapons or combat, no health bar, no save system, no music, no extra levels.
+- **Not in the game:** no weapons or combat, no health bar, no save system (only settings and the best time are remembered), no music during play (only on the main menu), no extra levels.
 
 ## 6. Audio Vision
 
@@ -74,17 +74,17 @@ Sounds come from Pixabay, our own recordings and our own script (`Tools/make_sfx
 | 2 | Scrap throw | SFX | Key press (Left Mouse) | When the player throws scrap | Pixabay – [Thud Impact Sound SFX](https://pixabay.com/sound-effects/film-special-effects-thud-impact-sound-sfx-379990/), kept quiet under the landing | Throw feedback | Implemented |
 | 3 | Scrap pickup | Foley | Key press (E) | When the player picks up scrap | **Own recording** (cloth movement) – Özge Ceren Tekatlı | Confirms the scrap is in the inventory | Implemented |
 | 4 | Player footsteps | Foley | Movement | Player walking (silent while sneaking); 3 different steps + random pitch | Pixabay – [Footsteps on Wood](https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/), EQ'd to a hard lab floor | Shows the player they are making noise | Implemented |
-| 5 | Robot alert voice | SFX | Game state (3D) | When a robot hears a noise and goes to investigate ("?" appears) | Pixabay – [Robot](https://pixabay.com/sound-effects/film-special-effects-robot-6282/), edited | Danger warning: a robot is coming, and from where | Planned |
+| 5 | Robot alert voice | SFX | Game state (3D) | When a robot hears a noise and goes to investigate ("?" appears); once per investigation | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_robot_alert`). The Pixabay [Robot](https://pixabay.com/sound-effects/film-special-effects-robot-6282/) clip can still replace it | Danger warning: a robot is coming, and from where | Implemented |
 | 6 | Robot movement | SFX | Distance (3D, loop) | Attached to every robot | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Tells the player a robot is near, and where | Implemented |
 | 7 | Caught | SFX | Game state | When a robot catches the player (room restarts) | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Clear fail feedback | Implemented |
 | 8 | Pressure plate | SFX | Entering an area (3D) | When the heavy robot stands on the glowing plate | Pixabay – [Light Switch On](https://pixabay.com/sound-effects/household-light-switch-on-382714/), pitched down for weight | Confirms the puzzle step worked | Implemented |
 | 9 | Closet / door open | SFX | Game state (3D) | When a locked closet or doorway opens | Pixabay – [SFX Door Open](https://pixabay.com/sound-effects/film-special-effects-sfx-door-open-85017/), shortened to the 1 s door | Tells the player a new path is open | Implemented |
 | 10 | Power cell pickup | SFX | Key press (E) | When the player takes a power cell | Pixabay – [Item Pick Up](https://pixabay.com/sound-effects/film-special-effects-item-pick-up-38258/), shortened | Confirms progress | Implemented |
-| 11 | Cell insert / exit open | SFX | Key press (E) | At the exit panel on the far wall | – | Final goal feedback | Planned |
+| 11 | Cell insert / exit open | SFX | Key press (E) | At the exit panel on the far wall: a latch for each cell, a power-up chord when the third one opens the exit | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_cell_insert`, `sfx_exit_unlock`) | Final goal feedback | Implemented |
 | 12 | Win | SFX | Game state (2D) | When the player escapes | Pixabay – [Video Game - Bonus](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/), shortened | Reward after the tense silence | Implemented |
 | 13 | Lab ambience (hum) | Ambience | Always on (2D loop) | Whole level and main menu | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Sets the cold, empty lab mood | Implemented |
 | 14 | UI select / confirm | UI | UI click | Main menu rows | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Menu feedback | Implemented |
-| 15 | Main menu music | Music | Game state (2D loop) | Main menu only; fades out when the game starts | – | Contrast with the silent lab | Planned |
+| 15 | Main menu music | Music | Game state (2D loop) | Main menu only; fades out when the game starts | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`music_menu_loop`, 32 s seamless loop) | Contrast with the silent lab | Implemented |
 
 Category: Ambience / Foley / SFX / UI / Music / Voice
 Trigger: UI click · Distance (3D) · Enter area · Key press · Collision · Movement · Speed · Game state
@@ -96,7 +96,8 @@ Status: Planned / Implemented / Final
 - **Audio Mixer** `Assets/_Project/Audio/MainMixer`: groups **Music**, **SFX**, **Ambience**, **UI** under Master. Every AudioSource is routed to a group (menu *Clink > Audio > Route All Sounds To Mixer*).
 - **2D / 3D:** sounds in the world (scrap impact and throw, robots, plate, door, pickups) are 3D and mono; ambience, UI and the win sound are 2D. The player's own footsteps are 2D because they come from the listener's position.
 - **Variation:** footsteps use 3 different clips and a random pitch; one-shot world sounds get a small random pitch change, so repeats never sound identical.
-- New sounds are assigned with *Clink > Audio > Apply Sound Pack (17 Dec)*.
+- New sounds are assigned with *Clink > Audio > Apply Sound Pack (17 Dec)*. *Clink > Setup Project* and *Clink > Build Scene_Game* apply the same pack and mixer routing, so rebuilding never brings the old placeholder sounds back.
+- **Settings page** (main menu and pause menu): Master, Music, Sound effects and Ambience sliders drive the exposed mixer parameters `MasterVolume`, `MusicVolume`, `SfxVolume` + `UiVolume` and `AmbienceVolume`. They are saved on the player's PC (PlayerPrefs).
 
 ## 8. Credits & Licences
 
@@ -117,10 +118,10 @@ Status: Planned / Implemented / Final
 | SFX Door Open (closet / door) | freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-sfx-door-open-85017/) | Pixabay Content License |
 | Item Pick Up (power cell pickup) | freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-item-pick-up-38258/) | Pixabay Content License |
 | Video Game - Bonus (win) | Universfield | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/) | Pixabay Content License |
-| Robot (robot alert voice, planned) | ScreamStudio (Freesound), uploaded by freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-robot-6282/) | Pixabay Content License |
+| Robot (alternative for the robot alert voice, not in the build yet) | ScreamStudio (Freesound), uploaded by freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-robot-6282/) | Pixabay Content License |
 
 **Own recordings:** scrap pickup – Özge Ceren Tekatlı.
 
-The remaining effects (robot movement, caught, lab ambience, UI) were made by our own script ([Tools/make_sfx.py](Tools/make_sfx.py), written with Claude), owned by the team.
+The remaining effects (robot movement, robot alert voice, caught, cell insert, exit unlock, lab ambience, UI) and the main menu music were made by our own script ([Tools/make_sfx.py](Tools/make_sfx.py), written with Claude), owned by the team.
 
 **AI use:** Built with help from Claude (Anthropic). Every prompt is in our prompt log.

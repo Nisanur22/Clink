@@ -385,6 +385,9 @@ namespace Clink.EditorTools
                 n++;
             });
             log.AppendLine("audio assigned on " + n + " prefabs");
+            // the team's 17 Dec sound pack replaces the generated placeholders above (19 Dec: rebuilding must keep it)
+            ApplySoundPack.ApplyPrefabs(log);
+            AudioMixerRouting.RoutePrefabsQuiet(log);
         }
 
         static void Edit<T>(string prefabName, System.Action<T> change) where T : Component

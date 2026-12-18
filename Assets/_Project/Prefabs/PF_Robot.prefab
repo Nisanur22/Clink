@@ -442,6 +442,8 @@ MonoBehaviour:
   - {fileID: 3770310134233685425}
   stateIcon: {fileID: 8913986116131295859}
   motorAudio: {fileID: 6217335203180829593}
+  alertClip: {fileID: 8300000, guid: 049703d2eea484d43bf3c394e6d8afd8, type: 3}
+  alertVolume: 0.55
   patrolColor: {r: 0.25, g: 0.55, b: 1, a: 1}
   investigateColor: {r: 1, g: 0.8, b: 0.15, a: 1}
   captureColor: {r: 1, g: 0.15, b: 0.1, a: 1}

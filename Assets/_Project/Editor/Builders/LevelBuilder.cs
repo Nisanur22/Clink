@@ -64,6 +64,9 @@ namespace Clink.EditorTools
             Lighting();
             SetupNavMesh();
             Systems();
+            // the team's sound pack (win, exit panel) and the Audio Mixer routing survive a rebuild (19 Dec)
+            ApplySoundPack.ApplyGameScene(log);
+            AudioMixerRouting.RouteOpenScene(log);
 
             Directory(ProjectSetup.SceneDir);
             EditorSceneManager.SaveScene(scene, GameScenePath);
@@ -457,6 +460,8 @@ namespace Clink.EditorTools
             amb.playOnAwake = true;
             amb.volume = 0.25f;
             amb.spatialBlend = 0f;
+            ApplySoundPack.ApplyMenuScene(log);
+            AudioMixerRouting.RouteOpenScene(log);
             EditorSceneManager.SaveScene(scene, MenuScenePath);
         }
 
