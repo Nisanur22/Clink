@@ -84,6 +84,7 @@ namespace Clink.Tests
             yield return null;
             yield return new WaitForEndOfFrame();
             Assert.AreEqual(Row("Resume").gameObject, EventSystem.current.currentSelectedGameObject, "Resume is selected in the pause menu");
+            Assert.IsNotNull(Row("Quit game"), "pause menu has a Quit game row (G8)");
             yield return Shot("pause");
             pause.SetPaused(false);
         }

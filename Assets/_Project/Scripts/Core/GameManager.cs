@@ -113,5 +113,16 @@ namespace Clink.Core
             Time.timeScale = 1f;
             SceneManager.LoadScene(mainMenuScene);
         }
+
+        // Pause menu "Quit game" (course rule G8: pause and quit from inside the game).
+        public static void QuitGame()
+        {
+            Time.timeScale = 1f;
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
     }
 }

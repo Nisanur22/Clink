@@ -10,6 +10,27 @@ Clink is a first-person stealth puzzle game where you escape a lab by throwing s
 |------|------------|--------|------|
 | Nisanur Yılmaz | 230404001 | [Nisanur22](https://github.com/Nisanur22) | Game artist |
 | Özge Ceren Tekatlı | 230404002 | [cern7e](https://github.com/cern7e) | Game developer |
+| Bünyamin Aslan | 230404011 | [Neet7272](https://github.com/Neet7272) | Gameplay programmer |
+
+## How to run the game (Windows)
+
+1. Download `Clinkers_Final_Build.zip` and unzip it into any folder (for example the Desktop).
+2. Open the unzipped folder and double-click `Clink.exe`. No Unity, internet or extra install is needed.
+3. If Windows SmartScreen says "Windows protected your PC", click **More info → Run anyway** (the build is not signed).
+4. The game starts on the main menu. **How to play** explains the controls; **Esc** pauses, and the pause menu has **Quit game**.
+
+Requirements: Windows 10 or 11 (64-bit), a DirectX 11 graphics card, about 1 GB of free disk space, keyboard and mouse.
+
+## Unity version and packages
+
+- Unity **6000.4.2f1** (Unity 6.4), 3D project with the Universal Render Pipeline (URP).
+- Packages: AI Navigation 2.0.12 (NavMesh), Input System 1.19.0, URP 17.4.0, uGUI 2.0.0, Timeline 1.8.12, Test Framework 1.6.0.
+- To open the project: clone this repository, add the folder in Unity Hub, open it with 6000.4.2f1 and press Play in `Assets/_Project/Scenes/Scene_MainMenu`.
+
+## Known bugs
+
+- The build is larger than it needs to be (about 730 MB), because 44 textures of the Laboratory_Pack are imported uncompressed. See [Docs/BUILD_SIZE.md](Docs/BUILD_SIZE.md).
+- During development the Unity Editor once closed by itself after a long automated test run. It did not happen again and has not been seen in the game itself.
 
 ---
 
@@ -91,10 +112,7 @@ Sounds come from Pixabay, our own recordings and our own script (`Tools/make_sfx
 | 19 | Distant creaks, steam, clank | Ambience | Random time (3D) | Every 9–20 s at a far corner of the level; robots cannot hear these | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`amb_creak_1-2`, `amb_steam_hiss`, `amb_distant_clank`) | Keeps the silence tense without changing the gameplay | Implemented |
 | 20 | Danger heartbeat | SFX | Distance (2D loop) | Fades in and speeds up when a hunting robot is close | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_heartbeat_loop`) | Warns the player without extra UI | Implemented |
 
-Category: Ambience / Foley / SFX / UI / Music / Voice
-Trigger: UI click · Distance (3D) · Enter area · Key press · Collision · Movement · Speed · Game state
-Source: Own recording / Internet (link) / AI (tool + prompt)
-Status: Planned / Implemented / Final
+All 20 sounds in the table are in the game (status *Implemented*). None of the sounds were made with an AI audio tool.
 
 ### Audio setup in Unity
 
