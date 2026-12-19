@@ -1,4 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Özge (balance values).
+// AI-assisted: Claude (Anthropic), 2026-12-19 (warning when the tuning asset is missing). Reviewed by: Özge.
 // Every tunable number from the GDD (section 4). Edit the SO_GameTuning asset, not this file.
 using UnityEngine;
 
@@ -40,15 +41,26 @@ namespace Clink.Core
         public float doorOpenTime = 1f;
 
         static GameTuning cached;
+        /// <summary>For tests only: load another resource name.</summary>
+        public static string ResourceNameForTests;
 
         /// <summary>The project's tuning asset (Resources/SO_GameTuning), or defaults if it is missing.</summary>
         public static GameTuning Get()
         {
             if (cached != null) return cached;
-            cached = Resources.Load<GameTuning>("SO_GameTuning");
-            if (cached == null) cached = CreateInstance<GameTuning>();
+            string name = ResourceNameForTests ?? "SO_GameTuning";
+            cached = Resources.Load<GameTuning>(name);
+            if (cached == null)
+            {
+                // 19 Dec: say so instead of silently playing with default numbers (run Clink > Setup Project)
+                Debug.LogWarning("[GameTuning] Resources/" + name + " is missing, using default values. Run Clink > Setup Project.");
+                cached = CreateInstance<GameTuning>();
+            }
             return cached;
         }
+
+        /// <summary>For tests only.</summary>
+        public static void ResetCacheForTests() { cached = null; }
 
         /// <summary>For tests: use a specific tuning object.</summary>
         public static void Override(GameTuning t) { cached = t; }

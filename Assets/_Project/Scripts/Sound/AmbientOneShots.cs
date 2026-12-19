@@ -1,4 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-12-19. Reviewed by: Berk (sound).
+// 19 Dec (error handling): PlayOne works even before Awake ran (no null AudioSource).
 // Distant lab noises (metal creaks, steam, a far-off clank) at random places now and then, so the level never
 // sounds empty. These are ONLY for the player's ears: they never go through the SoundEventBus, so robots
 // cannot hear them and they never change the gameplay. Routed to the Ambience mixer group.
@@ -47,6 +48,8 @@ namespace Clink.Sound
         public bool PlayOne()
         {
             if (clips == null || clips.Length == 0 || points == null || points.Length == 0) return false;
+            if (source == null) source = GetComponent<AudioSource>();
+            if (source == null) return false;
             if (listener == null)
             {
                 var l = FindAnyObjectByType<AudioListener>();
