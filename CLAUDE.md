@@ -33,7 +33,9 @@ Read these before doing anything substantial:
     Audio/     SFX/ Music/
     Settings/  ScriptableObjects, input actions, URP settings
   ```
-- The game uses **no external API or LLM at runtime**. Never add one, never add API keys.
+- Runtime AI (changed 19 Dec 2026 for the final project guide): one **local** neural network, the robot hunch
+  (`Assets/_Project/Resources/AI/robot_hunch.onnx`, run with Sentis, see `Docs/AI/AI_FEATURE.md`).
+  Still **no external API, no cloud LLM and no API keys**.
 
 ## Conventions
 

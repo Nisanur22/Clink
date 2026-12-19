@@ -171,6 +171,8 @@ Every plate must have a valid NavMesh path from the robot's patrol area (checked
 - **Nice to have (only if everything above passes):** second robot in Room 3 · hiding locker ·
   completion-time score · difficulty setting.
 - **Out of scope:** multiplayer, cutscenes, dialogue, inventory/crafting, LLM-based characters, any runtime AI API.
+- **Added 19 Dec 2026 (final project guide asks for one AI model at runtime):** the robot hunch, a small local
+  neural network run with Sentis. See `Docs/AI/AI_FEATURE.md`. No cloud API.
 
 ## 10. Script map (from the Technical Plan)
 

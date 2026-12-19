@@ -3,9 +3,11 @@
 // AI-assisted: Claude (Anthropic), 2026-12-19 (noise indicator: walking is heard, sneaking is silent). Reviewed by: Nisanur.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (five rooms: room title card, vault countdown, grate warning). Reviewed by: Nisanur.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (performance: counters are only re-formatted when they change). Reviewed by: Nisanur.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (robot hunch line: tells the player a robot is checking a hunch). Reviewed by: Bünyamin.
 using Clink.Core;
 using Clink.Player;
 using Clink.Puzzle;
+using Clink.Robot;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,7 +33,8 @@ namespace Clink.UI
         PlayerController player;
         Door closet2, closet3, vault;
         NoiseLever lever;
-        Text roomTitle, vaultText;
+        Text roomTitle, vaultText, hunchText;
+        public string HunchLine => hunchText != null ? hunchText.text : "";
         int shownRoom;
         int shownCells = -1, shownNeeded = -1, shownScraps = -1, shownMaxScraps = -1;
         float roomShownAt = -99f;
@@ -73,6 +76,8 @@ namespace Clink.UI
             // "Room 4/5 – Server Hall" fades in at the top when a new room is reached
             roomTitle = UIFactory.Text(canvas, "RoomTitle", "", 44, TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0, -150), new Vector2(1200, 70), true);
             vaultText = UIFactory.Text(canvas, "VaultTimer", "", 34, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0, 150), new Vector2(900, 60), true);
+            // purple line while a robot is about to check / is checking its hunch (robot hunch AI feature)
+            hunchText = UIFactory.Text(canvas, "HunchLine", "", 30, TextAnchor.MiddleCenter, new Vector2(0.5f, 1f), new Vector2(0, -215), new Vector2(1400, 50), true);
             lever = FindAnyObjectByType<NoiseLever>();
             foreach (var d in FindObjectsByType<Door>())
             {
@@ -148,6 +153,7 @@ namespace Clink.UI
             controlsBar.color = new Color(0f, 0f, 0f, 0.55f * hintAlpha);
             bool hide = GameManager.Instance != null && GameManager.Instance.HasWon;
             UpdateNoise(hide);
+            UpdateHunch(hide);
             cellsText.enabled = scrapsText.enabled = promptText.enabled = objectiveText.enabled = controlsText.enabled = controlsBar.enabled = !hide;
             crosshair.gameObject.SetActive(!hide);
         }
@@ -174,6 +180,27 @@ namespace Clink.UI
             int s = Mathf.CeilToInt(lever.SecondsLeft);
             vaultText.text = "Vault closes in " + s + " s";
             vaultText.color = s <= 4 ? Palette.Hazard.A(Mathf.Sin(Time.unscaledTime * 12f) > 0f ? 1f : 0.45f) : Palette.Hazard.A(0.9f);
+        }
+
+        void UpdateHunch(bool hide)
+        {
+            RobotBrain who = null;
+            bool checking = false;
+            if (!hide)
+            {
+                foreach (var r in RobotBrain.All)
+                {
+                    if (r == null) continue;
+                    if (r.State == RobotState.Hunch) { who = r; checking = true; break; }
+                    if (r.State == RobotState.Investigate && r.Machine.HasHunch) who = r;
+                }
+            }
+            if (who == null) { if (hunchText.text.Length > 0) hunchText.text = ""; return; }
+            string line = checking ? "A robot is checking its hunch: stay out of the purple ring"
+                                   : "A robot has a hunch where you went: see the purple ring";
+            if (hunchText.text != line) hunchText.text = line;
+            float pulse = 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 5f);
+            hunchText.color = new Color(0.82f, 0.5f, 1f, pulse);
         }
 
         void UpdateNoise(bool hide)

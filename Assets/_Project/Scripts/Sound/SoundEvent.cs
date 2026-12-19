@@ -1,4 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Berk.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (player noises go to PlayerNoiseMemory for the robot hunch). Reviewed by: Bünyamin.
 using System;
 using UnityEngine;
 
@@ -32,12 +33,14 @@ namespace Clink.Sound
         {
             if (radius <= 0f) return; // sneaking is silent
             var e = new SoundEvent(position, radius, type, Time.time);
+            PlayerNoiseMemory.Record(e);
             OnSound?.Invoke(e);
         }
 
         public static void Emit(SoundEvent e)
         {
             if (e.radius <= 0f) return;
+            PlayerNoiseMemory.Record(e);
             OnSound?.Invoke(e);
         }
 
