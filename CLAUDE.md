@@ -60,7 +60,9 @@ Read these before doing anything substantial:
   from the numbers in LevelBuilder.cs, and creates Scene_MainMenu and the build list. Change layouts there and rebuild,
   or switch to editing Scene_Game by hand (then stop re-running the builder, it overwrites the scene).
 - `Assets/_Project/Editor/AgentBridge` is an editor-only helper the build agent used to drive Unity through files
-  (`<project>/AgentBridge/`, git-ignored). It does nothing unless that folder receives commands; delete it if unwanted.
+  (`<project>/AgentBridge/`, git-ignored). Since 19 Dec 2026 it is **off by default**: switch it on per PC with
+  *Clink > Agent Bridge > Enable on this PC*. It only invokes `Clink.*` code and keeps paths inside the project
+  (see `Docs/SECURITY_REVIEW.md`). Delete it if unwanted.
 - `Assets/Scenes/SampleScene` is the team's earlier WIP scene, kept untouched and not in the build.
 
 ## How to work with Unity (MCP loop)
