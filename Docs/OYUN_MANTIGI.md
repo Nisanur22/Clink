@@ -91,15 +91,15 @@ Robot (3 m/sn) her zaman yürüyen oyuncudan (3,5 m/sn) yavaştır. Bu bir testl
 - Sonra kuzeydeki kapıdan Oda 4'e geç (19 Aralık'tan beri çıkış paneli Oda 5'te).
 
 **Oda 4 – Server Hall (z 54–72)**
-- İki sıra sunucu dolabı üç koridor oluşturur. Dolapların üstünde yeşil ve turuncu ışıklar yanıp söner, iki dolaptan fan sesi gelir.
+- İki sıra sunucu dolabı üç koridor oluşturur. Sıraların ortasında (z≈63) 2 m'lik bir geçit var; robotlar ve fırlatılan hurda bu geçitten koridorlar arasında geçebilir. Dolapların üstünde yeşil ve turuncu ışıklar yanıp söner, iki dolaptan fan sesi gelir.
 - **Metal ızgaralar** (sarı çerçeveli zemin): girişte bir şerit, ortadaki koridorun tamamı ve kuzey koridorun doğu ucu hariç her yeri. Izgarada yürümek 7 m'den, **Shift ile sinsi yürümek bile 4,5 m'den** duyulur. Ekranın altında "Metal grate" uyarısı çıkar.
 - Hücre kuzeydoğu köşede. Doğu robotu tam o koridorda devriye geziyor, kuzey robotu ise batı koridoru ve kuzey ızgarasında.
-- **Çözüm**: Girişteki ızgarayı robotlar uzaktayken geç. Hurdayı güneydeki boşluğa (giriş tarafına) fırlat. Doğu robotu sese giderken doğu koridorundan (ızgarasız) köşeye koş ve hücreyi al. Ortadaki koridor kısa yoldur ama ızgaralıdır.
+- **Çözüm**: Girişin batısında dur, hurdayı ortadaki koridorun içine (kuzeye) fırlat. Doğu robotu ortadaki geçitten sese gider. O sırada girişteki ızgarayı geç, doğu koridorundan (ızgarasız) köşeye git ve hücreyi al. Ortadaki koridor kısa yoldur ama ızgaralıdır.
 
 **Oda 5 – Reactor Control (z 76–94, diğerlerinden geniş: x -9..9)**
 - Ortada parlayan reaktör çekirdeği var. Odayı kuzey ve güney diye iki yola böler, derin bir uğultu çıkarır.
 - Son hücre kuzeybatıdaki **kasada** (vault). Kasayı doğu duvarındaki **kol** (lever) açar.
-- Kol çekilince kasa 14 saniye açık kalır, ama kolun sesi 17 m'den duyulur. Odadaki iki robot da kola doğru gelir. Ekranın ortasında "Vault closes in .. s" sayacı çıkar. Oyuncu içerideyken kasa kapanmaz.
+- Kol çekilince kasa 20 saniye açık kalır, ama kolun sesi 17 m'den duyulur. Odadaki iki robot da kola doğru gelir. Ekranın ortasında "Vault closes in .. s" sayacı çıkar. Oyuncu içerideyken kasa kapanmaz.
 - **Çözüm**: Kolu çek, robotların gelmediği yoldan (genelde kuzey duvarına yakın) kasaya git, hücreyi al. Sonra kuzey duvarındaki çıkış paneline 5 hücreyi tak ve ortadaki çıkış kapısından geç.
 - Yakalanırsan panele taktığın hücreler panelde kalır, geri verilmez. Kol ve kasa da sıfırlanır.
 
@@ -208,3 +208,15 @@ Kodlar `Assets/_Project/Scripts` altında:
 5. **Hata düzeltmesi:** Yakalanınca, panele takılmış hücreler oyuncuya geri veriliyordu. Panel artık son odada olduğu için bu çıkışı erken açabilirdi. Düzeltildi.
 6. **Testler:** `ExpansionTests` (EditMode), `ExpansionPlayModeTests` (ızgara, kol, ortam seslerinin robotlara gitmemesi, kalp atışı, oda başlıkları, yakalanma kuralı). `FullRunThroughTest` ve `WalkabilityTest` 5 odayı baştan sona geçiyor.
 7. Özge'nin 17 Aralık ses paketi değiştirilmedi. Izgara adımları ayrı bir sesle çalınıyor, normal ayak sesinin ses düzeyi aynı kaldı.
+
+## 15. 19 Aralık: bir oyuncu gibi baştan sona oynama (bot testi)
+
+`PlayerBotPlaythrough` testi oyunu dikkatli bir oyuncu gibi oynar: gerçekten yürür (ışınlanma yok), robotlar açıktır, robot yakındaysa sinsi yürür, robot üstüne gelirse geri çekilir, hurdayı E ile alır ve gerçek bir yayla fırlatır. Yakalanırsa odayı baştan dener. Rapor ve ekran görüntüleri `AgentBridge/shots/bot/` klasörüne yazılır.
+
+İlk oyunda bulunanlar ve düzeltmeler:
+1. **Oda 4'te doğu robotu kendi koridorundan çıkarılamıyordu.** Dolap sıraları baştan sona kapalıydı, hurda dolaplara çarpıp robotun yanına düşüyordu. Oyuncu iki kez yakalandı, sonra koridorda sıkıştı. Sıraların ortasına 2 m'lik bir geçit açıldı. Şimdi oda 33 saniyede, yakalanmadan geçiliyor.
+2. **Oda 5'te kasa süresi yetmiyordu.** Kolu çektikten sonra sinsi yürüyen oyuncu kapının çerçevesine takılınca 14 saniye bitiyordu (3 deneme, 3 yakalanma). Süre 20 saniyeye çıktı. Oyuncu kasaya 13,7 saniye kala vardı.
+3. **En iyi süre:** Eski 3 odalı seviyenin süreleri yeni 5 odalı seviyeyle karşılaştırılıyordu, yani "New best time!" hiç çıkmazdı. En iyi süre artık yeni bir anahtarla saklanıyor.
+
+Sonuç: dikkatli oyuncu 5 odayı yakalanmadan yaklaşık 3,5 dakikada (oyun içi süre) bitiriyor. Bot yolu bildiği için gerçek bir oyuncu daha uzun sürer.
+Not: İlk bot testinden sonra Unity editörü kapanmıştı (çökme olabilir); yeniden açıldı ve sonraki koşular sorunsuzdu.

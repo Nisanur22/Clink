@@ -258,7 +258,7 @@ What each owner should look at: see TODO_HUMAN.md.
 - Level grows from 3 to 5 rooms (54 m → 98 m), 7 robots, 5 cells (`GameManager.cellsNeeded`, set by the level builder).
   Exit panel and exit door moved to Room 5.
 - Room 4 Server Hall: rack lanes, blinking rack LEDs, metal grates (`NoisyFloor`): walking 7 m, sneaking 4.5 m (normal
-  floor: 3 m / silent). Room 5 Reactor Control: glowing reactor core, vault with the cell, `NoiseLever` (vault open 14 s,
+  floor: 3 m / silent). Room 5 Reactor Control: glowing reactor core, vault with the cell, `NoiseLever` (vault open 20 s after the playtest,
   17 m clank that pulls both Room 5 robots; checked that Room 4 robots are out of range).
 - Ambience: Audio Reverb Zone per room, server fan / reactor hum 3D loops, `AmbientOneShots` (creak, steam, distant
   clank; never on the SoundEventBus), `LightFlicker` corridor and emergency lamps, `LightPulse` reactor, `DangerHeartbeat`.
@@ -267,3 +267,10 @@ What each owner should look at: see TODO_HUMAN.md.
 - New sounds by `Tools/make_sfx.py` sections 13–18. The 17 Dec sound pack is unchanged.
 - Tests: EditMode 29/29, PlayMode 24/24 (new: ExpansionTests, ExpansionPlayModeTests; FullRunThroughTest and
   WalkabilityTest cover all five rooms).
+
+### 19 Dec 2026 (night) – playtest as a player
+- New `PlayerBotPlaythrough` PlayMode test: plays the whole level with real movement, robots on, sneaking, backing
+  off, real scrap throws, plates, grates and the lever; writes a report and screenshots to `AgentBridge/shots/bot/`.
+- Fixes from its first run: 2 m gap in the Room 4 rack rows (the east robot could not be lured out of its lane),
+  vault open time 14 s -> 20 s, best time saved under a new key (old 3-room times are not comparable).
+- Result: careful player escapes in about 209 s game time, 0 captures.

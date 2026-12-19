@@ -380,6 +380,9 @@ namespace Clink.EditorTools
             Random.InitState(4); // same blinking-light pattern on every rebuild
             for (float z = 58.6f; z <= 67.7f; z += 1.0f)
             {
+                // playtest 19 Dec: a 2 m gap half way along both rows, so robots (and thrown scrap) can cross between
+                // the lanes; without it the east robot could only be lured out of its lane from the far ends
+                if (z > 62.1f && z < 64.1f) continue;
                 Place(P + "Furniture_Simple/Locker_WOShelves.prefab", new Vector3(-3.2f, 0, z), 90, props, 1f, "Rack");
                 Place(P + "Furniture_Simple/Locker_WOShelves.prefab", new Vector3(3.2f, 0, z), 270, props, 1f, "Rack");
                 // status LEDs on both faces of each rack
@@ -465,7 +468,7 @@ namespace Clink.EditorTools
 
         // ---------- Room 5: Reactor Control (19 Dec) ----------
         // A wide hall around the reactor core. The last cell is in the vault (north-west). The lever on the east wall
-        // opens the vault for 14 s, but its clank (17 m) pulls both robots to the lever: pull it, then circle the
+        // opens the vault for 20 s, but its clank (17 m) pulls both robots to the lever: pull it, then circle the
         // reactor the other way. The exit panel and exit door are on the north wall.
         static void Room5Content()
         {
@@ -564,7 +567,7 @@ namespace Clink.EditorTools
             var lever = root.AddComponent<NoiseLever>();
             lever.handle = pivot;
             lever.lamp = lamp.GetComponent<Renderer>();
-            lever.openSeconds = 14f;
+            lever.openSeconds = 20f; // playtest 19 Dec: 14 s was too short when sneaking past the robots coming to the lever
             lever.noiseRadius = 17f;
             return lever;
         }
