@@ -274,3 +274,13 @@ What each owner should look at: see TODO_HUMAN.md.
 - Fixes from its first run: 2 m gap in the Room 4 rack rows (the east robot could not be lured out of its lane),
   vault open time 14 s -> 20 s, best time saved under a new key (old 3-room times are not comparable).
 - Result: careful player escapes in about 209 s game time, 0 captures.
+
+### 19 Dec 2026 (evening) – AI feature: the robot hunch (branch `feature/ai-robot-hunch`)
+- Checked the project against the Final Project Guide: the game had no runtime AI model (A1–A7), so the team chose a
+  local Sentis network. Robots that find nothing at a noise get a "hunch" where the player went and check it
+  (new FSM state `Hunch`, purple ring, `?..` / `?!` icons, HUD line, How to play and Credits text).
+- `PlayerNoiseMemory`, `HunchFeatures` (inputs, output checks, fallback rule), `HunchModel` (Sentis, async, measured),
+  `HunchRecorder` + `HunchDataCollection` test (642 searches recorded), `Tools/hunch/train_hunch.py`.
+- Model vs simple rule (4-fold by session): mean error 4.10 m vs 4.43 m (no hunch 4.86 m). Compute 0.04 ms per call.
+- Tests: EditMode 42/42 (new HunchTests), new HunchPlayModeTests 4/4 (model path, fallback, feature off, measurements).
+- Still for a human: play it and judge whether hunches are fair; record real playtests to retrain (TODO_HUMAN).

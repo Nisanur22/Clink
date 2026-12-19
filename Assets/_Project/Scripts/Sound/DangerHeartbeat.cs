@@ -52,7 +52,7 @@ namespace Clink.Sound
             {
                 if (r == null) continue;
                 float d = Vector3.Distance(r.transform.position, playerPos);
-                bool hunting = r.State == RobotState.Investigate || r.State == RobotState.Capture;
+                bool hunting = r.State == RobotState.Investigate || r.State == RobotState.Hunch || r.State == RobotState.Capture;
                 float range = hunting ? huntRange : nearRange;
                 if (d < range) best = Mathf.Max(best, 1f - d / range);
             }

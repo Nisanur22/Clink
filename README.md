@@ -123,6 +123,24 @@ All 20 sounds in the table are in the game (status *Implemented*). None of the s
 - **Reverb:** each room has an Audio Reverb Zone (small room, stone room, hallway, stone corridor, auditorium for the reactor hall), so the same sound feels different in each room.
 - **Settings page** (main menu and pause menu): Master, Music, Sound effects and Ambience sliders drive the exposed mixer parameters `MasterVolume`, `MusicVolume`, `SfxVolume` + `UiVolume` and `AmbienceVolume`. They are saved on the player's PC (PlayerPrefs).
 
+## AI feature: the robot hunch
+
+The robots are blind and walk to every noise. When a robot finds nothing at a noise, a small neural network that we
+trained for Clink guesses where the player went from the player's last noises, and the robot checks that spot. The
+player sees a purple ring where the robot will look, the robot's icon shows `?..` while the model thinks and `?!` while
+it checks, and the HUD names it.
+
+- **Runs locally**, inside the game: Unity Sentis (`com.unity.ai.inference` 2.6.1) on the CPU. No internet, no API,
+  no key, nothing to install or download: the model file (`Assets/_Project/Resources/AI/robot_hunch.onnx`, 6.9 KB) is
+  part of the build.
+- **Model:** 12 inputs → 32 → 32 → 2 (tanh), trained with scikit-learn on 642 robot searches recorded in the game.
+  Data, training script and results: [Tools/hunch/](Tools/hunch/README.md).
+- **The code decides:** an answer that is not a number, too far, too close or not reachable on the NavMesh is refused.
+- **Fallback:** without the model (missing file, error, refused answer) robots use a simple rule (the player's newest
+  noise), or return to their patrol as before. `SO_GameTuning > Use Hunches` switches the feature off.
+- **Measured:** about 0.04 ms per call, answer in the next frame, 19.6 ms to load. Details, diagram and all checks:
+  [Docs/AI/AI_FEATURE.md](Docs/AI/AI_FEATURE.md).
+
 ## 8. Credits & Licences
 
 | Asset | Author | Link | Licence |
@@ -130,6 +148,8 @@ All 20 sounds in the table are in the game (status *Implemented*). None of the s
 | Sci-Fi Laboratory Pack 2 (environment) | Velkin Labs | [Unity Asset Store](https://assetstore.unity.com/packages/3d/environments/sci-fi/sci-fi-laboratory-pack-2-35688) | Standard Unity Asset Store EULA |
 | Robot Sphere (robot models) | Razgrizzz Demon | [Unity Asset Store](https://assetstore.unity.com/packages/3d/characters/robots/robot-sphere-136226) | Standard Unity Asset Store EULA |
 | Chakra Petch (font) | Cadson Demak | [Google Fonts](https://fonts.google.com/specimen/Chakra+Petch) | SIL Open Font License |
+| Sentis (`com.unity.ai.inference` 2.6.1), runs the hunch model | Unity Technologies | [Unity docs](https://docs.unity3d.com/Packages/com.unity.ai.inference@2.6/manual/index.html) | Unity Terms of Service (package LICENSE.md) |
+| Robot hunch model (`robot_hunch.onnx`) and its training data | Clinkers team, made with Claude (Anthropic) | [Tools/hunch](Tools/hunch/README.md) | Our own work |
 
 **Sounds:**
 
@@ -148,4 +168,4 @@ All 20 sounds in the table are in the game (status *Implemented*). None of the s
 
 The remaining effects (robot movement, robot alert voice, caught, cell insert, exit unlock, lab ambience, UI) and the main menu music were made by our own script ([Tools/make_sfx.py](Tools/make_sfx.py), written with Claude), owned by the team.
 
-**AI use:** Built with help from Claude (Anthropic). Every prompt is in our prompt log.
+**AI use:** Built with help from Claude (Anthropic). Every prompt is in our prompt log. The robot hunch model was trained with scikit-learn (BSD-3-Clause) and exported with skl2onnx (Apache-2.0); these tools are not part of the build.

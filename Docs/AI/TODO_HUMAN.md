@@ -23,3 +23,10 @@ Written by Claude on 25 Nov 2026 after the first build. Tick items as you do the
       hook) and `.mcp.json` could not be written remotely. If the team wants to continue with Claude Code, run
       `setup/setup_windows.ps1` from Clink_ClaudeKit.zip once (it copies them in and adds MCP for Unity).
 - [ ] **Optional** — delete Assets/_Project/Editor/AgentBridge (the agent's editor helper) when no AI agent needs it.
+- [ ] **Everyone** (19 Dec) — play with the new robot hunch (purple ring). Is it fair and readable? The numbers to tune
+      are `hunchWait` and `useHunches` in SO_GameTuning, and the 1.5–12 m limits in `HunchFeatures.cs`.
+- [ ] **Team** (19 Dec) — for the report (section 2 and A7): use `Docs/AI/AI_FEATURE.md`; repeat the timing in the
+      Windows build on a lab PC with the F1 overlay (press F1 in a development build).
+- [ ] **Optional** (19 Dec) — the hunch model learned from a bot. Record real playtests with the
+      `HunchDataCollection` approach (or a recorder in a development build) and re-run `Tools/hunch/train_hunch.py`.
+- [ ] **Yusuf** (19 Dec) — add your row (student no, GitHub, role) to the README team table.

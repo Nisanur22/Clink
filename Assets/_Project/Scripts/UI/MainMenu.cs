@@ -1,6 +1,7 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
 // AI-assisted: Claude (Anthropic), 2026-12-17 (sound credits, UI mixer group). Reviewed by: Özge Ceren.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (Settings page, menu music with fade-out). Reviewed by: Özge Ceren.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (robot hunch in How to play and Credits). Reviewed by: Bünyamin.
 // Main menu scene. A still of our own lab is the background; a dark steel column on the left holds the title and
 // the menu rows. Selecting a row plays a small "clink" and sends a sound ring out of the title, the way the robots
 // hear the world. Mouse and keyboard (arrows / W S, Enter, Esc) both work.
@@ -33,6 +34,8 @@ namespace Clink.UI
             "Pixabay (see README), own recording by Özge Ceren Tekatlı, our own script\n\n" +
             "<color=#9AA8B4>Font</color>\n" +
             "Chakra Petch by Cadson Demak, SIL Open Font License\n\n" +
+            "<color=#9AA8B4>AI in the game</color>\n" +
+            "Robot hunch: our own small neural network, trained for Clink on recorded play data (scikit-learn), run in the game with Unity Sentis\n\n" +
             "<color=#9AA8B4>AI use</color>\n" +
             "Built with help from Claude (Anthropic). Every prompt is in our prompt log.";
 
@@ -43,9 +46,10 @@ namespace Clink.UI
             "<color=#FFC23A>WASD</color>  walk. Every step can be heard.\n" +
             "<color=#FFC23A>Shift</color>  sneak. Slow, but silent.\n" +
             "<color=#FFC23A>E</color>  pick up scrap, take a cell, use the exit panel.\n" +
-            "<color=#FFC23A>Left mouse</color>  throw scrap. The robot runs to the noise.\n\n" +
+            "<color=#FFC23A>Left mouse</color>  throw scrap. The robot runs to the noise.\n" +
             "Two cells are in locked closets: throw scrap onto the glowing plate so a robot stands on it, then run.\n" +
-            "<color=#74E0F5>Metal grates</color> clang even when you sneak. The <color=#74E0F5>vault lever</color> is loud too.\n\n" +
+            "<color=#74E0F5>Metal grates</color> clang even when you sneak. The <color=#74E0F5>vault lever</color> is loud too.\n" +
+            "A robot that finds nothing gets a <color=#C77DFF>hunch</color>: a neural network guesses where you went. Keep out of the purple ring.\n" +
             "Caught? You start the room again.  <color=#FFC23A>R</color> restarts the room, <color=#FFC23A>Esc</color> pauses.";
 
         GameObject menuRoot, howRoot, creditsRoot;

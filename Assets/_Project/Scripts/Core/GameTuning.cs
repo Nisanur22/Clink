@@ -1,5 +1,6 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Özge (balance values).
 // AI-assisted: Claude (Anthropic), 2026-12-19 (warning when the tuning asset is missing). Reviewed by: Özge.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (robot hunch values). Reviewed by: Bünyamin.
 // Every tunable number from the GDD (section 4). Edit the SO_GameTuning asset, not this file.
 using UnityEngine;
 
@@ -34,6 +35,12 @@ namespace Clink.Core
         public float searchWait = 3.5f;
         public float stuckTimeout = 3f;
         public float captureRadius = 0.9f;
+
+        [Header("Robot hunch (AI model, added 19 Dec 2026)")]
+        [Tooltip("After an empty search the robot walks to the spot the hunch model suggests and looks around this long.")]
+        public float hunchWait = 2f;
+        [Tooltip("Off: robots never use hunches (the game as it was before the AI feature).")]
+        public bool useHunches = true;
 
         [Header("Pressure plate and doors")]
         public float plateTriggerDelay = 0.2f;
