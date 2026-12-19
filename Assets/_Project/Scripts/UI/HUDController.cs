@@ -2,6 +2,7 @@
 // HUD from the GDD: Cells x/3, Scraps x/3, interaction prompt, capture flash.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (noise indicator: walking is heard, sneaking is silent). Reviewed by: Nisanur.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (five rooms: room title card, vault countdown, grate warning). Reviewed by: Nisanur.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (performance: counters are only re-formatted when they change). Reviewed by: Nisanur.
 using Clink.Core;
 using Clink.Player;
 using Clink.Puzzle;
@@ -32,6 +33,7 @@ namespace Clink.UI
         NoiseLever lever;
         Text roomTitle, vaultText;
         int shownRoom;
+        int shownCells = -1, shownNeeded = -1, shownScraps = -1, shownMaxScraps = -1;
         float roomShownAt = -99f;
         Image controlsBar;
         float objectiveChangedAt;
@@ -108,8 +110,19 @@ namespace Clink.UI
         {
             int cells = inventory != null ? inventory.Cells : 0;
             int inserted = GameManager.Instance != null ? GameManager.Instance.CellsInserted : 0;
-            cellsText.text = "Cells " + (cells + inserted) + "/" + GameManager.CellsNeeded;
-            scrapsText.text = "Scraps: " + (inventory != null ? inventory.Scraps : 0) + "/" + (inventory != null ? inventory.MaxScraps : 3);
+            // build the counter strings only when a number changes (this ran every frame and made garbage)
+            int needed = GameManager.CellsNeeded;
+            if (cells + inserted != shownCells || needed != shownNeeded)
+            {
+                shownCells = cells + inserted; shownNeeded = needed;
+                cellsText.text = "Cells " + shownCells + "/" + shownNeeded;
+            }
+            int scraps = inventory != null ? inventory.Scraps : 0, maxScraps = inventory != null ? inventory.MaxScraps : 3;
+            if (scraps != shownScraps || maxScraps != shownMaxScraps)
+            {
+                shownScraps = scraps; shownMaxScraps = maxScraps;
+                scrapsText.text = "Scraps: " + scraps + "/" + maxScraps;
+            }
             promptText.text = interactor != null ? interactor.CurrentPrompt : "";
 
             float a = Mathf.Clamp01((flashUntil - Time.unscaledTime) / 1.0f);

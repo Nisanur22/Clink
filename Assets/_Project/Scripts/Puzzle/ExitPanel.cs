@@ -19,13 +19,16 @@ namespace Clink.Puzzle
         public AudioClip unlockClip;
         [Range(0f, 1f)] public float unlockVolume = 0.8f;
 
+        PlayerInventory inv;
+
         public string Prompt
         {
             get
             {
                 var gm = GameManager.Instance;
                 if (gm != null && gm.CellsInserted >= GameManager.CellsNeeded) return "";
-                var inv = FindAnyObjectByType<PlayerInventory>();
+                // cached: Prompt is read every frame while the player looks at the panel
+                if (inv == null) inv = FindAnyObjectByType<PlayerInventory>();
                 if (inv != null && inv.Cells > 0) return "E – Insert power cell";
                 return "Exit panel: " + (gm != null ? gm.CellsInserted : 0) + "/" + GameManager.CellsNeeded + " cells";
             }
