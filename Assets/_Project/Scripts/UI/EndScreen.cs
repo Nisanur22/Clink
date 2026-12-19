@@ -11,7 +11,8 @@ namespace Clink.UI
     {
         GameObject root;
         Text timeText, bestText;
-        public const string BestTimeKey = "clink.bestTime";
+        // 19 Dec: new key for the five-room lab, so a best time from the short three-room level is not compared
+        public const string BestTimeKey = "clink.bestTime.fiveRooms";
         public string BestLine => bestText != null ? bestText.text : "";
         Button again;
 

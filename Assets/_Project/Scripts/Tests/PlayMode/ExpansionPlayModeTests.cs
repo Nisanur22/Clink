@@ -21,6 +21,7 @@ namespace Clink.Tests
     public class ExpansionPlayModeTests
     {
         PlayerController pc;
+        string noiseSeen = "";
         readonly List<SoundEvent> heard = new List<SoundEvent>();
         void Record(SoundEvent e) { heard.Add(e); }
 
@@ -50,7 +51,13 @@ namespace Clink.Tests
             pc.LookAt(lookAt);
             pc.simulatedSneak = sneak;
             pc.simulatedMove = new Vector2(0f, 1f);
-            yield return new WaitForSeconds(seconds);
+            noiseSeen = "";
+            var hud = Object.FindAnyObjectByType<HUDController>();
+            for (float t = 0f; t < seconds; t += Time.deltaTime)
+            {
+                yield return null;
+                if (hud != null && hud.NoiseLine.Length > 0) noiseSeen = hud.NoiseLine; // read while still moving
+            }
             pc.simulatedMove = Vector2.zero;
             pc.simulatedSneak = false;
             yield return null;
@@ -70,7 +77,7 @@ namespace Clink.Tests
             Assert.IsNotEmpty(grate, "sneaking on the grate is heard");
             Assert.AreEqual(4.5f, grate[0].radius, 0.01f);
             Assert.IsTrue(pc.OnGrate);
-            StringAssert.Contains("grate", Object.FindAnyObjectByType<HUDController>().NoiseLine.ToLower());
+            StringAssert.Contains("grate", noiseSeen.ToLower(), "HUD noise line while sneaking on the grate");
 
             heard.Clear();
             yield return Walk(new Vector3(0f, 0.05f, 61f), new Vector3(0f, 1.5f, 67f), false, 1.2f);

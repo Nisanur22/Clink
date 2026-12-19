@@ -14,7 +14,7 @@ namespace Clink.Puzzle
         [Tooltip("Rotates when pulled (local X axis).")]
         public Transform handle;
         [Tooltip("Seconds the vault stays open. It will not shut on the player (the door's hold area).")]
-        public float openSeconds = 14f;
+        public float openSeconds = 20f;
         [Tooltip("Hearing radius of the clank. Big on purpose: it is the trade-off.")]
         public float noiseRadius = 16f;
         public float cooldown = 2f;
