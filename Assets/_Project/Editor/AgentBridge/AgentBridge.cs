@@ -4,6 +4,9 @@
 // on the main thread and writes the answer to <project>/AgentBridge/out/<id>.json.
 // It also keeps AgentBridge/status.json, console.log and compile.log up to date.
 // Nothing here ships in a build (Editor-only assembly). Safe to delete after the project is done.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (security review): off unless enabled on this PC (BridgeSettings);
+// 'invoke' only reaches public static methods of our own Clink.* types, 'menu' only Clink/ items, and paths
+// must stay inside the project. Before, any static method of any loaded assembly could be called from a file.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -48,6 +51,7 @@ namespace Clink.AgentBridge
 
         static AgentBridge()
         {
+            if (!BridgeSettings.Enabled) return; // off by default: see BridgeSettings
             Directory.CreateDirectory(CmdDir);
             Directory.CreateDirectory(OutDir);
             EditorApplication.update -= Tick;
@@ -176,14 +180,18 @@ namespace Clink.AgentBridge
                     return "refresh requested; watch status.json (compiling) and compile.log";
                 case "import":
                     // force-import a file or a whole folder (the file watcher can miss edits made by other programs)
+                    RequireAssetPath(cmd.a);
                     AssetDatabase.ImportAsset(cmd.a, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceSynchronousImport);
                     CompilationPipeline.RequestScriptCompilation();
                     return "imported " + cmd.a + "; compilation requested";
                 case "invoke":
                     return Invoke(cmd.a, cmd.b, cmd.c);
                 case "menu":
+                    if (cmd.a == null || !cmd.a.StartsWith("Clink/", StringComparison.Ordinal))
+                        throw new ArgumentException("only Clink/ menu items can be run from the bridge");
                     return EditorApplication.ExecuteMenuItem(cmd.a) ? "ok" : "menu item not found: " + cmd.a;
                 case "openScene":
+                    RequireAssetPath(cmd.a);
                     EditorSceneManager.OpenScene(cmd.a, OpenSceneMode.Single);
                     return "opened " + cmd.a;
                 case "saveScene":
@@ -234,7 +242,11 @@ namespace Clink.AgentBridge
                 if (t != null) break;
             }
             if (t == null) throw new ArgumentException("type not found: " + typeName + " (did it compile?)");
-            var flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
+            // only our own code: a Clink.* type in a Clink.* assembly (no System.IO, no Process.Start, ...)
+            string asmName = t.Assembly.GetName().Name;
+            if (t.FullName == null || !t.FullName.StartsWith("Clink.", StringComparison.Ordinal) || !asmName.StartsWith("Clink.", StringComparison.Ordinal))
+                throw new ArgumentException("the bridge only invokes Clink.* types from Clink.* assemblies: " + typeName);
+            var flags = BindingFlags.Public | BindingFlags.Static;
             MethodInfo mi = string.IsNullOrEmpty(arg)
                 ? (t.GetMethod(method, flags, null, Type.EmptyTypes, null) ?? t.GetMethod(method, flags, null, new[] { typeof(string) }, null))
                 : t.GetMethod(method, flags, null, new[] { typeof(string) }, null);
@@ -393,10 +405,23 @@ namespace Clink.AgentBridge
         }
 
         // ---------- helpers ----------
+        static readonly string ProjectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+
+        // output files must stay inside the project folder (no absolute paths, no ../ escapes)
         static string AbsPath(string p)
         {
             if (string.IsNullOrEmpty(p)) p = "AgentBridge/shots/shot.png";
-            return Path.IsPathRooted(p) ? p : Path.GetFullPath(Path.Combine(Application.dataPath, "..", p));
+            if (Path.IsPathRooted(p)) throw new ArgumentException("use a path relative to the project: " + p);
+            string full = Path.GetFullPath(Path.Combine(ProjectRoot, p));
+            if (!full.StartsWith(ProjectRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("path leaves the project folder: " + p);
+            return full;
+        }
+
+        static void RequireAssetPath(string p)
+        {
+            if (string.IsNullOrEmpty(p) || p.Contains("..") || !(p.StartsWith("Assets/", StringComparison.Ordinal) || p.StartsWith("Packages/", StringComparison.Ordinal)))
+                throw new ArgumentException("expected a project asset path (Assets/... or Packages/...): " + p);
         }
 
         static Vector3 ParseV3(string s)
