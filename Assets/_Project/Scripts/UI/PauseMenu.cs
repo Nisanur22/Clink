@@ -1,6 +1,7 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
-// Esc: Resume / Restart / Settings / Main menu. R: back to the room checkpoint.
+// Esc: Resume / Restart / Settings / Main menu / Quit game. R: back to the room checkpoint.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (Settings page). Reviewed by: Nisanur.
+// AI-assisted: Claude (Anthropic), 2026-12-19 (Quit game row). Reviewed by: Nisanur.
 using Clink.Core;
 using Clink.Player;
 using UnityEngine;
@@ -29,7 +30,8 @@ namespace Clink.UI
             var restart = UIFactory.MenuItem(col, "Restart level", () => { SetPaused(false); GameManager.Instance?.ReloadLevel(); });
             settingsRow = UIFactory.MenuItem(col, "Settings", OpenSettings);
             var menu = UIFactory.MenuItem(col, "Main menu", () => { SetPaused(false); GameManager.Instance?.GoToMainMenu(); });
-            UIFactory.LinkVertical(resume, restart, settingsRow, menu);
+            var quit = UIFactory.MenuItem(col, "Quit game", () => { SetPaused(false); GameManager.QuitGame(); });
+            UIFactory.LinkVertical(resume, restart, settingsRow, menu, quit);
             settings = SettingsPanel.Build(root.transform, CloseSettings);
             root.SetActive(false);
         }
