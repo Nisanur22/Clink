@@ -11,6 +11,7 @@ Clink is a first-person stealth puzzle game where you escape a lab by throwing s
 | Nisanur Yılmaz | 230404001 | [Nisanur22](https://github.com/Nisanur22) | Game artist |
 | Özge Ceren Tekatlı | 230404002 | [cern7e](https://github.com/cern7e) | Game developer |
 | Bünyamin Aslan | 230404011 | [Neet7272](https://github.com/Neet7272) | Gameplay programmer |
+| Yusuf Berk Şahan | 230404010 | [yusufberksahan50](https://github.com/yusufberksahan50) | AI / robot programmer |
 
 ## How to run the game (Windows)
 
@@ -36,7 +37,7 @@ Requirements: Windows 10 or 11 (64-bit), a DirectX 11 graphics card, about 1 GB 
 
 ## 1. Concept
 
-You are trapped in an abandoned lab guarded by robots that hunt by sound. To get out, you have to find three power cells and insert them into the exit panel. You can't fight the robots, but you can trick them: pick up scrap metal and throw it, and the robots go to check the noise while you slip past. Some cells are locked away, and only the heavy robot can open them by stepping on a glowing pressure plate. So you have to use noise to steer the robot exactly where you need it.
+You are trapped in an abandoned lab guarded by robots that hunt by sound. To get out, you have to find five power cells and insert them into the exit panel. You can't fight the robots, but you can trick them: pick up scrap metal and throw it, and the robots go to check the noise while you slip past. Some cells are locked away, and only the heavy robot can open them by stepping on a glowing pressure plate. So you have to use noise to steer the robot exactly where you need it.
 
 ## 2. Genre & Mood
 
@@ -95,13 +96,13 @@ Sounds come from Pixabay, our own recordings and our own script (`Tools/make_sfx
 | 2 | Scrap throw | SFX | Key press (Left Mouse) | When the player throws scrap | Pixabay – [Thud Impact Sound SFX](https://pixabay.com/sound-effects/film-special-effects-thud-impact-sound-sfx-379990/), kept quiet under the landing | Throw feedback | Implemented |
 | 3 | Scrap pickup | Foley | Key press (E) | When the player picks up scrap | **Own recording** (cloth movement) – Özge Ceren Tekatlı | Confirms the scrap is in the inventory | Implemented |
 | 4 | Player footsteps | Foley | Movement | Player walking (silent while sneaking); 3 different steps + random pitch | Pixabay – [Footsteps on Wood](https://pixabay.com/sound-effects/film-special-effects-footsteps-on-wood-397989/), EQ'd to a hard lab floor | Shows the player they are making noise | Implemented |
-| 5 | Robot alert voice | SFX | Game state (3D) | When a robot hears a noise and goes to investigate ("?" appears); once per investigation | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_robot_alert`). The Pixabay [Robot](https://pixabay.com/sound-effects/film-special-effects-robot-6282/) clip can still replace it | Danger warning: a robot is coming, and from where | Implemented |
+| 5 | Robot alert voice | SFX | Game state (3D) | When a robot hears a noise and goes to investigate ("?" appears); once per investigation | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_robot_alert`) | Danger warning: a robot is coming, and from where | Implemented |
 | 6 | Robot movement | SFX | Distance (3D, loop) | Attached to every robot | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Tells the player a robot is near, and where | Implemented |
 | 7 | Caught | SFX | Game state | When a robot catches the player (room restarts) | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Clear fail feedback | Implemented |
 | 8 | Pressure plate | SFX | Entering an area (3D) | When the heavy robot stands on the glowing plate | Pixabay – [Light Switch On](https://pixabay.com/sound-effects/household-light-switch-on-382714/), pitched down for weight | Confirms the puzzle step worked | Implemented |
 | 9 | Closet / door open | SFX | Game state (3D) | When a locked closet or doorway opens | Pixabay – [SFX Door Open](https://pixabay.com/sound-effects/film-special-effects-sfx-door-open-85017/), shortened to the 1 s door | Tells the player a new path is open | Implemented |
 | 10 | Power cell pickup | SFX | Key press (E) | When the player takes a power cell | Pixabay – [Item Pick Up](https://pixabay.com/sound-effects/film-special-effects-item-pick-up-38258/), shortened | Confirms progress | Implemented |
-| 11 | Cell insert / exit open | SFX | Key press (E) | At the exit panel on the far wall: a latch for each cell, a power-up chord when the third one opens the exit | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_cell_insert`, `sfx_exit_unlock`) | Final goal feedback | Implemented |
+| 11 | Cell insert / exit open | SFX | Key press (E) | At the exit panel on the far wall: a latch for each cell, a power-up chord when the fifth (last) one opens the exit | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_cell_insert`, `sfx_exit_unlock`) | Final goal feedback | Implemented |
 | 12 | Win | SFX | Game state (2D) | When the player escapes | Pixabay – [Video Game - Bonus](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/), shortened | Reward after the tense silence | Implemented |
 | 13 | Lab ambience (hum) | Ambience | Always on (2D loop) | Whole level and main menu | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Sets the cold, empty lab mood | Implemented |
 | 14 | UI select / confirm | UI | UI click | Main menu rows | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Menu feedback | Implemented |
@@ -162,7 +163,6 @@ it checks, and the HUD names it.
 | SFX Door Open (closet / door) | freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-sfx-door-open-85017/) | Pixabay Content License |
 | Item Pick Up (power cell pickup) | freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-item-pick-up-38258/) | Pixabay Content License |
 | Video Game - Bonus (win) | Universfield | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/) | Pixabay Content License |
-| Robot (alternative for the robot alert voice, not in the build yet) | ScreamStudio (Freesound), uploaded by freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-robot-6282/) | Pixabay Content License |
 
 **Own recordings:** scrap pickup – Özge Ceren Tekatlı.
 
