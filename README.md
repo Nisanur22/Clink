@@ -15,7 +15,7 @@ Clink is a first-person stealth puzzle game where you escape a lab by throwing s
 
 ## How to run the game (Windows)
 
-1. Download `Clinkers_Final_Build.zip` and unzip it into any folder (for example the Desktop).
+1. Download [`Clinkers_Final_Build.zip`](https://github.com/Nisanur22/Clink/releases/download/v1.0/Clinkers_Final_Build.zip) from the [v1.0 release](https://github.com/Nisanur22/Clink/releases/tag/v1.0) and unzip it into any folder (for example the Desktop).
 2. Open the unzipped folder and double-click `Clink.exe`. No Unity, internet or extra install is needed.
 3. If Windows SmartScreen says "Windows protected your PC", click **More info → Run anyway** (the build is not signed).
 4. The game starts on the main menu. **How to play** explains the controls; **Esc** pauses, and the pause menu has **Quit game**.
