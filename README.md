@@ -8,8 +8,8 @@ Clink is a first-person stealth puzzle game where you escape a lab by throwing s
 
 | Name | Student No | GitHub | Role |
 |------|------------|--------|------|
-| Nisanur Yılmaz | 230404001 | [Nisanur22](https://github.com/Nisanur22) | Game artist |
-| Özge Ceren Tekatlı | 230404002 | [cern7e](https://github.com/cern7e) | Game developer |
+| Nisanur Yılmaz | 230404001 | [Nisanur22](https://github.com/Nisanur22) | Audio and game artist |
+| Özge Ceren Tekatlı | 230404002 | [cern7e](https://github.com/cern7e) | Audio and level designer |
 | Bünyamin Aslan | 230404011 | [Neet7272](https://github.com/Neet7272) | Gameplay programmer |
 | Yusuf Berk Şahan | 230404010 | [yusufberksahan50](https://github.com/yusufberksahan50) | AI / robot programmer |
 
