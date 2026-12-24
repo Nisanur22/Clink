@@ -13,6 +13,10 @@ Clink is a first-person stealth puzzle game where you escape a lab by throwing s
 | Bünyamin Aslan | 230404011 | [Neet7272](https://github.com/Neet7272) | Gameplay programmer |
 | Yusuf Berk Şahan | 230404010 | [yusufberksahan50](https://github.com/yusufberksahan50) | AI / robot programmer |
 
+## Gameplay video
+
+[Watch the gameplay video (2:55)](Docs/Video/Clink_Gameplay_Video.mp4): one full run from the main menu to the exit, with the key sounds. If GitHub does not play it, use **Download raw file** on that page.
+
 ## How to run the game (Windows)
 
 1. Download [`Clinkers_Final_Build.zip`](https://github.com/Nisanur22/Clink/releases/download/v1.0/Clinkers_Final_Build.zip) from the [v1.0 release](https://github.com/Nisanur22/Clink/releases/tag/v1.0) and unzip it into any folder (for example the Desktop).
