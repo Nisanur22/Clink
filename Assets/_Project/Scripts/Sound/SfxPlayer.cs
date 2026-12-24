@@ -8,7 +8,7 @@ namespace Clink.Sound
 {
     public static class SfxPlayer
     {
-        public static AudioSource PlayAt(AudioClip clip, Vector3 position, float volume = 1f, float pitchJitter = 0.06f)
+        public static AudioSource PlayAt(AudioClip clip, Vector3 position, float volume = 1f, float pitchJitter = 0.06f, float delay = 0f)
         {
             if (clip == null || !Application.isPlaying) return null;
 
@@ -23,8 +23,8 @@ namespace Clink.Sound
             src.maxDistance = 30f;
             src.volume = volume;
             src.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
-            src.Play();
-            Object.Destroy(go, clip.length / Mathf.Max(0.1f, src.pitch) + 0.1f);
+            if (delay > 0f) src.PlayDelayed(delay); else src.Play();
+            Object.Destroy(go, clip.length / Mathf.Max(0.1f, src.pitch) + delay + 0.1f);
             return src;
         }
     }

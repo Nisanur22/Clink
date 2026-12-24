@@ -62,7 +62,7 @@ namespace Clink.EditorTools
             {
                 pc.footstepClips = new[] { C("foley_player_footstep_01", log), C("foley_player_footstep_02", log), C("foley_player_footstep_03", log) }
                     .Where(c => c != null).ToArray();
-                if (pc.footstepSource != null) pc.footstepSource.volume = 0.21f;
+                if (pc.footstepSource != null) pc.footstepSource.volume = 0.42f;
                 var thrower = pc.GetComponent<ScrapThrower>();
                 if (thrower != null) { thrower.throwClip = C("sfx_scrap_throw_01", log); thrower.throwVolume = 0.33f; }
             }, log);
@@ -79,7 +79,9 @@ namespace Clink.EditorTools
                 if (d.audioSource != null) d.audioSource.volume = 0.49f;
             }, log);
             // planned row 5 of the README sound list: the robot's alert voice when it hears something
-            Edit<RobotStateVisuals>("PF_Robot", v => { v.alertClip = C("sfx_robot_alert", log); v.alertVolume = 0.55f; }, log);
+            Edit<RobotStateVisuals>("PF_Robot", v => { v.alertClip = C("sfx_robot_alert", log); v.alertVolume = 0.55f;
+                // own recording: "huh?" right after the chirp (README row 21)
+                v.huhClip = C("voice_robot_huh_01", log); v.huhVolume = 1f; v.huhDelay = 0.5f; }, log);
         }
 
         /// <summary>Scene_Game must be the open scene: win sound, and the exit panel's insert / unlock sounds.</summary>

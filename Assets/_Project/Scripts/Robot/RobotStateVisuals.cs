@@ -1,6 +1,7 @@
 // AI-assisted: Claude (Anthropic), 2026-11-25. Reviewed by: Nisanur.
 // Makes the AI readable (USP 3): eye light colour, ?/! icon, motor sound pitch, alert voice.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (alert voice, README sound #5).
+// AI-assisted: Claude (Anthropic), 2026-12-25 ("huh?" voice after the alert, README sound #21). Reviewed by: Özge Ceren.
 // AI-assisted: Claude (Anthropic), 2026-12-19 (robot hunch: "?.." while the model thinks, purple eye and "?!" while it
 // checks its hunch, and a purple ring on the floor where it will look). Reviewed by: Bünyamin.
 using Clink.Sound;
@@ -18,6 +19,11 @@ namespace Clink.Robot
         [Tooltip("Short 3D chirp when the robot hears something and goes to look (README sound list #5).")]
         public AudioClip alertClip;
         [Range(0f, 1f)] public float alertVolume = 0.55f;
+        [Tooltip("Own recording: the robot says \"huh?\" once, right after the alert chirp (README sound list #21).")]
+        public AudioClip huhClip;
+        [Range(0f, 1f)] public float huhVolume = 1f;
+        [Tooltip("Seconds after the \"?\" appears, so the voice follows the chirp instead of covering it.")]
+        public float huhDelay = 0.5f;
         public int AlertsPlayed { get; private set; }
 
         public Color patrolColor = new Color(0.25f, 0.55f, 1f);
@@ -55,6 +61,7 @@ namespace Clink.Robot
             {
                 AlertsPlayed++;
                 SfxPlayer.PlayAt(alertClip, transform.position + Vector3.up * 1.2f, alertVolume, 0.04f);
+                SfxPlayer.PlayAt(huhClip, transform.position + Vector3.up * 1.2f, huhVolume, 0.04f, huhDelay);
             }
         }
 

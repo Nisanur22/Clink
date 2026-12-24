@@ -112,8 +112,9 @@ Sounds come from Pixabay, our own recordings and our own script (`Tools/make_sfx
 | 18 | Server fans / reactor hum | Ambience | Distance (3D loop) | Server racks in Room 4, reactor core in Room 5 | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`amb_server_loop`, `amb_reactor_loop`) | Each new room sounds different | Implemented |
 | 19 | Distant creaks, steam, clank | Ambience | Random time (3D) | Every 9–20 s at a far corner of the level; robots cannot hear these | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`amb_creak_1-2`, `amb_steam_hiss`, `amb_distant_clank`) | Keeps the silence tense without changing the gameplay | Implemented |
 | 20 | Danger heartbeat | SFX | Distance (2D loop) | Fades in and speeds up when a hunting robot is close | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_heartbeat_loop`) | Warns the player without extra UI | Implemented |
+| 21 | Robot "huh?" | Voice | Game state (3D) | Once, right after the alert chirp, when the "?" appears over the robot | **Own recording** (voice) – Nisanur Yılmaz | Gives the robot a curious character and backs up the warning | Implemented |
 
-All 20 sounds in the table are in the game (status *Implemented*). None of the sounds were made with an AI audio tool.
+All 21 sounds in the table are in the game (status *Implemented*). None of the sounds were made with an AI audio tool.
 
 ### Audio setup in Unity
 
@@ -164,7 +165,7 @@ it checks, and the HUD names it.
 | Item Pick Up (power cell pickup) | freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-item-pick-up-38258/) | Pixabay Content License |
 | Video Game - Bonus (win) | Universfield | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/) | Pixabay Content License |
 
-**Own recordings:** scrap pickup – Özge Ceren Tekatlı.
+**Own recordings:** scrap pickup – Özge Ceren Tekatlı; robot "huh?" voice – Nisanur Yılmaz.
 
 The remaining effects (robot movement, robot alert voice, caught, cell insert, exit unlock, lab ambience, UI) and the main menu music were made by our own script ([Tools/make_sfx.py](Tools/make_sfx.py), written with Claude), owned by the team.
 

@@ -68,6 +68,10 @@ namespace Clink.Tests
             SoundEventBus.Emit(p, 10f, SoundType.ScrapImpact);
             yield return new WaitForSeconds(GameTuning.Get().reactionDelay + 0.3f);
             Assert.AreEqual(RobotState.Investigate, robot.State);
+            Assert.IsNotNull(vis.huhClip, "huh clip assigned on PF_Robot");
+            var huh = GameObject.Find("OneShot_" + vis.huhClip.name);
+            Assert.IsNotNull(huh, "the robot says huh? after its chirp");
+            Assert.AreEqual(AudioGroups.Sfx, huh.GetComponent<AudioSource>().outputAudioMixerGroup, "huh? goes through the SFX group");
             SoundEventBus.Emit(p + Vector3.right, 10f, SoundType.ScrapImpact); // a second sound while already listening
             yield return new WaitForSeconds(GameTuning.Get().reactionDelay + 0.3f);
             Assert.AreEqual(before + 1, vis.AlertsPlayed, "one chirp per investigation, not per sound");

@@ -444,6 +444,9 @@ MonoBehaviour:
   motorAudio: {fileID: 6217335203180829593}
   alertClip: {fileID: 8300000, guid: 049703d2eea484d43bf3c394e6d8afd8, type: 3}
   alertVolume: 0.55
+  huhClip: {fileID: 8300000, guid: 6d58ad2f2fba4d6fa7a94ca1c6f75411, type: 3}
+  huhVolume: 1
+  huhDelay: 0.5
   patrolColor: {r: 0.25, g: 0.55, b: 1, a: 1}
   investigateColor: {r: 1, g: 0.8, b: 0.15, a: 1}
   captureColor: {r: 1, g: 0.15, b: 0.1, a: 1}
