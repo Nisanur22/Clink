@@ -1,4 +1,5 @@
 // AI-assisted: Claude (Anthropic), 2026-12-17. Reviewed by: Özge Ceren.
+// AI-assisted: Claude (Anthropic), 2026-12-25 (settings slider sound). Reviewed by: Özge Ceren.
 // Holds the Audio Mixer groups (Music, SFX, Ambience, UI) so code can route sounds it creates at runtime.
 // The asset lives at Resources/SO_AudioGroups and is filled by the menu Clink > Audio > Route All Sounds To Mixer.
 using UnityEngine;
@@ -14,6 +15,9 @@ namespace Clink.Sound
         public AudioMixerGroup sfx;
         public AudioMixerGroup ambience;
         public AudioMixerGroup ui;
+        [Tooltip("Own recording: played while a slider on the Settings page is dragged.")]
+        public AudioClip sliderClip;
+        [Range(0f, 1f)] public float sliderVolume = 0.6f;
 
         static AudioGroups cached;
         static bool loaded;

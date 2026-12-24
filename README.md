@@ -107,14 +107,15 @@ Sounds come from Pixabay, our own recordings and our own script (`Tools/make_sfx
 | 13 | Win | SFX | Game state (2D) | When the player escapes | Pixabay – [Video Game - Bonus](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/), shortened | Reward after the tense silence | Implemented |
 | 14 | Lab ambience (hum) | Ambience | Always on (2D loop) | Whole level and main menu | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Sets the cold, empty lab mood | Implemented |
 | 15 | UI select / confirm | UI | UI click | Main menu rows | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) | Menu feedback | Implemented |
-| 16 | Main menu music | Music | Game state (2D loop) | Main menu only; fades out when the game starts | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`music_menu_loop`, 32 s seamless loop) | Contrast with the silent lab | Implemented |
-| 17 | Metal grate steps | Foley | Movement (3D) | Room 4 grates: every step rattles, also while sneaking; 3 clips + random pitch | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_grate_step_1-3`) | Tells the player this floor gives them away | Implemented |
-| 18 | Vault lever | SFX | Key press (E, 3D) | Room 5 lever: ratchet, heavy clunk and an alarm buzz | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_lever_pull`) | The loud trade-off: the vault opens, the robots come | Implemented |
-| 19 | Server fans / reactor hum | Ambience | Distance (3D loop) | Server racks in Room 4, reactor core in Room 5 | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`amb_server_loop`, `amb_reactor_loop`) | Each new room sounds different | Implemented |
-| 20 | Distant creaks, steam, clank | Ambience | Random time (3D) | Every 9–20 s at a far corner of the level; robots cannot hear these | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`amb_creak_1-2`, `amb_steam_hiss`, `amb_distant_clank`) | Keeps the silence tense without changing the gameplay | Implemented |
-| 21 | Danger heartbeat | SFX | Distance (2D loop) | Fades in and speeds up when a hunting robot is close | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_heartbeat_loop`) | Warns the player without extra UI | Implemented |
+| 16 | Settings slider | UI | UI drag (continuous) | While a slider on the Settings page is dragged; its loudness follows the volume being set, also in the pause menu | **Own recording** (mouth sound) – Özge Ceren Tekatlı | Lets the player hear the new volume while setting it | Implemented |
+| 17 | Main menu music | Music | Game state (2D loop) | Main menu only; fades out when the game starts | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`music_menu_loop`, 32 s seamless loop) | Contrast with the silent lab | Implemented |
+| 18 | Metal grate steps | Foley | Movement (3D) | Room 4 grates: every step rattles, also while sneaking; 3 clips + random pitch | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_grate_step_1-3`) | Tells the player this floor gives them away | Implemented |
+| 19 | Vault lever | SFX | Key press (E, 3D) | Room 5 lever: ratchet, heavy clunk and an alarm buzz | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_lever_pull`) | The loud trade-off: the vault opens, the robots come | Implemented |
+| 20 | Server fans / reactor hum | Ambience | Distance (3D loop) | Server racks in Room 4, reactor core in Room 5 | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`amb_server_loop`, `amb_reactor_loop`) | Each new room sounds different | Implemented |
+| 21 | Distant creaks, steam, clank | Ambience | Random time (3D) | Every 9–20 s at a far corner of the level; robots cannot hear these | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`amb_creak_1-2`, `amb_steam_hiss`, `amb_distant_clank`) | Keeps the silence tense without changing the gameplay | Implemented |
+| 22 | Danger heartbeat | SFX | Distance (2D loop) | Fades in and speeds up when a hunting robot is close | Own script – [Tools/make_sfx.py](Tools/make_sfx.py) (`sfx_heartbeat_loop`) | Warns the player without extra UI | Implemented |
 
-All 21 sounds in the table are in the game (status *Implemented*). None of the sounds were made with an AI audio tool.
+All 22 sounds in the table are in the game (status *Implemented*). None of the sounds were made with an AI audio tool.
 
 ### Audio setup in Unity
 
@@ -165,7 +166,7 @@ it checks, and the HUD names it.
 | Item Pick Up (power cell pickup) | freesound_community | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-item-pick-up-38258/) | Pixabay Content License |
 | Video Game - Bonus (win) | Universfield | [Pixabay](https://pixabay.com/sound-effects/film-special-effects-video-game-bonus-323603/) | Pixabay Content License |
 
-**Own recordings:** scrap pickup – Özge Ceren Tekatlı; robot "huh?" voice – Nisanur Yılmaz.
+**Own recordings:** scrap pickup and settings slider – Özge Ceren Tekatlı; robot "huh?" voice – Nisanur Yılmaz.
 
 The remaining effects (robot movement, robot alert voice, caught, cell insert, exit unlock, lab ambience, UI) and the main menu music were made by our own script ([Tools/make_sfx.py](Tools/make_sfx.py), written with Claude), owned by the team.
 

@@ -17,3 +17,5 @@ MonoBehaviour:
   sfx: {fileID: 8667827274426494846, guid: 9d7b2446d096b074cbcf8022772e21d3, type: 2}
   ambience: {fileID: 5755879418828866051, guid: 9d7b2446d096b074cbcf8022772e21d3, type: 2}
   ui: {fileID: -4895459648876224110, guid: 9d7b2446d096b074cbcf8022772e21d3, type: 2}
+  sliderClip: {fileID: 8300000, guid: 1c4bcfeeee0e44e99aed378b2b8bc101, type: 3}
+  sliderVolume: 0.6

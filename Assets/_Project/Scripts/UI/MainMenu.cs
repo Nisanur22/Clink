@@ -31,7 +31,7 @@ namespace Clink.UI
             "<color=#9AA8B4>Art</color>\n" +
             "Laboratory_Pack and \"Robot Sphere\" by Razgrizzz Demon, from the Unity Asset Store (Standard EULA)\n\n" +
             "<color=#9AA8B4>Sound</color>\n" +
-            "Pixabay (see README), own recording by Özge Ceren Tekatlı, our own script\n\n" +
+            "Pixabay (see README), own recordings by Özge and Nisanur, our own script\n\n" +
             "<color=#9AA8B4>Font</color>\n" +
             "Chakra Petch by Cadson Demak, SIL Open Font License\n\n" +
             "<color=#9AA8B4>AI in the game</color>\n" +
