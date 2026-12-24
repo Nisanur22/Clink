@@ -73,7 +73,7 @@ When all 5 cells are collected: insert them at the exit panel in the last room â
 ## 6. Audio Vision
 
 **What does the world sound like?**
-An empty, abandoned lab: quiet, cold and mechanical. The silence is part of the design. Because there is no music, the player hears every footstep, every robot beep and every piece of metal hitting the floor, so every sound feels important.
+An empty, abandoned lab: quiet, cold and mechanical. The silence is part of the design. Because there is no music during play, the player hears every footstep, every robot beep and every piece of metal hitting the floor, so every sound feels important.
 
 **The 3 most important sounds, and why**
 1. **Scrap impact ("clink")**: this is the core mechanic and the name of the game. It is the player's only tool: the sound is literally what moves the robots.
